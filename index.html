@@ -106,7 +106,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       <p class="lbl">Rooms</p>
       <ul class="rooms" id="rooms"></ul>
     </div>
-    <p class="note"><b>Ground floor:</b> utility, kitchen, dining, bedroom with attached toilet, living hall, staircase and a common bathroom (7′-6″ × 3′-0″) under the upper stair flight, with its door facing the dining area. Its floor is sunk 300 mm, so you go two steps down as you enter. The utility has a Mangalore-tile lean-to roof at about 23° against the first-floor back wall.<br><br><b>First floor:</b> two bedrooms and a lobby with the stair. A door from the lobby opens onto the front terrace, which has a 1.0 m parapet, clay floor tiles and a three-way (half-hip) Mangalore-tile roof at 21° on Tuscan columns. The stair runs from the ground floor to the first floor only. A railing guards the stair opening in the lobby.<br><br><b>Dimensions (from your drawing):</b> 23′ × 47′ overall with 10″ outer walls. Utility 7′ deep, kitchen 8′-6″ × 9′-8″, bedroom 1 12′-4″ × 15′, toilet 6′ × 4′-6″, stair 6′ wide, living 21′-4″ × 15′-3″. First floor: bedrooms 8′-6″ and 12′-4″ wide × 15′-0½″, lobby 6′-1¼″, terrace 21′-4″ × 14′-8¼″.<br><br><b>Construction:</b> 3.18 m floor to floor. The U-shaped stair has 9 treads of 254 mm per flight and 20 risers of 159 mm. The portico and terrace both have three-way (half-hip) tiled roofs. Finishes are lime plaster, vitrified tiles, granite, teak and a red-oxide portico.<br><br><b>Assumed, not drawn:</b> first-floor window positions, the fridge, dining table, sofa set and compound wall.</p>
+    <p class="note"><b>Ground floor:</b> utility, kitchen, dining, bedroom with attached toilet, living hall, staircase and a common bathroom (6′ × 4′) under the stair crossover (the half landing). You reach it along a passage under the upper flight, go two steps down (300 mm), and enter through a door at the crossover. The utility has a Mangalore-tile lean-to roof at about 23° against the first-floor back wall.<br><br><b>First floor:</b> two bedrooms and a lobby with the stair. A door from the lobby opens onto the front terrace, which has a 1.0 m parapet, clay floor tiles and a three-way (half-hip) Mangalore-tile roof at 21° on Tuscan columns. The stair runs from the ground floor to the first floor only. A railing guards the stair opening in the lobby.<br><br><b>Dimensions (from your drawing):</b> 23′ × 47′ overall with 10″ outer walls. Utility 7′ deep, kitchen 8′-6″ × 9′-8″, bedroom 1 12′-4″ × 15′, toilet 6′ × 4′-6″, stair 6′ wide, living 21′-4″ × 15′-3″. First floor: bedrooms 8′-6″ and 12′-4″ wide × 15′-0½″, lobby 6′-1¼″, terrace 21′-4″ × 14′-8¼″.<br><br><b>Construction:</b> 3.18 m floor to floor. The U-shaped stair has 9 treads of 254 mm per flight and 20 risers of 159 mm. The portico and terrace both have three-way (half-hip) tiled roofs. Finishes are lime plaster, vitrified tiles, granite, teak and a red-oxide portico.<br><br><b>Assumed, not drawn:</b> first-floor window positions, the fridge, dining table, sofa set and compound wall.</p>
   </aside>
 </div>
 
@@ -146,8 +146,6 @@ const LEVELS = [
     [15.82,19.19,16.38,23.7,[[20.2,23.3,'d']]],               // toilet 6'-0" × 4'-6"
     [15.82,18.75,22.167,19.19,[]],
     [10.17,30.2,22.167,31.04,[]],                             // stair 6'-0" wide; living 21'-4" × 15'-3"
-    [10.81,26.825,18.64,27.16,[]],                            // common bath under the upper flight: spine wall
-    [10.81,27.16,11.14,30.2,[[27.5,29.9,'d']]],               // bath front wall + door to dining
   ]},
   {b:F2, walls:[
     [0,7.833,23,8.667,[]],
@@ -178,8 +176,8 @@ const ROOMS = [
   {name:'Bedroom 1', d:'12′-4″ × 15′-0″', rects:[[9.833,8.667,22.167,18.75],[9.833,18.75,15.82,23.7]], c:'#c5d3bd', floor:'vit'},
   {name:'Toilet', d:'6′-0″ × 4′-6″', rects:[[16.38,19.19,22.167,23.7]], c:'#a9d2d8', floor:'skid'},
   {name:'Dining', d:'8′-6″ × 12′-3½″', rects:[[0.833,18.75,9.333,24.27],[0.833,24.27,10.73,31.04]], c:'#e3d3a8', floor:'vit'},
-  {name:'Staircase', d:'11′-5″ × 6′-0″', rects:[[10.73,24.27,22.167,27.16],[18.64,27.16,22.167,30.2]], c:'#cfc6b8', floor:'granite'},
-  {name:'Common bath', d:'7′-6″ × 3′-0″', dz:-0.30, rects:[[11.14,27.16,18.64,30.2]], c:'#9fc7d6', floor:'skid'},
+  {name:'Staircase', d:'11′-5″ × 6′-0″', rects:[[10.73,24.27,17.84,26.825],[10.73,26.825,15.0,30.2]], c:'#cfc6b8', floor:'granite'},
+  {name:'Common bath', d:'6′-0″ × 4′-0″', dz:-0.30, rects:[[18.167,24.27,22.167,30.2]], c:'#9fc7d6', floor:'skid'},
   {name:'Living hall', d:'21′-4″ × 15′-3″', rects:[[0.833,31.04,22.167,46.167]], c:'#d6c6d8', floor:'vit'},
   {name:'Bedroom 2', d:'8′-6″ × 15′-0½″', rects:[[0.833,8.667,9.333,23.7]], c:'#bfd0c4', floor:'vit', l:1},
   {name:'Bedroom 3', d:'12′-4″ × 15′-0½″', rects:[[9.833,8.667,22.167,23.7]], c:'#c9d6b6', floor:'vit', l:1},
@@ -191,7 +189,7 @@ const DOORS = [
   {h:[9.583,22.9], j:[9.583,19.5], o:[1,0]},
   {h:[16.1,23.3], j:[16.1,20.2], o:[1,0]},
   {h:[7.34,46.58], j:[1.81,46.58], o:[0,-1]},
-  {h:[10.975,29.9], j:[10.975,27.5], o:[-1,0]},
+  {h:[18.0,30.0], j:[18.0,27.7], o:[-1,0], base:-0.3, hgt:1.66},
   {h:[1.70,24.12], j:[4.13,24.12], o:[0,-1], l:1},
   {h:[10.42,24.12], j:[12.9,24.12], o:[0,-1], l:1},
   {h:[2.03,31.13], j:[4.29,31.13], o:[0,-1], l:1},
@@ -391,17 +389,21 @@ const shadowGround = new THREE.Mesh(new THREE.PlaneGeometry(120,120), new THREE.
 shadowGround.rotation.x=-Math.PI/2; shadowGround.position.y=-PLINTH; shadowGround.receiveShadow=true; scene.add(shadowGround);
 const lawn = new THREE.Mesh(new THREE.PlaneGeometry(160,160), M.lawn);
 lawn.rotation.x=-Math.PI/2; lawn.position.y=-PLINTH-0.005; lawn.receiveShadow=true; scene.add(lawn);
-// plinth, with a sunken pit for the common bathroom (floor 300 mm down = two 150 mm steps)
-const BATH = {x0:wx(11.14), x1:wx(18.64), z0:wz(27.16), z1:wz(30.2), drop:0.30, stepW:0.28};
+// plinth as a grid, sunk under the stair for the common bathroom:
+// passage under the upper flight goes two 150 mm steps down to a 6'×4' bath under the half landing
+const tileM = tex(TX.skid,.75);
 {
-  const X=PW/2+0.15, Z=PL/2+0.15, {x0,x1,z0,z1,drop,stepW}=BATH;
-  const pl=(a,b,c,d,yb=-PLINTH,yt=0,m=M.plinth)=>scene.add(boxW((a+b)/2,(yb+yt)/2,(c+d)/2,b-a,yt-yb,d-c,m));
-  pl(-X,X,-Z,z0); pl(-X,X,z1,Z); pl(-X,x0,z0,z1); pl(x1,X,z0,z1);
-  pl(x0,x1,z0,z1,-PLINTH,-drop);
-  const tileM=tex(TX.skid,.75);
-  pl(x0,x0+stepW,z0,z1,-drop,-drop/2,tileM);                     // intermediate step inside the door
-  pl(x0,x1,z0,z0+0.012,-drop,0,tileM); pl(x0,x1,z1-0.012,z1,-drop,0,tileM);   // tiled pit sides
-  pl(x1-0.012,x1,z0,z1,-drop,0,tileM); pl(x0,x0+0.012,z0,z1,-drop/2,0,tileM);
+  const X=PXW/2*S+0.15, Z=PXL/2*S+0.15;
+  const xs=[-X,wx(15.0),wx(15.9),wx(17.84),wx(22.167),X], zs=[-Z,wz(24.27),wz(26.825),wz(30.2),Z];
+  // drop per cell [zBand][xBand]
+  const drop=[[0,0,0,0,0],[0,0,0,0.3,0],[0,0.15,0.3,0.3,0],[0,0,0,0,0]];
+  for(let j=0;j<4;j++) for(let i=0;i<5;i++){
+    const d=drop[j][i], x0=xs[i], x1=xs[i+1], z0=zs[j], z1=zs[j+1];
+    scene.add(boxW((x0+x1)/2,(-PLINTH-d)/2,(z0+z1)/2,x1-x0,PLINTH-d,z1-z0,M.plinth));
+    if(d>0 && !(i===3)){ const t=boxW((x0+x1)/2,-d+0.01,(z0+z1)/2,x1-x0,0.02,z1-z0,tileM); t.castShadow=false; scene.add(t); }
+  }
+  // tile under the bath wall footprint
+  const t=boxW((wx(17.84)+wx(18.167))/2,-0.29,(wz(24.27)+wz(30.2))/2,wx(18.167)-wx(17.84),0.02,wz(30.2)-wz(24.27),tileM); t.castShadow=false; scene.add(t);
 }
 
 // ---- rooms ----
@@ -428,7 +430,7 @@ const dims=[dim(`23′-0″ · ${PW.toFixed(2)} m`,0,0.05,-PL/2-0.6), dim(`47′
 // ---- doors: teak leaf + brass handle ----
 const brass = std(0xb8913a,.3,{metalness:.9});
 const doorObjs = DOORS.map(d=>{
-  const base=LVB(d.l);
+  const base=d.base ?? LVB(d.l);
   const w=Math.hypot(d.j[0]-d.h[0],d.j[1]-d.h[1])*S - 0.14;
   const pivot=new THREE.Group();
   const hx=wx(d.h[0]), hz=wz(d.h[1]);
@@ -442,7 +444,7 @@ const doorObjs = DOORS.map(d=>{
   const ang=(dx,dz)=>Math.atan2(-dz,dx);
   const ac=ang(d.j[0]-d.h[0],d.j[1]-d.h[1]);
   let delta=ang(d.o[0],d.o[1])-ac; delta=Math.atan2(Math.sin(delta),Math.cos(delta));
-  return {pivot,leaf,handle,ac,delta,base};
+  return {pivot,leaf,handle,ac,delta,base,hgt:d.hgt ?? DH-0.08};
 });
 
 // ---- furniture (plan px, heights in m above its floor, level) ----
@@ -471,8 +473,8 @@ const FURN = [
   [7.2,16.0,9.2,18.2,0,1.8,'fridge'],
   [20.17,19.3,21.92,20.03,0,0.75,'ceramic'], [20.4,20.03,21.7,22.2,0,0.4,'ceramic'], // WC
   [13.73,31.04,18.64,32.6,0,0.5,'teak'], [14.2,31.06,18.2,31.16,0.75,1.4,'screen'],   // TV unit
-  [18.2,27.9,18.64,29.5,-0.3,0.45,'ceramic'], [16.7,28.1,18.2,29.3,-0.3,0.1,'ceramic'],   // common bath WC (sunken floor)
-  [12.5,27.16,13.9,28.0,0.48,0.56,'ceramic'],                                        // common bath basin
+  [21.65,28.0,22.167,29.6,-0.3,0.45,'ceramic'], [20.2,28.2,21.65,29.4,-0.3,0.1,'ceramic'],  // common bath WC (floor −300)
+  [19.6,24.27,21.0,25.2,0.48,0.56,'ceramic'],                                         // common bath basin
   // dining table + 4 chairs
   ...table4(2.5,22.6,6.5,27.4,0.76,'teak'),
   [1.4,23.3,2.4,24.9,0,0.46,'teak'],[1.25,23.3,1.45,24.9,0.46,0.92,'teak'],
@@ -514,8 +516,8 @@ function slabWithHole(X0,X1,Z0,Z1,yb,cut){
 }
 function stairFlight(b,cut){
   const {sx1,sz0,sz1,mid,R,T,Lx,startX,NT}=STAIR, g=0.125, RH=0.9;
-  for(let i=0;i<NT;i++) solidW(startX+i*T,startX+(i+1)*T,sz0,mid-g,b,b+(i+1)*R,cut,M.step);    // flight 1 → +x
-  solidW(Lx,sx1,sz0,sz1,b,b+(NT+1)*R,cut,M.step);                                            // half landing
+  for(let i=0;i<NT;i++) solidW(startX+i*T,startX+(i+1)*T,sz0,mid-g,i>=NT-2?b+(i+1)*R-0.3:b,b+(i+1)*R,cut,M.step);    // flight 1 → +x
+  solidW(Lx,sx1,sz0,sz1,b+(NT+1)*R-0.15,b+(NT+1)*R,cut,M.step);                                            // half landing
   for(let j=0;j<NT;j++) solidW(Lx-(j+1)*T,Lx-j*T,mid+g,sz1,b+(NT+2+j)*R-0.3,b+(NT+2+j)*R,cut,M.step);        // flight 2 → −x
   const show=y=>cut>=TOP-1e-6 || y<=cut;
   const zA=mid-g+0.04, zB=mid+g-0.04, yL=b+(NT+1)*R+RH;
@@ -580,11 +582,15 @@ function buildWalls(cut){
   slabWithHole(X0,X1,wz(7.833),PL/2+SOV,E,cut);
   solidW(X0,X1,wz(7.833)-SOV,wz(31.5)+SOV,F2+E,F2+E+SLAB,cut,M.rcc);
 
+  // common bath wall under the stair crossover: floor −300 up to the landing soffit, door 2'-4" wide
+  { const bt=1.42;
+    piece(17.84,24.27,18.167,27.7,-0.3,bt,cut); piece(17.84,30.0,18.167,30.2,-0.3,bt,cut);
+    piece(17.86,27.7,18.147,27.9,-0.3,bt,cut,M.frame); piece(17.86,29.8,18.147,30.0,-0.3,bt,cut,M.frame); }
   FURN.forEach(([x1,y1,x2,y2,yb,yt,m,l])=>{const b=LVB(l); piece(x1,y1,x2,y2,b+yb,b+yt,cut,M[m]);});
   stairFlight(0,cut); stairGuard(cut);
 
   doorObjs.forEach(d=>{
-    const h=cut>=TOP-1e-6 ? DH-0.08 : Math.min(DH-0.08,cut-d.base);
+    const h=cut>=TOP-1e-6 ? d.hgt : Math.min(d.hgt,cut-d.base);
     d.leaf.visible=h>0.05; d.leaf.scale.y=Math.max(h,0.01); d.handle.visible=h>1.05;
   });
   roomObjs.forEach(r=>r.meshes.forEach(m=>m.visible = r.base===0 || cut>r.base+0.02));
