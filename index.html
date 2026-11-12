@@ -104,7 +104,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       <p class="lbl">Rooms</p>
       <ul class="rooms" id="rooms"></ul>
     </div>
-    <p class="note"><b>Ground floor:</b> utility, kitchen, dining, bedroom with attached toilet, living hall and staircase. The utility has a Mangalore-tile lean-to roof at about 23° against the first-floor back wall.<br><br><b>First floor:</b> two bedrooms and a lobby with the stair. A door from the lobby opens onto the front terrace, which has a 1.0 m parapet, clay floor tiles and a three-way (half-hip) Mangalore-tile roof at 21° on Tuscan columns. The stair runs from the ground floor to the first floor only. A railing guards the stair opening in the lobby.<br><br><b>Construction:</b> 3.18 m floor to floor. The U-shaped stair has 18 risers of 177 mm. The portico and terrace both have three-way (half-hip) tiled roofs. Finishes are lime plaster, vitrified tiles, granite, teak and a red-oxide portico.<br><br><b>Assumed, not drawn:</b> first-floor window positions, the fridge, dining table, sofa set and compound wall.</p>
+    <p class="note"><b>Ground floor:</b> utility, kitchen, dining, bedroom with attached toilet, living hall and staircase. The utility has a Mangalore-tile lean-to roof at about 23° against the first-floor back wall.<br><br><b>First floor:</b> two bedrooms and a lobby with the stair. A door from the lobby opens onto the front terrace, which has a 1.0 m parapet, clay floor tiles and a three-way (half-hip) Mangalore-tile roof at 21° on Tuscan columns. The stair runs from the ground floor to the first floor only. A railing guards the stair opening in the lobby.<br><br><b>Dimensions (from your drawing):</b> 23′ × 47′ overall with 10″ outer walls. Utility 7′ deep, kitchen 8′-6″ × 9′-8″, bedroom 1 12′-4″ × 15′, toilet 6′ × 4′-6″, stair 6′ wide, living 21′-4″ × 15′-3″. First floor: bedrooms 8′-6″ and 12′-4″ wide × 15′-0½″, lobby 6′-1¼″, terrace 21′-4″ × 14′-8¼″.<br><br><b>Construction:</b> 3.18 m floor to floor. The U-shaped stair has 9 treads of 254 mm per flight and 20 risers of 159 mm. The portico and terrace both have three-way (half-hip) tiled roofs. Finishes are lime plaster, vitrified tiles, granite, teak and a red-oxide portico.<br><br><b>Assumed, not drawn:</b> first-floor window positions, the fridge, dining table, sofa set and compound wall.</p>
   </aside>
 </div>
 
@@ -118,9 +118,10 @@ import {CSS2DRenderer, CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.j
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 const V = (x,y,z)=>new THREE.Vector3(x,y,z);
 
-// ---- plan data, in drawing pixels (ground-floor drawing coords; first floor shifted by −347 px) ----
-const OX = 23, OY = 43, PXW = 291-23, PXL = 591-43;
-const S = 6.89/PXW;
+// ---- plan data in FEET, from the dimensioned drawings (origin = outer top-left corner, y runs front-ward) ----
+// 23'-0" × 47'-0" outer, 10" outer walls, 6" partitions
+const OX = 0, OY = 0, PXW = 23, PXL = 47;
+const S = 0.3048;
 const PW = PXW*S, PL = PXL*S;
 const H = 3.0, DH = 2.1, SILL = 0.9, E = H+0.05, SLAB = 0.13, PLINTH = 0.45;
 const F2 = E+SLAB;                 // first-floor level
@@ -132,59 +133,62 @@ const wx = x => (x-OX)*S - PW/2, wz = y => (y-OY)*S - PL/2;
 // [x1,y1,x2,y2, openings[[a,b,type]], height?]
 const LEVELS = [
   {b:0, walls:[
-    [23,43,291,53,[]],
-    [23,581,291,591,[[47,110,'d'],[155,225,'w']]],
-    [23,53,33,581,[[180,220,'w']]],
-    [281,53,291,581,[[178,212,'w'],[473,508,'w']]],
-    [33,133,281,143,[[87,122,'d']]],
-    [33,255,85,261,[]], [120,255,125,261,[]],
-    [125,143,131,323,[[270,308,'d']]],
-    [131,316,281,323,[]],
-    [210,267,216,316,[[278,316,'d']]],
-    [210,261,281,267,[]],
-    [141,395,281,403,[]],
+    [0,0,23,0.833,[]],
+    [0,46.167,23,47,[[1.81,7.34,'d'],[11.41,17.34,'w']]],
+    [0,0.833,0.833,46.167,[[12.19,15.35,'w']]],
+    [22.167,0.833,23,46.167,[[11.57,14.56,'w'],[37.08,40.07,'w']]],
+    [0.833,7.833,22.167,8.667,[[5.93,8.87,'d']]],             // utility / kitchen wall (utility depth 7'-0")
+    [0.833,18.333,5.37,18.75,[]], [8.36,18.333,9.333,18.75,[]], // kitchen 8'-6" × 9'-8"
+    [9.333,8.667,9.833,23.7,[[19.5,22.9,'d']]],               // bedroom partition
+    [9.333,23.7,22.167,24.27,[]],                             // bedroom 12'-4" × 15'-0"
+    [15.82,19.19,16.38,23.7,[[20.2,23.3,'d']]],               // toilet 6'-0" × 4'-6"
+    [15.82,18.75,22.167,19.19,[]],
+    [10.17,30.2,22.167,31.04,[]],                             // stair 6'-0" wide; living 21'-4" × 15'-3"
   ]},
   {b:F2, walls:[
-    [23,133,291,143,[]],
-    [23,143,33,408,[[180,220,'w']]],
-    [281,143,291,408,[[178,212,'w']]],
-    [131,143,140,320,[]],
-    [33,320,281,328,[[44,72,'d'],[144,172,'d']]],
-    [33,398,281,408,[[51,78,'d'],[200,250,'w']]],
-    // terrace parapet
-    [23,581,291,591,[],1.0], [23,408,33,581,[],1.0], [281,408,291,581,[],1.0],
+    [0,7.833,23,8.667,[]],
+    [0,8.667,0.833,31.5,[[12.19,15.35,'w']]],
+    [22.167,8.667,23,31.5,[[11.57,14.56,'w']]],
+    [9.333,8.667,9.833,23.7,[]],                              // bedrooms 8'-6" and 12'-4" × 15'-0½"
+    [0.833,23.7,22.167,24.55,[[1.70,4.13,'d'],[10.42,12.9,'d']]],
+    [0.833,30.76,22.167,31.5,[[2.03,4.29,'d'],[15.0,18.0,'w']]], // lobby 6'-1¼"
+    // terrace 21'-4" × 14'-8¼" — parapet
+    [0,46.167,23,47,[],1.0], [0,31.5,0.833,46.167,[],1.0], [22.167,31.5,23,46.167,[],1.0],
   ]},
 ];
 const EXT_WIN = [
-  {ax:'x', a:155, b:225, f:591, n:[0,1]},
-  {ax:'y', a:180, b:220, f:23,  n:[-1,0]},
-  {ax:'y', a:178, b:212, f:291, n:[1,0]},
-  {ax:'y', a:473, b:508, f:291, n:[1,0]},
-  {ax:'y', a:180, b:220, f:23,  n:[-1,0], l:1},
-  {ax:'y', a:178, b:212, f:291, n:[1,0], l:1},
-  {ax:'x', a:200, b:250, f:408, n:[0,1], l:1},
+  {ax:'x', a:11.41, b:17.34, f:47, n:[0,1]},
+  {ax:'y', a:12.19, b:15.35, f:0,  n:[-1,0]},
+  {ax:'y', a:11.57, b:14.56, f:23, n:[1,0]},
+  {ax:'y', a:37.08, b:40.07, f:23, n:[1,0]},
+  {ax:'y', a:12.19, b:15.35, f:0,  n:[-1,0], l:1},
+  {ax:'y', a:11.57, b:14.56, f:23, n:[1,0], l:1},
+  {ax:'x', a:15.0,  b:18.0,  f:31.5, n:[0,1], l:1},
 ];
+// stair footprint (ft): x 10.73 → 22.167, y 24.27 → 30.2; landing starts at x 18.64
+const STAIR_FT = {x0:10.73, x1:22.167, y0:24.27, y1:30.2, land:18.64, nt:9};
+const STAIR_START_FT = STAIR_FT.land - STAIR_FT.nt*0.254/S;
 const ROOMS = [
-  {name:'Utility', rects:[[33,53,281,133]], c:'#b9c9d6', floor:'skid'},
-  {name:'Kitchen', rects:[[33,143,125,255]], c:'#e0c2b0', floor:'vit'},
-  {name:'Bedroom 1', rects:[[131,143,281,261],[131,261,210,316]], c:'#c5d3bd', floor:'vit'},
-  {name:'Toilet', rects:[[216,267,281,316]], c:'#a9d2d8', floor:'skid'},
-  {name:'Dining', rects:[[33,261,125,403],[125,323,141,403]], c:'#e3d3a8', floor:'vit'},
-  {name:'Staircase', rects:[[141,323,281,395]], c:'#cfc6b8', floor:'granite'},
-  {name:'Living hall', rects:[[33,403,281,581]], c:'#d6c6d8', floor:'vit'},
-  {name:'Bedroom 2', rects:[[33,143,131,320]], c:'#bfd0c4', floor:'vit', l:1},
-  {name:'Bedroom 3', rects:[[140,143,281,320]], c:'#c9d6b6', floor:'vit', l:1},
-  {name:'Lobby', rects:[[33,328,167,398]], c:'#d9cdbd', floor:'vit', l:1},
-  {name:'Terrace', rects:[[33,408,281,581]], c:'#d8a48c', floor:'terr', l:1},
+  {name:'Utility', rects:[[0.833,0.833,22.167,7.833]], c:'#b9c9d6', floor:'skid'},
+  {name:'Kitchen', rects:[[0.833,8.667,9.333,18.333]], c:'#e0c2b0', floor:'vit'},
+  {name:'Bedroom 1', rects:[[9.833,8.667,22.167,18.75],[9.833,18.75,15.82,23.7]], c:'#c5d3bd', floor:'vit'},
+  {name:'Toilet', rects:[[16.38,19.19,22.167,23.7]], c:'#a9d2d8', floor:'skid'},
+  {name:'Dining', rects:[[0.833,18.75,9.333,24.27],[0.833,24.27,10.73,31.04]], c:'#e3d3a8', floor:'vit'},
+  {name:'Staircase', rects:[[10.73,24.27,22.167,30.2]], c:'#cfc6b8', floor:'granite'},
+  {name:'Living hall', rects:[[0.833,31.04,22.167,46.167]], c:'#d6c6d8', floor:'vit'},
+  {name:'Bedroom 2', rects:[[0.833,8.667,9.333,23.7]], c:'#bfd0c4', floor:'vit', l:1},
+  {name:'Bedroom 3', rects:[[9.833,8.667,22.167,23.7]], c:'#c9d6b6', floor:'vit', l:1},
+  {name:'Lobby', rects:[[0.833,24.55,STAIR_START_FT,30.76],[STAIR_START_FT,30.2,22.167,30.76]], c:'#d9cdbd', floor:'vit', l:1},
+  {name:'Terrace', rects:[[0.833,31.5,22.167,46.167]], c:'#d8a48c', floor:'terr', l:1},
 ];
 const DOORS = [
-  {h:[122,138], j:[87,138], o:[0,1]},
-  {h:[128,308], j:[128,270], o:[1,0]},
-  {h:[213,316], j:[213,278], o:[1,0]},
-  {h:[110,586], j:[47,586], o:[0,-1]},
-  {h:[44,324], j:[72,324], o:[0,-1], l:1},
-  {h:[144,324], j:[172,324], o:[0,-1], l:1},
-  {h:[51,403], j:[78,403], o:[0,-1], l:1},
+  {h:[8.87,8.25], j:[5.93,8.25], o:[0,1]},
+  {h:[9.583,22.9], j:[9.583,19.5], o:[1,0]},
+  {h:[16.1,23.3], j:[16.1,20.2], o:[1,0]},
+  {h:[7.34,46.58], j:[1.81,46.58], o:[0,-1]},
+  {h:[1.70,24.12], j:[4.13,24.12], o:[0,-1], l:1},
+  {h:[10.42,24.12], j:[12.9,24.12], o:[0,-1], l:1},
+  {h:[2.03,31.13], j:[4.29,31.13], o:[0,-1], l:1},
 ];
 const LVB = l => l ? F2 : 0;
 
@@ -402,7 +406,7 @@ ROOMS.forEach(r=>{
   roomObjs.push({...r,base,mat,meshes,area,cx,cz,el,lab});
 });
 function dim(text,x,y,z){const d=document.createElement('div');d.className='dim';d.textContent=text;const o=new CSS2DObject(d);o.position.set(x,y,z);scene.add(o);return o;}
-const dims=[dim(`${PW.toFixed(2)} m`,0,0.05,-PL/2-0.6), dim(`${PL.toFixed(2)} m`,-PW/2-0.7,0.05,0)];
+const dims=[dim(`23′-0″ · ${PW.toFixed(2)} m`,0,0.05,-PL/2-0.6), dim(`47′-0″ · ${PL.toFixed(2)} m`,-PW/2-0.7,0.05,0)];
 
 // ---- doors: teak leaf + brass handle ----
 const brass = std(0xb8913a,.3,{metalness:.9});
@@ -426,44 +430,51 @@ const doorObjs = DOORS.map(d=>{
 
 // ---- furniture (plan px, heights in m above its floor, level) ----
 function bed(x0,y0,x1,y1,l=0){
-  const mx=(x0+x1)/2;
+  const mx=(x0+x1)/2, f=0.08;
   return [
-    [x0,y0,x1,y0+4,0,1.0,'teak',l], [x0,y0+4,x1,y1,0.1,0.42,'teak',l],
-    [x0+1,y0+5,x0+4,y0+8,0,0.1,'teak',l],[x1-4,y0+5,x1-1,y0+8,0,0.1,'teak',l],
-    [x0+1,y1-4,x0+4,y1-1,0,0.1,'teak',l],[x1-4,y1-4,x1-1,y1-1,0,0.1,'teak',l],
-    [x0+2,y0+5,x1-2,y1-2,0.42,0.6,'fabric',l],
-    [x0+5,y0+6,mx-2,y0+16,0.6,0.7,'pillow',l],[mx+2,y0+6,x1-5,y0+16,0.6,0.7,'pillow',l],
-    [x0+2,y0+(y1-y0)*0.58,x1-2,y1-2,0.6,0.63,'rug',l],
+    [x0,y0,x1,y0+0.25,0,1.0,'teak',l], [x0,y0+0.25,x1,y1,0.1,0.42,'teak',l],
+    [x0+f,y0+0.3,x0+f+0.2,y0+0.5,0,0.1,'teak',l],[x1-f-0.2,y0+0.3,x1-f,y0+0.5,0,0.1,'teak',l],
+    [x0+f,y1-0.28,x0+f+0.2,y1-0.08,0,0.1,'teak',l],[x1-f-0.2,y1-0.28,x1-f,y1-0.08,0,0.1,'teak',l],
+    [x0+0.1,y0+0.3,x1-0.1,y1-0.1,0.42,0.6,'fabric',l],
+    [x0+0.3,y0+0.35,mx-0.1,y0+1.2,0.6,0.7,'pillow',l],[mx+0.1,y0+0.35,x1-0.3,y0+1.2,0.6,0.7,'pillow',l],
+    [x0+0.1,y0+(y1-y0)*0.58,x1-0.1,y1-0.1,0.6,0.63,'rug',l],
   ];
 }
+function table4(x0,y0,x1,y1,h,top,l=0){   // top + 4 legs
+  const s=0.15, i=0.1;
+  return [[x0,y0,x1,y1,h-0.04,h,top,l],
+    [x0+i,y0+i,x0+i+s,y0+i+s,0,h-0.04,top,l],[x1-i-s,y0+i,x1-i,y0+i+s,0,h-0.04,top,l],
+    [x0+i,y1-i-s,x0+i+s,y1-i,0,h-0.04,top,l],[x1-i-s,y1-i-s,x1-i,y1-i,0,h-0.04,top,l]];
+}
 const FURN = [
-  ...bed(203,143,263,223),
-  [131,143,160,258,0,2.1,'teak'],                                        // wardrobe
-  [33,143,85,165,0,0.8,'cabinet'], [33,165,55,225,0,0.8,'cabinet'],       // kitchen platform
-  [33,143,87,167,0.8,0.84,'granite'], [33,167,57,225,0.8,0.84,'granite'],
-  [96,215,121,252,0,1.8,'fridge'],
-  [258,268,277,276,0,0.75,'ceramic'], [260,276,275,300,0,0.4,'ceramic'],  // WC
-  [183,405,241,423,0,0.5,'teak'], [190,403.5,234,405.5,0.75,1.4,'screen'], // TV unit
+  ...bed(15.5,8.667,20.6,15.6),                                                   // bedroom 1
+  [9.833,8.667,11.75,18.6,0,2.1,'teak'],                                          // wardrobe
+  [0.833,8.667,5.37,10.72,0,0.8,'cabinet'], [0.833,10.72,2.82,15.63,0,0.8,'cabinet'], // kitchen platform
+  [0.833,8.667,5.42,10.77,0.8,0.84,'granite'], [0.833,10.77,2.87,15.63,0.8,0.84,'granite'],
+  [7.2,16.0,9.2,18.2,0,1.8,'fridge'],
+  [20.17,19.3,21.92,20.03,0,0.75,'ceramic'], [20.4,20.03,21.7,22.2,0,0.4,'ceramic'], // WC
+  [13.73,31.04,18.64,32.6,0,0.5,'teak'], [14.2,31.06,18.2,31.16,0.75,1.4,'screen'],   // TV unit
   // dining table + 4 chairs
-  [55,300,105,360,0.72,0.76,'teak'],
-  [56,301,59,304,0,0.72,'teak'],[101,301,104,304,0,0.72,'teak'],[56,356,59,359,0,0.72,'teak'],[101,356,104,359,0,0.72,'teak'],
-  [42,310,53,330,0,0.46,'teak'],[40,310,43,330,0.46,0.92,'teak'],[42,335,53,355,0,0.46,'teak'],[40,335,43,355,0.46,0.92,'teak'],
-  [107,310,118,330,0,0.46,'teak'],[117,310,120,330,0.46,0.92,'teak'],[107,335,118,355,0,0.46,'teak'],[117,335,120,355,0.46,0.92,'teak'],
-  // living
-  [150,440,270,545,0.02,0.03,'rug'],
-  [185,465,235,490,0.36,0.42,'teak'],[187,467,190,470,0,0.36,'teak'],[230,467,233,470,0,0.36,'teak'],[187,485,190,488,0,0.36,'teak'],[230,485,233,488,0,0.36,'teak'],
-  [165,505,255,537,0.08,0.4,'sofa'], [171,505,249,529,0.4,0.5,'sofa2'], [165,529,255,537,0.08,0.85,'sofa'],
-  [165,505,171,529,0.08,0.62,'sofa'], [249,505,255,529,0.08,0.62,'sofa'],
-  [171,525,209,529,0.5,0.8,'sofa2'],[211,525,249,529,0.5,0.8,'sofa2'],
+  ...table4(2.5,22.6,6.5,27.4,0.76,'teak'),
+  [1.4,23.3,2.4,24.9,0,0.46,'teak'],[1.25,23.3,1.45,24.9,0.46,0.92,'teak'],
+  [1.4,25.1,2.4,26.7,0,0.46,'teak'],[1.25,25.1,1.45,26.7,0.46,0.92,'teak'],
+  [6.6,23.3,7.6,24.9,0,0.46,'teak'],[7.55,23.3,7.75,24.9,0.46,0.92,'teak'],
+  [6.6,25.1,7.6,26.7,0,0.46,'teak'],[7.55,25.1,7.75,26.7,0.46,0.92,'teak'],
+  // living: rug, coffee table, 3-seater facing the TV
+  [12.0,33.5,20.0,40.3,0.02,0.03,'rug'],
+  ...table4(14.5,34.3,17.5,35.8,0.42,'teak'),
+  [12.5,37.2,19.5,39.6,0.08,0.4,'sofa'], [13.0,37.2,19.0,39.0,0.4,0.5,'sofa2'], [12.5,39.0,19.5,39.6,0.08,0.85,'sofa'],
+  [12.5,37.2,13.0,39.0,0.08,0.62,'sofa'], [19.0,37.2,19.5,39.0,0.08,0.62,'sofa'],
+  [13.0,38.7,15.95,39.0,0.5,0.8,'sofa2'],[16.05,38.7,19.0,39.0,0.5,0.8,'sofa2'],
   // first floor
-  ...bed(41,143,101,223,1), ...bed(216,143,276,223,1),
+  ...bed(1.7,8.667,6.8,15.6,1), ...bed(16.7,8.667,21.8,15.6,1),
 ];
 
-// ---- staircase (same footprint on both floors) ----
+// ---- staircase: U-shaped, 9 treads × 254 mm per flight, 20 risers ground → first ----
 const STAIR = (()=>{
-  const sx1=wx(281), sz0=wz(323), sz1=wz(395), mid=(sz0+sz1)/2;
-  const R=F2/18, T=0.25, Lx=wx(245), startX=Lx-8*T;
-  return {sx1,sz0,sz1,mid,R,T,Lx,startX};
+  const sx1=wx(STAIR_FT.x1), sz0=wz(STAIR_FT.y0), sz1=wz(STAIR_FT.y1), mid=(sz0+sz1)/2;
+  const NT=STAIR_FT.nt, R=F2/(2*NT+2), T=0.254, Lx=wx(STAIR_FT.land), startX=Lx-NT*T;
+  return {sx1,sz0,sz1,mid,R,T,Lx,startX,NT};
 })();
 
 // ---- walls, slabs, frames, furniture, stairs (rebuilt when the cut moves) ----
@@ -479,26 +490,25 @@ function solidW(x0,x1,z0,z1,yb,yt,cut,mat){
 }
 function slabWithHole(X0,X1,Z0,Z1,yb,cut){
   const {startX:hx0,sx1:hx1,sz0:hz0,sz1:hz1}=STAIR, yt=yb+SLAB;
-  const m=[M.rcc,M.rcc,M.rcc,M.rcc,M.rcc,M.rcc];
   solidW(X0,X1,Z0,hz0,yb,yt,cut,M.rcc); solidW(X0,X1,hz1,Z1,yb,yt,cut,M.rcc);
   solidW(X0,hx0,hz0,hz1,yb,yt,cut,M.rcc); solidW(hx1,X1,hz0,hz1,yb,yt,cut,M.rcc);
 }
 function stairFlight(b,cut){
-  const {sx1,sz0,sz1,mid,R,T,Lx,startX}=STAIR, g=0.125, RH=0.9;
-  for(let i=0;i<8;i++) solidW(startX+i*T,startX+(i+1)*T,sz0,mid-g,b,b+(i+1)*R,cut,M.step);   // flight 1 → +x
-  solidW(Lx,sx1,sz0,sz1,b,b+9*R,cut,M.step);                                                // half landing
-  for(let j=0;j<8;j++) solidW(Lx-(j+1)*T,Lx-j*T,mid+g,sz1,b,b+(10+j)*R,cut,M.step);          // flight 2 → −x
+  const {sx1,sz0,sz1,mid,R,T,Lx,startX,NT}=STAIR, g=0.125, RH=0.9;
+  for(let i=0;i<NT;i++) solidW(startX+i*T,startX+(i+1)*T,sz0,mid-g,b,b+(i+1)*R,cut,M.step);    // flight 1 → +x
+  solidW(Lx,sx1,sz0,sz1,b,b+(NT+1)*R,cut,M.step);                                            // half landing
+  for(let j=0;j<NT;j++) solidW(Lx-(j+1)*T,Lx-j*T,mid+g,sz1,b,b+(NT+2+j)*R,cut,M.step);        // flight 2 → −x
   const show=y=>cut>=TOP-1e-6 || y<=cut;
-  const zA=mid-g+0.04, zB=mid+g-0.04;
-  if(show(b+9*R+RH)) wallGroup.add(cyl(V(startX,b+R+RH,zA),V(Lx,b+9*R+RH,zA),0.025,M.rail));
-  if(show(b+9*R+RH)) wallGroup.add(cyl(V(Lx,b+9*R+RH,zA),V(Lx,b+9*R+RH,zB),0.025,M.rail));
-  if(show(b+17*R+RH)) wallGroup.add(cyl(V(Lx,b+9*R+RH,zB),V(startX,b+17*R+RH,zB),0.025,M.rail));
-  for(let i=0;i<8;i++){
-    const x=startX+(i+.5)*T, y1=b+(i+1)*R, y2=b+(10+(7-i))*R;
+  const zA=mid-g+0.04, zB=mid+g-0.04, yL=b+(NT+1)*R+RH;
+  if(show(yL)) wallGroup.add(cyl(V(startX,b+R+RH,zA),V(Lx,yL,zA),0.025,M.rail));
+  if(show(yL)) wallGroup.add(cyl(V(Lx,yL,zA),V(Lx,yL,zB),0.025,M.rail));
+  if(show(b+(2*NT+1)*R+RH)) wallGroup.add(cyl(V(Lx,yL,zB),V(startX,b+(2*NT+1)*R+RH,zB),0.025,M.rail));
+  for(let i=0;i<NT;i++){
+    const x=startX+(i+.5)*T, y1=b+(i+1)*R, y2=b+(NT+2+(NT-1-i))*R;
     if(show(y1+RH)) wallGroup.add(cyl(V(x,y1,zA),V(x,y1+RH-0.02+R/2,zA),0.012,M.rail,6));
     if(show(y2+RH)) wallGroup.add(cyl(V(x,y2,zB),V(x,y2+RH-0.02-R/2,zB),0.012,M.rail,6));
   }
-  [zA,zB].forEach(z=>{ if(show(b+9*R+RH)) wallGroup.add(cyl(V(Lx+0.02,b+9*R,z),V(Lx+0.02,b+9*R+RH,z),0.03,M.rail,8)); });
+  [zA,zB].forEach(z=>{ if(show(yL)) wallGroup.add(cyl(V(Lx+0.02,b+(NT+1)*R,z),V(Lx+0.02,yL,z),0.03,M.rail,8)); });
 }
 // first-floor balustrade along the open edge of the stair void (the stair ends here)
 function stairGuard(cut){
@@ -517,7 +527,7 @@ function buildWalls(cut){
     const horiz=(x2-x1)>(y2-y1);
     const [a0,a1]=horiz?[x1,x2]:[y1,y2];
     const seg=(a,c,yb,yt,m)=>horiz?piece(a,y1,c,y2,yb,yt,cut,m):piece(x1,a,x2,c,yb,yt,cut,m);
-    const segIn=(a,c,yb,yt,m)=>horiz?piece(a,y1+1,c,y2-1,yb,yt,cut,m):piece(x1+1,a,x2-1,c,yb,yt,cut,m);
+    const segIn=(a,c,yb,yt,m)=>horiz?piece(a,y1+0.03,c,y2-0.03,yb,yt,cut,m):piece(x1+0.03,a,x2-0.03,c,yb,yt,cut,m);
     let p=a0;
     for(const [a,c,t] of [...ops].sort((m,n)=>m[0]-n[0])){
       seg(p,a,b,WH); seg(a,c,b+DH,WH);
@@ -530,12 +540,12 @@ function buildWalls(cut){
         const gt=clampTop(b+DH-0.07,cut), gb=b+SILL+0.07;
         if(gt>gb){
           const mid=horiz?(y1+y2)/2:(x1+x2)/2, cc=(a+c)/2;
-          const g=horiz?box(a+fw,mid-1,c-fw,mid+1,gb,gt,M.glass):box(mid-1,a+fw,mid+1,c-fw,gb,gt,M.glass);
+          const g=horiz?box(a+fw,mid-0.02,c-fw,mid+0.02,gb,gt,M.glass):box(mid-0.02,a+fw,mid+0.02,c-fw,gb,gt,M.glass);
           g.castShadow=false; wallGroup.add(g);
-          wallGroup.add(horiz?box(cc-1,mid-1.5,cc+1,mid+1.5,gb,gt,M.frame):box(mid-1.5,cc-1,mid+1.5,cc+1,gb,gt,M.frame));
+          wallGroup.add(horiz?box(cc-0.1,mid-0.15,cc+0.1,mid+0.15,gb,gt,M.frame):box(mid-0.15,cc-0.1,mid+0.15,cc+0.1,gb,gt,M.frame));
           const len=(c-a)*S-0.14, n=Math.max(2,Math.round(len/0.12));
           for(let k=1;k<n;k++){
-            const t2=a+fw+(k/n)*(c-a-2*fw), off=mid+2.5;
+            const t2=a+fw+(k/n)*(c-a-2*fw), off=mid+0.2;
             const A=horiz?V(wx(t2),gb,wz(off)):V(wx(off),gb,wz(t2));
             const B=A.clone(); B.y=gt;
             wallGroup.add(cyl(A,B,0.007,M.grill,6));
@@ -548,8 +558,8 @@ function buildWalls(cut){
   }
   // slabs: first floor (over the main block, not the utility) and roof (over the first-floor rooms)
   const SOV=0.2, X0=-PW/2-SOV, X1=PW/2+SOV;
-  slabWithHole(X0,X1,wz(133),PL/2+SOV,E,cut);
-  solidW(X0,X1,wz(133)-SOV,wz(408)+SOV,F2+E,F2+E+SLAB,cut,M.rcc);
+  slabWithHole(X0,X1,wz(7.833),PL/2+SOV,E,cut);
+  solidW(X0,X1,wz(7.833)-SOV,wz(31.5)+SOV,F2+E,F2+E+SLAB,cut,M.rcc);
 
   FURN.forEach(([x1,y1,x2,y2,yb,yt,m,l])=>{const b=LVB(l); piece(x1,y1,x2,y2,b+yb,b+yt,cut,M[m]);});
   stairFlight(0,cut); stairGuard(cut);
@@ -564,14 +574,14 @@ function buildWalls(cut){
 // ---- exterior ----
 const ext = new THREE.Group(); scene.add(ext);
 const xa=-PW/2, xb=PW/2, za=-PL/2, zb=PL/2;
-const zBack=wz(133), zFF=wz(408);
+const zBack=wz(7.833), zFF=wz(31.5);
 
 // cornice bands
 const ce=0.08/S;
-[[23-ce,581,291+ce,591+ce],[23-ce,133,33,581],[281,133,291+ce,581]].forEach(r=>ext.add(box(...r,H-0.15,E,M.trim)));
-[[23-ce,133-ce,291+ce,143],[23-ce,398,291+ce,408+ce],[23-ce,143,33,398],[281,143,291+ce,398]].forEach(r=>ext.add(box(...r,F2+H-0.15,F2+E,M.trim)));
+[[0-ce,46.167,23+ce,47+ce],[0-ce,7.833,0.833,46.167],[22.167,7.833,23+ce,46.167]].forEach(r=>ext.add(box(...r,H-0.15,E,M.trim)));
+[[0-ce,7.833-ce,23+ce,8.667],[0-ce,30.76,23+ce,31.5+ce],[0-ce,8.667,0.833,30.76],[22.167,8.667,23+ce,30.76]].forEach(r=>ext.add(box(...r,F2+H-0.15,F2+E,M.trim)));
 // terrace parapet coping
-[[23-2,581-2,291+2,591+2],[23-2,408,33+2,581],[281-2,408,291+2,581]].forEach(r=>ext.add(box(...r,F2+1.0,F2+1.06,M.trim)));
+[[-0.1,46.067,23.1,47.1],[-0.1,31.5,0.933,46.067],[22.067,31.5,23.1,46.067]].forEach(r=>ext.add(box(...r,F2+1.0,F2+1.06,M.trim)));
 
 // roof parapet + spouts
 {
@@ -599,7 +609,7 @@ const ce=0.08/S;
     ext.add(cyl(V(x,eY-0.06,za-OVr+0.05),V(x,hi-0.06,zBack),0.03,M.wood,6));
   }
   // gable infill on the two side walls
-  const t=10*S, sh=new THREE.Shape();
+  const t=(10/12)*S, sh=new THREE.Shape();
   sh.moveTo(za,H); sh.lineTo(zBack,H); sh.lineTo(zBack,hi-0.04); sh.lineTo(za,lo-0.02); sh.closePath();
   const geo=new THREE.ExtrudeGeometry(sh,{depth:t,bevelEnabled:false});
   [[xa+t],[xb]].forEach(([x])=>{const m=new THREE.Mesh(geo,M.wall); m.rotation.y=-Math.PI/2; m.position.x=x; m.castShadow=m.receiveShadow=true; ext.add(m);});
@@ -700,7 +710,7 @@ EXT_WIN.forEach(w=>{
   ext.add(boxW(ch.x,ch.y,ch.z,w.ax==='x'?len+0.4:0.6,0.08,w.ax==='x'?0.6:len+0.4,M.rcc));
 });
 // sunshade over the terrace door
-ext.add(boxW(wx(64.5),F2+DH+0.25,zFF+0.3,(78-51)*S+0.4,0.08,0.6,M.rcc));
+ext.add(boxW(wx(3.16),F2+DH+0.25,zFF+0.3,(4.29-2.03)*S+0.4,0.08,0.6,M.rcc));
 
 // compound wall, gate, path, trees
 {
