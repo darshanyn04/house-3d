@@ -3,7 +3,7 @@
 An interactive 3D model of a two-storey RCC house, built from the ground-floor and first-floor CAD plans.
 
 - **Ground floor:** utility (Mangalore-tile lean-to roof), kitchen, dining, bedroom with attached toilet, living hall and a U-shaped staircase
-- **First floor:** two bedrooms, a lobby and a front terrace with a parapet
+- **First floor:** two bedrooms, a lobby, and a front terrace with a parapet and a three-way (half-hip) clay-tile roof on columns
 - **Exterior:** a 10 × 10 ft clay-tile portico, a red-oxide plinth, louvred shutters, RCC sunshades, a compound wall and a gate
 
 ## Controls

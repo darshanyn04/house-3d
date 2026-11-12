@@ -66,8 +66,8 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   <div id="view"><div class="hint">Drag to orbit · scroll to zoom · right-drag to pan</div></div>
   <aside class="side">
     <div>
-      <h1>G+1 house, tiled portico &amp; utility</h1>
-      <p class="sub">Ground and first floors from your plans. The house is RCC, the portico and rear utility have clay-tile roofs, and the first floor opens onto a front terrace.</p>
+      <h1>G+1 house with tiled roofs</h1>
+      <p class="sub">Ground and first floors from your plans. The house is RCC, while the portico, rear utility and first-floor front terrace have clay-tile roofs.</p>
     </div>
     <div class="seg" role="group" aria-label="Mode">
       <button id="m-ext" aria-pressed="true">Exterior</button>
@@ -104,7 +104,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       <p class="lbl">Rooms</p>
       <ul class="rooms" id="rooms"></ul>
     </div>
-    <p class="note"><b>Ground floor:</b> utility, kitchen, dining, bedroom with attached toilet, living hall and staircase. The utility has a Mangalore-tile lean-to roof at about 23° against the first-floor back wall.<br><br><b>First floor:</b> two bedrooms and a lobby with the stair. A door from the lobby opens onto the front terrace, which has a 1.0 m parapet and clay floor tiles. The stair runs from the ground floor to the first floor only. A railing guards the stair opening in the lobby.<br><br><b>Construction:</b> 3.18 m floor to floor. The U-shaped stair has 18 risers of 177 mm. Finishes are lime plaster, vitrified tiles, granite, teak and a red-oxide portico.<br><br><b>Assumed, not drawn:</b> first-floor window positions, the fridge, dining table, sofa set, compound wall and trees.</p>
+    <p class="note"><b>Ground floor:</b> utility, kitchen, dining, bedroom with attached toilet, living hall and staircase. The utility has a Mangalore-tile lean-to roof at about 23° against the first-floor back wall.<br><br><b>First floor:</b> two bedrooms and a lobby with the stair. A door from the lobby opens onto the front terrace, which has a 1.0 m parapet, clay floor tiles and a three-way (half-hip) Mangalore-tile roof at 21° on Tuscan columns. The stair runs from the ground floor to the first floor only. A railing guards the stair opening in the lobby.<br><br><b>Construction:</b> 3.18 m floor to floor. The U-shaped stair has 18 risers of 177 mm. Finishes are lime plaster, vitrified tiles, granite, teak and a red-oxide portico.<br><br><b>Assumed, not drawn:</b> first-floor window positions, the fridge, dining table, sofa set, compound wall and trees.</p>
   </aside>
 </div>
 
@@ -603,6 +603,38 @@ const ce=0.08/S;
   sh.moveTo(za,H); sh.lineTo(zBack,H); sh.lineTo(zBack,hi-0.04); sh.lineTo(za,lo-0.02); sh.closePath();
   const geo=new THREE.ExtrudeGeometry(sh,{depth:t,bevelEnabled:false});
   [[xa+t],[xb]].forEach(([x])=>{const m=new THREE.Mesh(geo,M.wall); m.rotation.y=-Math.PI/2; m.position.x=x; m.castShadow=m.receiveShadow=true; ext.add(m);});
+}
+
+// terrace: three-way (half-hip) Mangalore-tile roof on columns, back edge against the first-floor wall
+{
+  const OV=0.45, P=21*Math.PI/180, eY=F2+2.4;
+  const x0=xa-OV, x1=xb+OV, zW=zFF, zF=zb+OV;
+  const b=(x1-x0)/2, top=eY+b*Math.tan(P), zH=zF-b;
+  const Rw=V(0,top,zW), Rf=V(0,top,zH);
+  const LF=V(x0,eY,zF), LW=V(x0,eY,zW), RF=V(x1,eY,zF), RW=V(x1,eY,zW);
+  ext.add(roofFace([LF,LW,Rw,Rf]));          // left slope
+  ext.add(roofFace([RW,RF,Rf,Rw]));          // right slope
+  ext.add(roofFace([LF,RF,Rf]));             // front hip
+  ext.add(cyl(Rw,Rf,0.085,M.ridge,12));
+  ext.add(cyl(LF,Rf,0.075,M.ridge,10)); ext.add(cyl(RF,Rf,0.075,M.ridge,10));
+  ext.add(cyl(LW,Rw,0.06,M.trim,8)); ext.add(cyl(RW,Rw,0.06,M.trim,8));   // flashing at the wall
+  ext.add(cyl(LF,RF,0.045,M.wood)); ext.add(cyl(LF,LW,0.045,M.wood)); ext.add(cyl(RF,RW,0.045,M.wood));
+  // exposed rafters under the side slopes
+  for(let z=zW+0.3; z<zH; z+=0.6){
+    ext.add(cyl(V(x0+0.05,eY-0.06,z),V(-0.05,top-0.08,z),0.03,M.wood,6));
+    ext.add(cyl(V(x1-0.05,eY-0.06,z),V(0.05,top-0.08,z),0.03,M.wood,6));
+  }
+  // columns on the parapet line + beam on three sides
+  const bY=eY-0.14, cx=[xa+0.14,0,xb-0.14], zc=zb-0.14, zm=(zW+zb)/2;
+  const posts=[...cx.map(x=>[x,zc]), [xa+0.14,zm], [xb-0.14,zm]];
+  posts.forEach(([x,z])=>{
+    const sh=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.12,bY-0.14-(F2+1.06),20),M.trim);
+    sh.position.set(x,(F2+1.06+bY-0.14)/2,z); sh.castShadow=sh.receiveShadow=true; ext.add(sh);
+    ext.add(boxW(x,F2+1.1,z,0.3,0.08,0.3,M.trim));
+    ext.add(boxW(x,bY-0.1,z,0.3,0.08,0.3,M.trim));
+  });
+  ext.add(boxW(0,bY,zc,PW,0.28,0.24,M.trim));
+  [xa+0.14,xb-0.14].forEach(x=>ext.add(boxW(x,bY,(zW+zc)/2,0.24,0.28,zc-zW,M.trim)));
 }
 
 // portico 10 × 10 ft
