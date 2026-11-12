@@ -104,7 +104,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       <p class="lbl">Rooms</p>
       <ul class="rooms" id="rooms"></ul>
     </div>
-    <p class="note"><b>Ground floor:</b> utility, kitchen, dining, bedroom with attached toilet, living hall and staircase. The utility has a Mangalore-tile lean-to roof at about 23° against the first-floor back wall.<br><br><b>First floor:</b> two bedrooms and a lobby with the stair. A door from the lobby opens onto the front terrace, which has a 1.0 m parapet, clay floor tiles and a three-way (half-hip) Mangalore-tile roof at 21° on Tuscan columns. The stair runs from the ground floor to the first floor only. A railing guards the stair opening in the lobby.<br><br><b>Construction:</b> 3.18 m floor to floor. The U-shaped stair has 18 risers of 177 mm. Finishes are lime plaster, vitrified tiles, granite, teak and a red-oxide portico.<br><br><b>Assumed, not drawn:</b> first-floor window positions, the fridge, dining table, sofa set, compound wall and trees.</p>
+    <p class="note"><b>Ground floor:</b> utility, kitchen, dining, bedroom with attached toilet, living hall and staircase. The utility has a Mangalore-tile lean-to roof at about 23° against the first-floor back wall.<br><br><b>First floor:</b> two bedrooms and a lobby with the stair. A door from the lobby opens onto the front terrace, which has a 1.0 m parapet, clay floor tiles and a three-way (half-hip) Mangalore-tile roof at 21° on Tuscan columns. The stair runs from the ground floor to the first floor only. A railing guards the stair opening in the lobby.<br><br><b>Construction:</b> 3.18 m floor to floor. The U-shaped stair has 18 risers of 177 mm. The portico and terrace both have three-way (half-hip) tiled roofs. Finishes are lime plaster, vitrified tiles, granite, teak and a red-oxide portico.<br><br><b>Assumed, not drawn:</b> first-floor window positions, the fridge, dining table, sofa set and compound wall.</p>
   </aside>
 </div>
 
@@ -661,21 +661,17 @@ for(let k=0;k<7;k++) ext.add(boxW(pMid,pE+0.02,pzW+0.2+k*(pD-0.2)/6,pW+0.5,0.04,
 {
   const PO=0.3, P2=30*Math.PI/180;
   const b=pW/2+PO, r=b*Math.tan(P2), gt=pE+r;
-  const zF=pzF+PO, zB=pzW+0.01;
-  const L0=V(pMid-b,pE,zF), L1=V(pMid-b,pE,zB), R0=V(pMid+b,pE,zF), R1=V(pMid+b,pE,zB);
-  const T0=V(pMid,gt,zF), T1=V(pMid,gt,zB);
-  ext.add(roofFace([L1,L0,T0,T1]));
-  ext.add(roofFace([R0,R1,T1,T0]));
-  ext.add(cyl(T0,T1,0.085,M.ridge,12));
-  ext.add(cyl(L0.clone().add(V(0,0,0.02)),T0.clone().add(V(0,0,0.02)),0.05,M.wood));
-  ext.add(cyl(R0.clone().add(V(0,0,0.02)),T0.clone().add(V(0,0,0.02)),0.05,M.wood));
-  ext.add(cyl(L0,L1,0.04,M.wood)); ext.add(cyl(R0,R1,0.04,M.wood));
-  const pr=(pW/2)*Math.tan(P2);
-  const shp=new THREE.Shape(); shp.moveTo(-pW/2,0); shp.lineTo(pW/2,0); shp.lineTo(0,pr*0.96); shp.closePath();
-  const ped=new THREE.Mesh(new THREE.ExtrudeGeometry(shp,{depth:0.1,bevelEnabled:false}),M.trim);
-  ped.position.set(pMid,pE,colZ+0.08); ped.castShadow=true; ext.add(ped);
-  const vent=new THREE.Mesh(new THREE.CircleGeometry(0.15,28),M.wood);
-  vent.position.set(pMid,pE+pr*0.38,colZ+0.185); ext.add(vent);
+  // three-way (half-hip): slopes to the front, left and right; back edge against the house wall
+  const zF=pzF+PO, zB=pzW+0.01, zH=zF-b;
+  const LF=V(pMid-b,pE,zF), LW=V(pMid-b,pE,zB), RF=V(pMid+b,pE,zF), RW=V(pMid+b,pE,zB);
+  const Rf=V(pMid,gt,zH), Rw=V(pMid,gt,zB);
+  ext.add(roofFace([LF,LW,Rw,Rf]));
+  ext.add(roofFace([RW,RF,Rf,Rw]));
+  ext.add(roofFace([LF,RF,Rf]));
+  ext.add(cyl(Rw,Rf,0.085,M.ridge,12));
+  ext.add(cyl(LF,Rf,0.075,M.ridge,10)); ext.add(cyl(RF,Rf,0.075,M.ridge,10));
+  ext.add(cyl(LW,Rw,0.06,M.trim,8)); ext.add(cyl(RW,Rw,0.06,M.trim,8));
+  ext.add(cyl(LF,RF,0.045,M.wood)); ext.add(cyl(LF,LW,0.045,M.wood)); ext.add(cyl(RF,RW,0.045,M.wood));
 }
 const pot=std(0x9a4a2c,.9);
 function plant(x,y,z,s=1){
@@ -722,15 +718,6 @@ ext.add(boxW(wx(64.5),F2+DH+0.25,zFF+0.3,(78-51)*S+0.4,0.08,0.6,M.rcc));
   });
   const pz0=pzF+0.6, pz1=cz1-t;
   ext.add(boxW(pMid,g0+0.015,(pz0+pz1)/2,1.6,0.03,pz1-pz0,M.stone));
-  function tree(x,z,s){
-    const tr=new THREE.Mesh(new THREE.CylinderGeometry(0.09*s,0.14*s,2.4*s,8),M.trunk);
-    tr.position.set(x,g0+1.2*s,z); tr.castShadow=true; ext.add(tr);
-    for(let i=0;i<5;i++){
-      const f=new THREE.Mesh(new THREE.IcosahedronGeometry((0.75+rnd()*0.4)*s,1),i%2?M.leaf:M.leaf2);
-      f.position.set(x+(rnd()-.5)*1.2*s,g0+(2.5+rnd()*0.9)*s,z+(rnd()-.5)*1.2*s); f.castShadow=true; ext.add(f);
-    }
-  }
-  tree(1.6,zb+4.4,1.25); tree(cx1-0.6,za+0.4,0.95); tree(cx0+0.8,zb+3.6,0.85);
   for(let x=pMid+1.3;x<cx1-0.4;x+=0.7){const h=new THREE.Mesh(new THREE.IcosahedronGeometry(0.38,1),M.leaf2);h.position.set(x,g0+0.3,cz1-0.55);h.castShadow=true;ext.add(h);}
 }
 
