@@ -1,0 +1,15 @@
+# G+1 House 3D
+
+An interactive 3D model of a two-storey RCC house, built from the ground-floor and first-floor CAD plans.
+
+- **Ground floor:** utility (Mangalore-tile lean-to roof), kitchen, dining, bedroom with attached toilet, living hall and a U-shaped staircase
+- **First floor:** two bedrooms, a lobby and a front terrace with a parapet
+- **Exterior:** a 10 × 10 ft clay-tile portico, a red-oxide plinth, louvred shutters, RCC sunshades, a compound wall and a gate
+
+## Controls
+- **Exterior / Cutaway:** switches between the outside view and a section through the house
+- **Ground floor / First floor:** cuts through each level about 1.5 m above its floor
+- **Section cut height:** lowers the cut plane anywhere from 0.15 m to 6.18 m
+- **Rooms:** click a room to highlight it and fly to it
+
+It is a single `index.html` file. three.js (r160) loads from the jsDelivr CDN.
