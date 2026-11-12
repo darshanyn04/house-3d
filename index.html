@@ -104,7 +104,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       <p class="lbl">Rooms</p>
       <ul class="rooms" id="rooms"></ul>
     </div>
-    <p class="note"><b>Ground floor:</b> utility, kitchen, dining, bedroom with attached toilet, living hall and staircase. The utility has a Mangalore-tile lean-to roof at about 23° against the first-floor back wall.<br><br><b>First floor:</b> two bedrooms and a lobby with the stair. A door from the lobby opens onto the front terrace, which has a 1.0 m parapet and clay floor tiles. The stair continues to a stair room (mumty) on the roof.<br><br><b>Construction:</b> 3.18 m floor to floor. The U-shaped stair has 18 risers of 177 mm per floor. Finishes are lime plaster, vitrified tiles, granite, teak and a red-oxide portico.<br><br><b>Assumed, not drawn:</b> first-floor window positions, the fridge, dining table, sofa set, compound wall and trees.</p>
+    <p class="note"><b>Ground floor:</b> utility, kitchen, dining, bedroom with attached toilet, living hall and staircase. The utility has a Mangalore-tile lean-to roof at about 23° against the first-floor back wall.<br><br><b>First floor:</b> two bedrooms and a lobby with the stair. A door from the lobby opens onto the front terrace, which has a 1.0 m parapet and clay floor tiles. The stair runs from the ground floor to the first floor only. A railing guards the stair opening in the lobby.<br><br><b>Construction:</b> 3.18 m floor to floor. The U-shaped stair has 18 risers of 177 mm. Finishes are lime plaster, vitrified tiles, granite, teak and a red-oxide portico.<br><br><b>Assumed, not drawn:</b> first-floor window positions, the fridge, dining table, sofa set, compound wall and trees.</p>
   </aside>
 </div>
 
@@ -500,6 +500,15 @@ function stairFlight(b,cut){
   }
   [zA,zB].forEach(z=>{ if(show(b+9*R+RH)) wallGroup.add(cyl(V(Lx+0.02,b+9*R,z),V(Lx+0.02,b+9*R+RH,z),0.03,M.rail,8)); });
 }
+// first-floor balustrade along the open edge of the stair void (the stair ends here)
+function stairGuard(cut){
+  const {sz0,mid,startX}=STAIR, b=F2, RH=0.9, g=0.125;
+  if(!(cut>=TOP-1e-6 || b+RH<=cut)) return;
+  const x=startX-0.03, z1=mid+g-0.04;
+  wallGroup.add(cyl(V(x,b+RH,sz0+0.05),V(x,b+RH,z1),0.025,M.rail));
+  for(let z=sz0+0.12; z<z1-0.02; z+=0.12) wallGroup.add(cyl(V(x,b,z),V(x,b+RH,z),0.012,M.rail,6));
+  wallGroup.add(cyl(V(x,b,z1),V(x,b+RH,z1),0.03,M.rail,8));
+}
 function buildWalls(cut){
   wallGroup.children.forEach(c=>c.geometry.dispose()); wallGroup.clear();
   const fw=0.07/S;
@@ -540,10 +549,10 @@ function buildWalls(cut){
   // slabs: first floor (over the main block, not the utility) and roof (over the first-floor rooms)
   const SOV=0.2, X0=-PW/2-SOV, X1=PW/2+SOV;
   slabWithHole(X0,X1,wz(133),PL/2+SOV,E,cut);
-  slabWithHole(X0,X1,wz(133)-SOV,wz(408)+SOV,F2+E,cut);
+  solidW(X0,X1,wz(133)-SOV,wz(408)+SOV,F2+E,F2+E+SLAB,cut,M.rcc);
 
   FURN.forEach(([x1,y1,x2,y2,yb,yt,m,l])=>{const b=LVB(l); piece(x1,y1,x2,y2,b+yb,b+yt,cut,M[m]);});
-  stairFlight(0,cut); stairFlight(F2,cut);
+  stairFlight(0,cut); stairGuard(cut);
 
   doorObjs.forEach(d=>{
     const h=cut>=TOP-1e-6 ? DH-0.08 : Math.min(DH-0.08,cut-d.base);
@@ -575,23 +584,6 @@ const ce=0.08/S;
   [[xa-0.15,zb-1],[xb+0.15,zb-1]].forEach(([x,z])=>ext.add(boxW(x,F2+0.05,z,0.3,0.08,0.1,M.rcc)));
 }
 
-// stair room (mumty) on the roof, door onto the roof at the arrival side
-{
-  const mx0=wx(141), mx1=xb, mz0=wz(316), mz1=wz(403), t=0.115, mh=2.4, b=ROOF;
-  const y=b+mh/2;
-  ext.add(boxW((mx0+mx1)/2,y,mz0+t/2,mx1-mx0,mh,t,M.wall));
-  ext.add(boxW((mx0+mx1)/2,y,mz1-t/2,mx1-mx0,mh,t,M.wall));
-  ext.add(boxW(mx1-t/2,y,(mz0+mz1)/2,t,mh,mz1-mz0,M.wall));
-  const dz1=STAIR.sz1-0.05, dz0=dz1-0.9;
-  ext.add(boxW(mx0+t/2,y,(mz0+dz0)/2,t,mh,dz0-mz0,M.wall));
-  ext.add(boxW(mx0+t/2,y,(dz1+mz1)/2,t,mh,mz1-dz1,M.wall));
-  ext.add(boxW(mx0+t/2,b+DH+(mh-DH)/2,(dz0+dz1)/2,t,mh-DH,dz1-dz0,M.wall));
-  ext.add(boxW(mx0+t/2,b+DH/2,dz0+0.035,t+0.02,DH,0.07,M.frame));
-  ext.add(boxW(mx0+t/2,b+DH/2,dz1-0.035,t+0.02,DH,0.07,M.frame));
-  ext.add(boxW(mx0-0.4,b+DH/2,dz1-0.09,0.76,DH-0.05,0.04,M.door));
-  ext.add(boxW((mx0+mx1)/2-0.1,b+mh+0.06,(mz0+mz1)/2,mx1-mx0+0.4,0.12,mz1-mz0+0.4,M.rcc));
-  ext.add(boxW(mx0-0.25,b+DH+0.2,(dz0+dz1)/2,0.5,0.07,1.3,M.rcc));
-}
 
 // utility: Mangalore-tile lean-to against the first-floor back wall
 {
