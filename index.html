@@ -50,7 +50,9 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .note{font-size:12px;color:var(--muted);line-height:1.45;border-top:1px solid var(--line);padding-top:12px;margin:0}
 .tag{font-family:"IBM Plex Sans Condensed",sans-serif;font-size:12px;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:3px 7px;border-radius:3px;white-space:nowrap;pointer-events:none;text-align:center;line-height:1.25}
 .tag b{font-weight:600;display:block}
-.tag span{font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--muted)}
+.tag span{display:block;font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--muted)}
+.tag span.ftin{font-size:11px;color:var(--ink)}
+.rooms small{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted)}
 .tag.hi{border-color:var(--accent);color:var(--accent)}
 .dim{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);pointer-events:none}
 .hint{position:absolute;left:12px;bottom:10px;font-size:12px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);pointer-events:none}
@@ -104,7 +106,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       <p class="lbl">Rooms</p>
       <ul class="rooms" id="rooms"></ul>
     </div>
-    <p class="note"><b>Ground floor:</b> utility, kitchen, dining, bedroom with attached toilet, living hall and staircase. The utility has a Mangalore-tile lean-to roof at about 23° against the first-floor back wall.<br><br><b>First floor:</b> two bedrooms and a lobby with the stair. A door from the lobby opens onto the front terrace, which has a 1.0 m parapet, clay floor tiles and a three-way (half-hip) Mangalore-tile roof at 21° on Tuscan columns. The stair runs from the ground floor to the first floor only. A railing guards the stair opening in the lobby.<br><br><b>Dimensions (from your drawing):</b> 23′ × 47′ overall with 10″ outer walls. Utility 7′ deep, kitchen 8′-6″ × 9′-8″, bedroom 1 12′-4″ × 15′, toilet 6′ × 4′-6″, stair 6′ wide, living 21′-4″ × 15′-3″. First floor: bedrooms 8′-6″ and 12′-4″ wide × 15′-0½″, lobby 6′-1¼″, terrace 21′-4″ × 14′-8¼″.<br><br><b>Construction:</b> 3.18 m floor to floor. The U-shaped stair has 9 treads of 254 mm per flight and 20 risers of 159 mm. The portico and terrace both have three-way (half-hip) tiled roofs. Finishes are lime plaster, vitrified tiles, granite, teak and a red-oxide portico.<br><br><b>Assumed, not drawn:</b> first-floor window positions, the fridge, dining table, sofa set and compound wall.</p>
+    <p class="note"><b>Ground floor:</b> utility, kitchen, dining, bedroom with attached toilet, living hall, staircase and a common bathroom (7′-6″ × 3′-0″) under the upper stair flight, with its door facing the dining area. Its floor is sunk 300 mm, so you go two steps down as you enter. The utility has a Mangalore-tile lean-to roof at about 23° against the first-floor back wall.<br><br><b>First floor:</b> two bedrooms and a lobby with the stair. A door from the lobby opens onto the front terrace, which has a 1.0 m parapet, clay floor tiles and a three-way (half-hip) Mangalore-tile roof at 21° on Tuscan columns. The stair runs from the ground floor to the first floor only. A railing guards the stair opening in the lobby.<br><br><b>Dimensions (from your drawing):</b> 23′ × 47′ overall with 10″ outer walls. Utility 7′ deep, kitchen 8′-6″ × 9′-8″, bedroom 1 12′-4″ × 15′, toilet 6′ × 4′-6″, stair 6′ wide, living 21′-4″ × 15′-3″. First floor: bedrooms 8′-6″ and 12′-4″ wide × 15′-0½″, lobby 6′-1¼″, terrace 21′-4″ × 14′-8¼″.<br><br><b>Construction:</b> 3.18 m floor to floor. The U-shaped stair has 9 treads of 254 mm per flight and 20 risers of 159 mm. The portico and terrace both have three-way (half-hip) tiled roofs. Finishes are lime plaster, vitrified tiles, granite, teak and a red-oxide portico.<br><br><b>Assumed, not drawn:</b> first-floor window positions, the fridge, dining table, sofa set and compound wall.</p>
   </aside>
 </div>
 
@@ -144,6 +146,8 @@ const LEVELS = [
     [15.82,19.19,16.38,23.7,[[20.2,23.3,'d']]],               // toilet 6'-0" × 4'-6"
     [15.82,18.75,22.167,19.19,[]],
     [10.17,30.2,22.167,31.04,[]],                             // stair 6'-0" wide; living 21'-4" × 15'-3"
+    [10.81,26.825,18.64,27.16,[]],                            // common bath under the upper flight: spine wall
+    [10.81,27.16,11.14,30.2,[[27.5,29.9,'d']]],               // bath front wall + door to dining
   ]},
   {b:F2, walls:[
     [0,7.833,23,8.667,[]],
@@ -169,23 +173,25 @@ const EXT_WIN = [
 const STAIR_FT = {x0:10.73, x1:22.167, y0:24.27, y1:30.2, land:18.64, nt:9};
 const STAIR_START_FT = STAIR_FT.land - STAIR_FT.nt*0.254/S;
 const ROOMS = [
-  {name:'Utility', rects:[[0.833,0.833,22.167,7.833]], c:'#b9c9d6', floor:'skid'},
-  {name:'Kitchen', rects:[[0.833,8.667,9.333,18.333]], c:'#e0c2b0', floor:'vit'},
-  {name:'Bedroom 1', rects:[[9.833,8.667,22.167,18.75],[9.833,18.75,15.82,23.7]], c:'#c5d3bd', floor:'vit'},
-  {name:'Toilet', rects:[[16.38,19.19,22.167,23.7]], c:'#a9d2d8', floor:'skid'},
-  {name:'Dining', rects:[[0.833,18.75,9.333,24.27],[0.833,24.27,10.73,31.04]], c:'#e3d3a8', floor:'vit'},
-  {name:'Staircase', rects:[[10.73,24.27,22.167,30.2]], c:'#cfc6b8', floor:'granite'},
-  {name:'Living hall', rects:[[0.833,31.04,22.167,46.167]], c:'#d6c6d8', floor:'vit'},
-  {name:'Bedroom 2', rects:[[0.833,8.667,9.333,23.7]], c:'#bfd0c4', floor:'vit', l:1},
-  {name:'Bedroom 3', rects:[[9.833,8.667,22.167,23.7]], c:'#c9d6b6', floor:'vit', l:1},
-  {name:'Lobby', rects:[[0.833,24.55,STAIR_START_FT,30.76],[STAIR_START_FT,30.2,22.167,30.76]], c:'#d9cdbd', floor:'vit', l:1},
-  {name:'Terrace', rects:[[0.833,31.5,22.167,46.167]], c:'#d8a48c', floor:'terr', l:1},
+  {name:'Utility', d:'21′-4″ × 7′-0″', rects:[[0.833,0.833,22.167,7.833]], c:'#b9c9d6', floor:'skid'},
+  {name:'Kitchen', d:'8′-6″ × 9′-8″', rects:[[0.833,8.667,9.333,18.333]], c:'#e0c2b0', floor:'vit'},
+  {name:'Bedroom 1', d:'12′-4″ × 15′-0″', rects:[[9.833,8.667,22.167,18.75],[9.833,18.75,15.82,23.7]], c:'#c5d3bd', floor:'vit'},
+  {name:'Toilet', d:'6′-0″ × 4′-6″', rects:[[16.38,19.19,22.167,23.7]], c:'#a9d2d8', floor:'skid'},
+  {name:'Dining', d:'8′-6″ × 12′-3½″', rects:[[0.833,18.75,9.333,24.27],[0.833,24.27,10.73,31.04]], c:'#e3d3a8', floor:'vit'},
+  {name:'Staircase', d:'11′-5″ × 6′-0″', rects:[[10.73,24.27,22.167,27.16],[18.64,27.16,22.167,30.2]], c:'#cfc6b8', floor:'granite'},
+  {name:'Common bath', d:'7′-6″ × 3′-0″', dz:-0.30, rects:[[11.14,27.16,18.64,30.2]], c:'#9fc7d6', floor:'skid'},
+  {name:'Living hall', d:'21′-4″ × 15′-3″', rects:[[0.833,31.04,22.167,46.167]], c:'#d6c6d8', floor:'vit'},
+  {name:'Bedroom 2', d:'8′-6″ × 15′-0½″', rects:[[0.833,8.667,9.333,23.7]], c:'#bfd0c4', floor:'vit', l:1},
+  {name:'Bedroom 3', d:'12′-4″ × 15′-0½″', rects:[[9.833,8.667,22.167,23.7]], c:'#c9d6b6', floor:'vit', l:1},
+  {name:'Lobby', d:'21′-4″ × 6′-1¼″', rects:[[0.833,24.55,STAIR_START_FT,30.76],[STAIR_START_FT,30.2,22.167,30.76]], c:'#d9cdbd', floor:'vit', l:1},
+  {name:'Terrace', d:'21′-4″ × 14′-8¼″', rects:[[0.833,31.5,22.167,46.167]], c:'#d8a48c', floor:'terr', l:1},
 ];
 const DOORS = [
   {h:[8.87,8.25], j:[5.93,8.25], o:[0,1]},
   {h:[9.583,22.9], j:[9.583,19.5], o:[1,0]},
   {h:[16.1,23.3], j:[16.1,20.2], o:[1,0]},
   {h:[7.34,46.58], j:[1.81,46.58], o:[0,-1]},
+  {h:[10.975,29.9], j:[10.975,27.5], o:[-1,0]},
   {h:[1.70,24.12], j:[4.13,24.12], o:[0,-1], l:1},
   {h:[10.42,24.12], j:[12.9,24.12], o:[0,-1], l:1},
   {h:[2.03,31.13], j:[4.29,31.13], o:[0,-1], l:1},
@@ -385,7 +391,18 @@ const shadowGround = new THREE.Mesh(new THREE.PlaneGeometry(120,120), new THREE.
 shadowGround.rotation.x=-Math.PI/2; shadowGround.position.y=-PLINTH; shadowGround.receiveShadow=true; scene.add(shadowGround);
 const lawn = new THREE.Mesh(new THREE.PlaneGeometry(160,160), M.lawn);
 lawn.rotation.x=-Math.PI/2; lawn.position.y=-PLINTH-0.005; lawn.receiveShadow=true; scene.add(lawn);
-scene.add(boxW(0,-PLINTH/2,0,PW+0.3,PLINTH,PL+0.3,M.plinth));
+// plinth, with a sunken pit for the common bathroom (floor 300 mm down = two 150 mm steps)
+const BATH = {x0:wx(11.14), x1:wx(18.64), z0:wz(27.16), z1:wz(30.2), drop:0.30, stepW:0.28};
+{
+  const X=PW/2+0.15, Z=PL/2+0.15, {x0,x1,z0,z1,drop,stepW}=BATH;
+  const pl=(a,b,c,d,yb=-PLINTH,yt=0,m=M.plinth)=>scene.add(boxW((a+b)/2,(yb+yt)/2,(c+d)/2,b-a,yt-yb,d-c,m));
+  pl(-X,X,-Z,z0); pl(-X,X,z1,Z); pl(-X,x0,z0,z1); pl(x1,X,z0,z1);
+  pl(x0,x1,z0,z1,-PLINTH,-drop);
+  const tileM=tex(TX.skid,.75);
+  pl(x0,x0+stepW,z0,z1,-drop,-drop/2,tileM);                     // intermediate step inside the door
+  pl(x0,x1,z0,z0+0.012,-drop,0,tileM); pl(x0,x1,z1-0.012,z1,-drop,0,tileM);   // tiled pit sides
+  pl(x1-0.012,x1,z0,z1,-drop,0,tileM); pl(x0,x0+0.012,z0,z1,-drop/2,0,tileM);
+}
 
 // ---- rooms ----
 const roomObjs = [];
@@ -397,11 +414,11 @@ ROOMS.forEach(r=>{
   let area=0,cx=0,cz=0;
   r.rects.forEach(([x1,y1,x2,y2])=>{
     const a=(x2-x1)*(y2-y1)*S*S; area+=a; cx+=wx((x1+x2)/2)*a; cz+=wz((y1+y2)/2)*a;
-    const f=box(x1,y1,x2,y2,base,base+0.02,mat); f.castShadow=false; scene.add(f); meshes.push(f);
+    const fz=base+(r.dz||0); const f=box(x1,y1,x2,y2,fz,fz+0.02,mat); f.castShadow=false; scene.add(f); meshes.push(f);
   });
   cx/=area; cz/=area;
   const el=document.createElement('div'); el.className='tag';
-  el.innerHTML=`<b>${r.name}</b><span>${area.toFixed(1)} m² · ${(area*10.764).toFixed(0)} ft²</span>`;
+  el.innerHTML=`<b>${r.name}</b><span class="ftin">${r.d}</span><span>${(area*10.764).toFixed(0)} sq ft</span>`;
   const lab=new CSS2DObject(el); lab.position.set(cx, base+(r.name==='Staircase'?2.0:1.0), cz); scene.add(lab);
   roomObjs.push({...r,base,mat,meshes,area,cx,cz,el,lab});
 });
@@ -454,6 +471,8 @@ const FURN = [
   [7.2,16.0,9.2,18.2,0,1.8,'fridge'],
   [20.17,19.3,21.92,20.03,0,0.75,'ceramic'], [20.4,20.03,21.7,22.2,0,0.4,'ceramic'], // WC
   [13.73,31.04,18.64,32.6,0,0.5,'teak'], [14.2,31.06,18.2,31.16,0.75,1.4,'screen'],   // TV unit
+  [18.2,27.9,18.64,29.5,-0.3,0.45,'ceramic'], [16.7,28.1,18.2,29.3,-0.3,0.1,'ceramic'],   // common bath WC (sunken floor)
+  [12.5,27.16,13.9,28.0,0.48,0.56,'ceramic'],                                        // common bath basin
   // dining table + 4 chairs
   ...table4(2.5,22.6,6.5,27.4,0.76,'teak'),
   [1.4,23.3,2.4,24.9,0,0.46,'teak'],[1.25,23.3,1.45,24.9,0.46,0.92,'teak'],
@@ -497,7 +516,7 @@ function stairFlight(b,cut){
   const {sx1,sz0,sz1,mid,R,T,Lx,startX,NT}=STAIR, g=0.125, RH=0.9;
   for(let i=0;i<NT;i++) solidW(startX+i*T,startX+(i+1)*T,sz0,mid-g,b,b+(i+1)*R,cut,M.step);    // flight 1 → +x
   solidW(Lx,sx1,sz0,sz1,b,b+(NT+1)*R,cut,M.step);                                            // half landing
-  for(let j=0;j<NT;j++) solidW(Lx-(j+1)*T,Lx-j*T,mid+g,sz1,b,b+(NT+2+j)*R,cut,M.step);        // flight 2 → −x
+  for(let j=0;j<NT;j++) solidW(Lx-(j+1)*T,Lx-j*T,mid+g,sz1,b+(NT+2+j)*R-0.3,b+(NT+2+j)*R,cut,M.step);        // flight 2 → −x
   const show=y=>cut>=TOP-1e-6 || y<=cut;
   const zA=mid-g+0.04, zB=mid+g-0.04, yL=b+(NT+1)*R+RH;
   if(show(yL)) wallGroup.add(cyl(V(startX,b+R+RH,zA),V(Lx,yL,zA),0.025,M.rail));
@@ -748,7 +767,8 @@ function floorButtons(){
   $('f-gf').setAttribute('aria-pressed', mode==='cut' && cut<=F2);
   $('f-ff').setAttribute('aria-pressed', mode==='cut' && cut>F2);
 }
-function setCut(v){ cut=v; $('cutv').textContent=v.toFixed(2)+' m'; $('cut').value=v; buildWalls(v); applyLabels(); floorButtons(); }
+const ftin=m=>{const t=Math.round(m/0.0254);return Math.floor(t/12)+'′-'+(t%12)+'″';};
+function setCut(v){ cut=v; $('cutv').textContent=ftin(v)+' · '+v.toFixed(2)+' m'; $('cut').value=v; buildWalls(v); applyLabels(); floorButtons(); }
 function setMode(m, nextCut){
   mode=m;
   $('m-ext').setAttribute('aria-pressed',m==='ext'); $('m-cut').setAttribute('aria-pressed',m==='cut');
@@ -783,7 +803,7 @@ Object.entries(views).forEach(([id,v])=>$(id).addEventListener('click',()=>{
 let active=-1;
 roomObjs.forEach((r,i)=>{
   const li=document.createElement('li');
-  li.innerHTML=`<button id="room-${i}" aria-pressed="false"><span class="sw" style="background:${r.c}"></span><span>${r.name}</span><span class="area">${r.base?'FF':'GF'} · ${r.area.toFixed(1)} m²</span></button>`;
+  li.innerHTML=`<button id="room-${i}" aria-pressed="false"><span class="sw" style="background:${r.c}"></span><span>${r.name}<small>${r.d}</small></span><span class="area">${r.base?'FF':'GF'} · ${(r.area*10.764).toFixed(0)} sq ft</span></button>`;
   $('rooms').appendChild(li);
   li.firstChild.addEventListener('click',()=>{
     active=active===i?-1:i;
