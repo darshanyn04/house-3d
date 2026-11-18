@@ -106,7 +106,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       <p class="lbl">Rooms</p>
       <ul class="rooms" id="rooms"></ul>
     </div>
-    <p class="note"><b>Ground floor:</b> utility, kitchen, dining, bedroom with attached toilet, living hall, staircase and a common bathroom (6′ × 4′) under the stair crossover (the half landing). You reach it along a passage under the upper flight, go two steps down (300 mm), and enter through a door at the crossover. The utility has a Mangalore-tile lean-to roof at about 23° against the first-floor back wall.<br><br><b>First floor:</b> two bedrooms and a lobby with the stair. A door from the lobby opens onto the front terrace, which has a 1.0 m parapet, clay floor tiles and a three-way (half-hip) Mangalore-tile roof at 21° on Tuscan columns. The stair runs from the ground floor to the first floor only. A railing guards the stair opening in the lobby.<br><br><b>Dimensions (from your drawing):</b> 23′ × 47′ overall with 10″ outer walls. Utility 7′ deep, kitchen 8′-6″ × 9′-8″, bedroom 1 12′-4″ × 15′, toilet 6′ × 4′-6″, stair 6′ wide, living 21′-4″ × 15′-3″. First floor: bedrooms 8′-6″ and 12′-4″ wide × 15′-0½″, lobby 6′-1¼″, terrace 21′-4″ × 14′-8¼″.<br><br><b>Construction:</b> 3.18 m floor to floor. The U-shaped stair has 9 treads of 254 mm per flight and 20 risers of 159 mm. The portico and terrace both have three-way (half-hip) tiled roofs. Finishes are lime plaster, vitrified tiles, granite, teak and a red-oxide portico.<br><br><b>Assumed, not drawn:</b> first-floor window positions, the fridge, dining table, sofa set and compound wall.</p>
+    <p class="note"><b>Ground floor:</b> utility, kitchen, dining, bedroom with attached toilet, living hall, staircase and a common bathroom (6′ × 4′) under the stair crossover (the half landing). You reach it along a passage under the upper flight, go two steps down (300 mm), and enter through a 32″ door at the crossover. The utility has a Mangalore-tile lean-to roof at about 23° against the first-floor back wall.<br><br><b>First floor:</b> two bedrooms, each with an attached toilet (4′-6″ × 5′-5″ and 5′-0½″ × 4′-11″), and a lobby with the stair. A door from the lobby opens onto the front terrace, which has a 1.0 m parapet, clay floor tiles and a three-way (half-hip) Mangalore-tile roof at 21° on Tuscan columns. The stair runs from the ground floor to the first floor only. A railing guards the stair opening in the lobby.<br><br><b>Dimensions (from your drawing):</b> 23′ × 47′ overall with 10″ outer walls. Utility 7′ deep, kitchen 8′-6″ × 9′-8″, bedroom 1 12′-4″ × 15′, toilet 6′ × 4′-6″, stair 6′ wide, living 21′-4″ × 15′-3″. First floor: bedrooms 8′-6″ and 12′-4″ wide × 15′-0½″, lobby 6′-1¼″, terrace 21′-4″ × 14′-8¼″.<br><br><b>Construction:</b> 3.18 m floor to floor. All doors are 32″ (2′-8″) wide except the main door. The U-shaped stair has 9 treads of 254 mm per flight and 20 risers of 159 mm. The portico and terrace both have three-way (half-hip) tiled roofs. Finishes are lime plaster, vitrified tiles, granite, teak and a red-oxide portico.<br><br><b>Assumed, not drawn:</b> first-floor window positions, the fridge, dining table, sofa set and compound wall.</p>
   </aside>
 </div>
 
@@ -139,11 +139,11 @@ const LEVELS = [
     [0,46.167,23,47,[[1.81,7.34,'d'],[11.41,17.34,'w']]],
     [0,0.833,0.833,46.167,[[12.19,15.35,'w']]],
     [22.167,0.833,23,46.167,[[11.57,14.56,'w'],[37.08,40.07,'w']]],
-    [0.833,7.833,22.167,8.667,[[5.93,8.87,'d']]],             // utility / kitchen wall (utility depth 7'-0")
+    [0.833,7.833,22.167,8.667,[[6.203,8.87,'d']]],             // utility / kitchen wall (utility depth 7'-0")
     [0.833,18.333,5.37,18.75,[]], [8.36,18.333,9.333,18.75,[]], // kitchen 8'-6" × 9'-8"
-    [9.333,8.667,9.833,23.7,[[19.5,22.9,'d']]],               // bedroom partition
+    [9.333,8.667,9.833,23.7,[[20.233,22.9,'d']]],               // bedroom partition
     [9.333,23.7,22.167,24.27,[]],                             // bedroom 12'-4" × 15'-0"
-    [15.82,19.19,16.38,23.7,[[20.2,23.3,'d']]],               // toilet 6'-0" × 4'-6"
+    [15.82,19.19,16.38,23.7,[[20.633,23.3,'d']]],               // toilet 6'-0" × 4'-6"
     [15.82,18.75,22.167,19.19,[]],
     [10.17,30.2,22.167,31.04,[]],                             // stair 6'-0" wide; living 21'-4" × 15'-3"
   ]},
@@ -152,8 +152,10 @@ const LEVELS = [
     [0,8.667,0.833,31.5,[[12.19,15.35,'w']]],
     [22.167,8.667,23,31.5,[[11.57,14.56,'w']]],
     [9.333,8.667,9.833,23.7,[]],                              // bedrooms 8'-6" and 12'-4" × 15'-0½"
-    [0.833,23.7,22.167,24.55,[[1.70,4.13,'d'],[10.42,12.9,'d']]],
-    [0.833,30.76,22.167,31.5,[[2.03,4.29,'d'],[15.0,18.0,'w']]], // lobby 6'-1¼"
+    [4.5,18.0,9.333,18.333,[]], [4.5,18.333,4.833,23.7,[[20.633,23.3,'d']]],        // bedroom 2 toilet 4'-6" × 5'-5"
+    [16.75,18.4,22.167,18.78,[]], [16.75,18.78,17.125,23.7,[[20.633,23.3,'d']]],    // bedroom 3 toilet 5'-0½" × 4'-11"
+    [0.833,23.7,22.167,24.55,[[1.6,4.267,'d'],[10.53,13.197,'d']]],
+    [0.833,30.76,22.167,31.5,[[2.46,5.127,'d'],[15.0,18.0,'w']]], // lobby 6'-1¼"
     // terrace 21'-4" × 14'-8¼" — parapet
     [0,46.167,23,47,[],1.0], [0,31.5,0.833,46.167,[],1.0], [22.167,31.5,23,46.167,[],1.0],
   ]},
@@ -179,20 +181,24 @@ const ROOMS = [
   {name:'Staircase', d:'11′-5″ × 6′-0″', rects:[[10.73,24.27,17.84,26.825],[10.73,26.825,15.0,30.2]], c:'#cfc6b8', floor:'granite'},
   {name:'Common bath', d:'6′-0″ × 4′-0″', dz:-0.30, rects:[[18.167,24.27,22.167,30.2]], c:'#9fc7d6', floor:'skid'},
   {name:'Living hall', d:'21′-4″ × 15′-3″', rects:[[0.833,31.04,22.167,46.167]], c:'#d6c6d8', floor:'vit'},
-  {name:'Bedroom 2', d:'8′-6″ × 15′-0½″', rects:[[0.833,8.667,9.333,23.7]], c:'#bfd0c4', floor:'vit', l:1},
-  {name:'Bedroom 3', d:'12′-4″ × 15′-0½″', rects:[[9.833,8.667,22.167,23.7]], c:'#c9d6b6', floor:'vit', l:1},
+  {name:'Bedroom 2', d:'8′-6″ × 15′-0½″', rects:[[0.833,8.667,9.333,18.0],[0.833,18.0,4.5,23.7]], c:'#bfd0c4', floor:'vit', l:1},
+  {name:'Bedroom 3', d:'12′-4″ × 15′-0½″', rects:[[9.833,8.667,22.167,18.4],[9.833,18.4,16.75,23.7]], c:'#c9d6b6', floor:'vit', l:1},
+  {name:'Toilet 2', d:'4′-6″ × 5′-5″', rects:[[4.833,18.333,9.333,23.7]], c:'#a9d2d8', floor:'skid', l:1},
+  {name:'Toilet 3', d:'5′-0½″ × 4′-11″', rects:[[17.125,18.78,22.167,23.7]], c:'#a9d2d8', floor:'skid', l:1},
   {name:'Lobby', d:'21′-4″ × 6′-1¼″', rects:[[0.833,24.55,STAIR_START_FT,30.76],[STAIR_START_FT,30.2,22.167,30.76]], c:'#d9cdbd', floor:'vit', l:1},
   {name:'Terrace', d:'21′-4″ × 14′-8¼″', rects:[[0.833,31.5,22.167,46.167]], c:'#d8a48c', floor:'terr', l:1},
 ];
 const DOORS = [
-  {h:[8.87,8.25], j:[5.93,8.25], o:[0,1]},
-  {h:[9.583,22.9], j:[9.583,19.5], o:[1,0]},
-  {h:[16.1,23.3], j:[16.1,20.2], o:[1,0]},
+  {h:[8.87,8.25], j:[6.203,8.25], o:[0,1]},
+  {h:[9.583,22.9], j:[9.583,20.233], o:[1,0]},
+  {h:[16.1,23.3], j:[16.1,20.633], o:[1,0]},
   {h:[7.34,46.58], j:[1.81,46.58], o:[0,-1]},
-  {h:[18.0,30.0], j:[18.0,27.7], o:[-1,0], base:-0.3, hgt:1.66},
-  {h:[1.70,24.12], j:[4.13,24.12], o:[0,-1], l:1},
-  {h:[10.42,24.12], j:[12.9,24.12], o:[0,-1], l:1},
-  {h:[2.03,31.13], j:[4.29,31.13], o:[0,-1], l:1},
+  {h:[18.0,30.0], j:[18.0,27.333], o:[-1,0], base:-0.3, hgt:1.66},
+  {h:[1.6,24.12], j:[4.267,24.12], o:[0,-1], l:1},
+  {h:[10.53,24.12], j:[13.197,24.12], o:[0,-1], l:1},
+  {h:[2.46,31.13], j:[5.127,31.13], o:[0,-1], l:1},
+  {h:[4.667,23.3], j:[4.667,20.633], o:[1,0], l:1},
+  {h:[16.94,23.3], j:[16.94,20.633], o:[1,0], l:1},
 ];
 const LVB = l => l ? F2 : 0;
 
@@ -489,6 +495,8 @@ const FURN = [
   [13.0,38.7,15.95,39.0,0.5,0.8,'sofa2'],[16.05,38.7,19.0,39.0,0.5,0.8,'sofa2'],
   // first floor
   ...bed(1.7,8.667,6.8,15.6,1), ...bed(16.7,8.667,21.8,15.6,1),
+  [7.4,18.333,9.1,19.0,0,0.75,'ceramic',1], [7.6,19.0,8.9,21.0,0,0.4,'ceramic',1],      // toilet 2 WC
+  [20.1,18.78,21.8,19.45,0,0.75,'ceramic',1], [20.3,19.45,21.6,21.45,0,0.4,'ceramic',1], // toilet 3 WC
 ];
 
 // ---- staircase: U-shaped, 9 treads × 254 mm per flight, 20 risers ground → first ----
@@ -582,10 +590,10 @@ function buildWalls(cut){
   slabWithHole(X0,X1,wz(7.833),PL/2+SOV,E,cut);
   solidW(X0,X1,wz(7.833)-SOV,wz(31.5)+SOV,F2+E,F2+E+SLAB,cut,M.rcc);
 
-  // common bath wall under the stair crossover: floor −300 up to the landing soffit, door 2'-4" wide
+  // common bath wall under the stair crossover: floor −300 up to the landing soffit, door 32" wide
   { const bt=1.42;
-    piece(17.84,24.27,18.167,27.7,-0.3,bt,cut); piece(17.84,30.0,18.167,30.2,-0.3,bt,cut);
-    piece(17.86,27.7,18.147,27.9,-0.3,bt,cut,M.frame); piece(17.86,29.8,18.147,30.0,-0.3,bt,cut,M.frame); }
+    piece(17.84,24.27,18.167,27.333,-0.3,bt,cut); piece(17.84,30.0,18.167,30.2,-0.3,bt,cut);
+    piece(17.86,27.333,18.147,27.533,-0.3,bt,cut,M.frame); piece(17.86,29.8,18.147,30.0,-0.3,bt,cut,M.frame); }
   FURN.forEach(([x1,y1,x2,y2,yb,yt,m,l])=>{const b=LVB(l); piece(x1,y1,x2,y2,b+yb,b+yt,cut,M[m]);});
   stairFlight(0,cut); stairGuard(cut);
 
@@ -735,7 +743,7 @@ EXT_WIN.forEach(w=>{
   ext.add(boxW(ch.x,ch.y,ch.z,w.ax==='x'?len+0.4:0.6,0.08,w.ax==='x'?0.6:len+0.4,M.rcc));
 });
 // sunshade over the terrace door
-ext.add(boxW(wx(3.16),F2+DH+0.25,zFF+0.3,(4.29-2.03)*S+0.4,0.08,0.6,M.rcc));
+ext.add(boxW(wx(3.79),F2+DH+0.25,zFF+0.3,(5.127-2.46)*S+0.4,0.08,0.6,M.rcc));
 
 // compound wall, gate, path, trees
 {
