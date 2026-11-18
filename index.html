@@ -106,7 +106,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       <p class="lbl">Rooms</p>
       <ul class="rooms" id="rooms"></ul>
     </div>
-    <p class="note"><b>Ground floor:</b> utility, kitchen, dining, bedroom with attached toilet, living hall, staircase and a common bathroom (6′ × 4′) under the stair crossover (the half landing). You reach it along a passage under the upper flight, go two steps down (300 mm), and enter through a 32″ door at the crossover. The utility has a Mangalore-tile lean-to roof at about 23° against the first-floor back wall.<br><br><b>First floor:</b> two bedrooms, each with an attached toilet (4′-6″ × 5′-5″ and 5′-0½″ × 4′-11″), and a lobby with the stair. A door from the lobby opens onto the front terrace, which has a 1.0 m parapet, clay floor tiles and a three-way (half-hip) Mangalore-tile roof at 21° on Tuscan columns. The stair runs from the ground floor to the first floor only. A railing guards the stair opening in the lobby.<br><br><b>Dimensions (from your drawing):</b> 23′ × 47′ overall with 10″ outer walls. Utility 7′ deep, kitchen 8′-6″ × 9′-8″, bedroom 1 12′-4″ × 15′, toilet 6′ × 4′-6″, stair 6′ wide, living 21′-4″ × 15′-3″. First floor: bedrooms 8′-6″ and 12′-4″ wide × 15′-0½″, lobby 6′-1¼″, terrace 21′-4″ × 14′-8¼″.<br><br><b>Construction:</b> 3.18 m floor to floor. All doors are 32″ (2′-8″) wide except the main door. The U-shaped stair has 9 treads of 254 mm per flight and 20 risers of 159 mm. The portico and terrace both have three-way (half-hip) tiled roofs. Finishes are lime plaster, vitrified tiles, granite, teak and a red-oxide portico.<br><br><b>Assumed, not drawn:</b> first-floor window positions, the fridge, dining table, sofa set and compound wall.</p>
+    <p class="note"><b>Ground floor:</b> utility, kitchen, dining, bedroom with attached toilet, living hall, staircase and a common bathroom (6′ × 4′) under the stair crossover (the half landing). You reach it along a passage under the upper flight, go two steps down (300 mm), and enter through a 32″ door at the crossover. The utility has a Mangalore-tile lean-to roof at about 23° against the first-floor back wall.<br><br><b>First floor:</b> two bedrooms, each with an attached toilet (4′-6″ × 5′-5″ and 5′-0½″ × 4′-11″), and a lobby with the stair. A door from the lobby opens onto the front terrace, which has a 1.0 m parapet, clay floor tiles and a three-way (half-hip) Mangalore-tile roof at 21° on Tuscan columns. The stair runs from the ground floor to the first floor only. A railing guards the stair opening in the lobby.<br><br><b>Dimensions (from your drawing):</b> 23′ × 47′ overall with 10″ outer walls. Utility 7′ deep, kitchen 8′-6″ × 9′-8″, bedroom 1 12′-4″ × 15′, toilet 6′ × 4′-6″, stair 6′ wide, living 21′-4″ × 15′-3″. First floor: bedrooms 8′-6″ and 12′-4″ wide × 15′-0½″, lobby 6′-1¼″, terrace 21′-4″ × 14′-8¼″.<br><br><b>Construction:</b> 3.18 m floor to floor. All doors are 32″ (2′-8″) wide except the main door. The U-shaped stair has 9 treads of 254 mm per flight and 20 risers of 159 mm. The portico is 10′-0″ × 10′-0″, and it and the terrace both have three-way (half-hip) tiled roofs. Finishes are lime plaster, vitrified tiles, granite, teak and a red-oxide portico.<br><br><b>Assumed, not drawn:</b> first-floor window positions, the fridge, dining table, sofa set and compound wall.</p>
   </aside>
 </div>
 
@@ -181,6 +181,7 @@ const ROOMS = [
   {name:'Staircase', d:'11′-5″ × 6′-0″', rects:[[10.73,24.27,17.84,26.825],[10.73,26.825,15.0,30.2]], c:'#cfc6b8', floor:'granite'},
   {name:'Common bath', d:'6′-0″ × 4′-0″', dz:-0.30, rects:[[18.167,24.27,22.167,30.2]], c:'#9fc7d6', floor:'skid'},
   {name:'Living hall', d:'21′-4″ × 15′-3″', rects:[[0.833,31.04,22.167,46.167]], c:'#d6c6d8', floor:'vit'},
+  {name:'Portico', d:'10′-0″ × 10′-0″', rects:[[0,47,10,57]], c:'#b4482a', floor:'oxide'},
   {name:'Bedroom 2', d:'8′-6″ × 15′-0½″', rects:[[0.833,8.667,9.333,18.0],[0.833,18.0,4.5,23.7]], c:'#bfd0c4', floor:'vit', l:1},
   {name:'Bedroom 3', d:'12′-4″ × 15′-0½″', rects:[[9.833,8.667,22.167,18.4],[9.833,18.4,16.75,23.7]], c:'#c9d6b6', floor:'vit', l:1},
   {name:'Toilet 2', d:'4′-6″ × 5′-5″', rects:[[4.833,18.333,9.333,23.7]], c:'#a9d2d8', floor:'skid', l:1},
@@ -343,7 +344,7 @@ const M = {
   leaf: std(0x4b6a2f,.9,{flatShading:true}), leaf2: std(0x5f7d36,.9,{flatShading:true}), trunk: std(0x5b4230,.95),
   gate: std(0x22262a,.4,{metalness:.7}),
 };
-const FLOOR = {vit:[TX.vit,.22], skid:[TX.skid,.75], granite:[TX.granite,.25], terr:[TX.terr,.8]};
+const FLOOR = {vit:[TX.vit,.22], skid:[TX.skid,.75], granite:[TX.granite,.25], terr:[TX.terr,.8], oxide:[TX.oxide,.28]};
 
 // ---- helpers ----
 // box-project UVs in world metres so every texture keeps true scale
@@ -684,9 +685,9 @@ const ce=0.08/S;
 const FT=0.3048, pW=10*FT, pD=10*FT;
 const pxL=xa, pxR=xa+pW, pzW=zb, pzF=zb+pD, pE=2.7;
 const pMid=(pxL+pxR)/2;
-scene.add(boxW(pMid,-PLINTH/2-0.015,(pzW+pzF)/2,pW+0.2,PLINTH-0.03,pD,M.plinth));
-scene.add(boxW(pMid,-0.015,(pzW+pzF)/2,pW+0.24,0.03,pD+0.04,M.oxideFloor));
-for(let s=1;s<=2;s++) scene.add(boxW(pMid,-PLINTH+(PLINTH/3)*(3-s)/2,pzF+0.3*s-0.15+0.02,pW+0.2,(PLINTH/3)*(3-s),0.3,M.step));
+scene.add(boxW(pMid,-PLINTH/2-0.015,(pzW+pzF)/2,pW,PLINTH-0.03,pD,M.plinth));          // exactly 10′-0″ × 10′-0″
+scene.add(boxW(pMid,-0.015,(pzW+pzF)/2,pW,0.03,pD,M.oxideFloor));
+for(let s=1;s<=2;s++) scene.add(boxW(pMid,-PLINTH+(PLINTH/3)*(3-s)/2,pzF+0.3*s-0.15+0.02,pW,(PLINTH/3)*(3-s),0.3,M.step));
 const colX=[pxL+0.22,pxR-0.22], colZ=pzF-0.22;
 const capTop=pE-0.3, shaftH=capTop-0.2-0.16;
 colX.forEach(x=>{
