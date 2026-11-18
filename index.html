@@ -56,8 +56,17 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .tag.hi{border-color:var(--accent);color:var(--accent)}
 .dim{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);pointer-events:none}
 .hint{position:absolute;left:12px;bottom:10px;font-size:12px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);pointer-events:none}
+.app{height:100vh;height:100dvh}
+.drawings{background:var(--bg);padding-block:32px 48px;padding-inline:max(16px,4vw);border-top:1px solid var(--line)}
+.drawings-head{max-width:1100px;margin:0 auto 16px}
+.drawings h2{font-size:20px;font-weight:600;margin:0 0 4px;text-wrap:balance}
+.drawings p{margin:0;color:var(--muted);line-height:1.45;max-width:65ch}
+.plan-frame{display:block;max-width:1100px;margin:0 auto;background:#212830;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.plan-frame img{display:block;width:100%;height:auto;max-width:100%}
+.plan-frame:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media (max-width:760px){
   .app{grid-template-columns:1fr;grid-template-rows:62vh auto;height:auto}
+  .drawings{padding-block:24px 32px}
   .side{border-left:0;border-top:1px solid var(--line)}
 }
 </style>
@@ -109,6 +118,15 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     <p class="note"><b>Ground floor:</b> utility, kitchen, dining, bedroom with attached toilet, living hall, staircase and a common bathroom (6′ × 4′) under the stair crossover (the half landing). You reach it along a passage under the upper flight, go two steps down (300 mm), and enter through a 32″ door at the crossover. The utility has a Mangalore-tile lean-to roof at about 23° against the first-floor back wall.<br><br><b>First floor:</b> two bedrooms, each with an attached toilet (4′-6″ × 5′-5″ and 5′-0½″ × 4′-11″), and a lobby with the stair. A door from the lobby opens onto the front terrace, which has a 1.0 m parapet, clay floor tiles and a three-way (half-hip) Mangalore-tile roof at 21° on Tuscan columns. The stair runs from the ground floor to the first floor only. A railing guards the stair opening in the lobby.<br><br><b>Dimensions (from your drawing):</b> 23′ × 47′ overall with 10″ outer walls. Utility 7′ deep, kitchen 8′-6″ × 9′-8″, bedroom 1 12′-4″ × 15′, toilet 6′ × 4′-6″, stair 6′ wide, living 21′-4″ × 15′-3″. First floor: bedrooms 8′-6″ and 12′-4″ wide × 15′-0½″, lobby 6′-1¼″, terrace 21′-4″ × 14′-8¼″.<br><br><b>Construction:</b> 3.18 m floor to floor. All doors are 32″ (2′-8″) wide except the main door. The U-shaped stair has 9 treads of 254 mm per flight and 20 risers of 159 mm. The portico is 10′-0″ × 10′-0″, and it and the terrace both have three-way (half-hip) tiled roofs. Finishes are lime plaster, vitrified tiles, granite, teak and a red-oxide portico.<br><br><b>Assumed, not drawn:</b> first-floor window positions, the fridge, dining table, sofa set and compound wall.</p>
   </aside>
 </div>
+<section class="drawings" id="drawings" aria-labelledby="drawings-title">
+  <div class="drawings-head">
+    <h2 id="drawings-title">CAD plan</h2>
+    <p>Ground floor (left) and first floor (right), as drawn. Overall size 23′-0″ × 47′-0″. Select the drawing to open it at full size.</p>
+  </div>
+  <a class="plan-frame" href="plan.png" target="_blank" rel="noopener">
+    <img src="plan.png" alt="CAD floor plans: ground floor with utility, kitchen, bedroom with toilet, U-shaped staircase and living hall; first floor with two bedrooms each with an attached toilet, lobby with staircase and front terrace. Dimensions in feet and inches." width="1072" height="930" loading="lazy">
+  </a>
+</section>
 
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
