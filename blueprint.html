@@ -87,6 +87,43 @@ svg .tbv{font-size:8px;font-weight:600}
 svg .sec{fill:none;stroke:var(--bp-ink);stroke-width:1}
 svg .rebar{fill:var(--bp-ink)}
 svg .soil{stroke:var(--bp-soft);stroke-width:.6}
+/* ---- print mode (?print=1&only=…): white paper, navy linework, one sheet per A3 page ---- */
+@page{size:A3 portrait;margin:10mm}
+@page land{size:A3 landscape;margin:10mm}
+html.printmode{color-scheme:light;--bg:#fff;--panel:#fff;--ink:#14202e;--muted:#4a5563;--line:#c9d3de;--accent:#0b2f5a;
+  --warn-bg:#fff;--warn-line:#8a6a2a;--warn-ink:#3b2a08;
+  --bp:#ffffff;--bp-deep:#ffffff;--bp-ink:#0b2f5a;--bp-soft:#3a6aa0;--bp-faint:rgba(11,47,90,.06)}
+html.printmode,html.printmode *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.printmode body{background:#fff}
+html.printmode .wrap{max-width:none;padding:0}
+html.printmode .pm-hide{display:none!important}
+html.printmode .sheets{display:block}
+html.printmode figure.sheet{border:0.5mm solid #0b2f5a;border-radius:0;box-shadow:none;break-inside:avoid;break-after:page;margin:0}
+html.printmode figure.sheet svg{width:auto;height:372mm;max-width:100%;margin:0 auto}
+html.printmode figure.sheet.wide{page:land}
+html.printmode figure.sheet.wide svg{height:248mm}
+html.printmode figure.sheet figcaption{border-top:0.3mm solid #0b2f5a;color:#0b2f5a;font-size:13px}
+html.printmode svg .wall{fill:rgba(11,47,90,.14)}
+html.printmode svg .wall-faint{fill:rgba(11,47,90,.05);stroke:rgba(11,47,90,.35)}
+html.printmode svg .parapet{fill:rgba(11,47,90,.05)}
+html.printmode svg .win{fill:#fff}
+html.printmode svg .col{fill:#0b2f5a}
+html.printmode svg .footing{fill:rgba(58,106,160,.14)}
+html.printmode svg .tb{fill:#fff}
+html.printmode .printpage{page:land;break-before:page}
+html.printmode .printpage:first-child{break-before:auto}
+html.printmode .printhead{display:block!important;margin:0 0 6mm;border-bottom:0.4mm solid #0b2f5a;padding-bottom:3mm}
+html.printmode .printhead h1{font-size:22px}
+html.printmode table{min-width:0;font-size:13px}
+html.printmode .notes{columns:2;font-size:13px}
+html.printmode .notice{font-size:13px}
+html.printmode .cover{break-after:page;padding-top:40mm}
+html.printmode .cover h1{font-size:44px;margin:0 0 4mm;color:#0b2f5a}
+html.printmode .cover .cv-sub{font-size:17px;color:#4a5563;margin:0 0 14mm}
+html.printmode .cover table.cv-index{min-width:0;margin:0 0 10mm;font-size:15px}
+html.printmode .cover .cv-index td,html.printmode .cover .cv-index th{white-space:normal;padding:3mm 3mm;border-bottom:0.3mm solid #c9d3de}
+html.printmode .cover .cv-meta{font-size:13px;color:#4a5563;margin:0 0 8mm}
+.printhead{display:none}
 @media (max-width:600px){ h1{font-size:23px} }
 </style>
 </head>
@@ -104,6 +141,8 @@ svg .soil{stroke:var(--bp-soft);stroke-width:.6}
 
   <div class="sheets" id="sheets"></div>
 
+  <section class="printpage" id="pm-schedule">
+  <div class="printhead"><h1>G+1 residence, 23′-0″ × 47′-0″ · pillar &amp; footing schedule</h1></div>
   <h2 id="schedule-title">Pillar &amp; footing schedule (14 pillars)</h2>
   <div class="tablewrap" role="region" aria-labelledby="schedule-title" tabindex="0">
     <table id="schedule">
@@ -123,9 +162,39 @@ svg .soil{stroke:var(--bp-soft);stroke-width:.6}
     <li>Side pillars on grids A and C sit on the 10″ outer walls. If the walls stand on the plot boundary, those footings must be eccentric or combined, as your engineer decides.</li>
     <li>All doors except the main door are 2′-8″ (32″). The main door opening is 5′-6″.</li>
   </ul>
+  </section>
 </div>
 
 <script>
+(()=>{ // ?print=1&only=0..4 | schedule | all
+  const q=new URLSearchParams(location.search); if(!q.has('print')) return;
+  document.documentElement.classList.add('printmode');
+  const only=q.get('only')||'all';
+  addEventListener('DOMContentLoaded',()=>{
+    const hide=el=>el&&el.classList.add('pm-hide');
+    hide(document.querySelector('header.top'));
+    if(only!=='all' && only!=='schedule') hide(document.querySelector('.notice'));
+    if(only==='all'){
+      const c=document.createElement('section'); c.className='cover';
+      const rows=[['A-101','Ground floor plan','Rooms, doors, windows, stair, common bath, portico 8′ × 8′, dimensions'],
+        ['A-102','First floor plan','Bedrooms 2 & 3 with attached toilets, lobby, stair opening, terrace'],
+        ['S-101','Pillar layout plan','14 RCC pillars: C1–C12 house (9″ × 12″), C13–C14 portico (9″ × 9″), grid A–C / 1–5'],
+        ['S-102','Foundation plan','Footings F0–F3, plinth beams, founding depth'],
+        ['S-103','Typical details','Column section, footing section, typical members'],
+        ['—','Pillar & footing schedule','All 14 pillars with size, bars and footing, plus general notes']];
+      c.innerHTML='<h1>Blueprint set</h1><p class="cv-sub">G+1 residence · 23′-0″ × 47′-0″ · ground + first floor, RCC frame, tiled portico, utility and terrace roofs</p>'
+        +'<table class="cv-index"><thead><tr><th>Sheet</th><th>Drawing</th><th>Contents</th></tr></thead><tbody>'
+        +rows.map(r=>'<tr><td class="mono">'+r[0]+'</td><td><b>'+r[1]+'</b></td><td>'+r[2]+'</td></tr>').join('')+'</tbody></table>'
+        +'<p class="cv-meta">All dimensions in feet and inches · Paper size A3 · Prepared from the owner’s CAD plan · Status: for discussion</p>';
+      const n=document.querySelector('.notice'); c.appendChild(n);
+      document.querySelector('.wrap').insertBefore(c, document.getElementById('sheets'));
+    }
+    if(only==='all') return;
+    if(only==='schedule'){ hide(document.getElementById('sheets')); return; }
+    hide(document.getElementById('pm-schedule'));
+    document.querySelectorAll('figure.sheet').forEach((f,i)=>{ if(String(i)!==only) hide(f); });
+  });
+})();
 (()=>{
 const U=v=>+(v*12).toFixed(2);                   // feet -> drawing units (inches)
 const fi=ft=>{ let q=Math.round(ft*48); const neg=q<0; q=Math.abs(q);
@@ -195,6 +264,7 @@ const L=(x1,y1,x2,y2,c)=>`<line x1="${U(x1)}" y1="${U(y1)}" x2="${U(x2)}" y2="${
 const R=(x1,y1,x2,y2,c)=>`<rect x="${U(Math.min(x1,x2))}" y="${U(Math.min(y1,y2))}" width="${U(Math.abs(x2-x1))}" height="${U(Math.abs(y2-y1))}" class="${c}"/>`;
 const T=(x,y,s,c,ex='')=>`<text x="${U(x)}" y="${U(y)}" class="${c}" ${ex}>${s}</text>`;
 const room=(x,y,name,dim)=>T(x,y,name,'rn')+(dim?T(x,y+0.95,dim,'rd'):'');
+const roomS=(x,y,name,l1,l2)=>T(x,y,name,'rn','style="font-size:7px"')+T(x,y+0.7,l1,'rd','style="font-size:6px"')+(l2?T(x,y+1.3,l2,'rd','style="font-size:6px"'):'');
 
 function walls(list,cls='wall'){
   let s='';
@@ -305,8 +375,8 @@ gf+=wc(20.2,19.19,21.9,22.2)+wc(20.7,27.5,21.95,30.1);
 gf+=R(13.73,31.04,18.64,32.6,'furn')+T(16.18,32.0,'TV UNIT','note','text-anchor="middle"');
 gf+=R(2.5,22.6,6.5,27.4,'furn')+T(4.5,25.2,'DINING','note','text-anchor="middle"');
 gf+=room(11.5,4.0,'UTILITY',"21′-4″ × 7′-0″")+T(11.5,6.2,'TILE ROOF OVER','note','text-anchor="middle"');
-gf+=room(5.1,13.6,'KITCHEN',"8′-6″ × 9′-8″")+room(15.9,17.2,'BEDROOM 1',"12′-4″ × 15′-0″");
-gf+=room(19.0,21.4,'TOILET',"6′-0″ × 4′-6″")+room(4.8,29.2,'DINING',"8′-6″ × 12′-3½″");
+gf+=room(6.0,14.0,'KITCHEN',"8′-6″ × 9′-8″")+room(15.9,17.2,'BEDROOM 1',"12′-4″ × 15′-0″");
+gf+=roomS(20.2,22.35,'TOILET',"6′-0″ × 4′-6″")+room(4.8,29.2,'DINING',"8′-6″ × 12′-3½″");
 gf+=room(20.1,25.5,'C.BATH',"4′ × 6′");
 gf+=room(11.5,39.5,'LIVING HALL',"21′-4″ × 15′-3″");
 // portico
@@ -327,8 +397,8 @@ for(let x=1.5;x<23;x+=1.5) ff+=L(x,0.3,x,7.5,'hatch');
 ff+=T(11.5,4.2,'UTILITY TILE ROOF BELOW','note','text-anchor="middle"');
 ff+=bed(1.7,8.667,6.8,15.6)+bed(16.7,8.667,21.8,15.6)+wc(7.4,18.333,9.1,21.0)+wc(20.1,18.78,21.8,21.45);
 ff+=room(5.1,17.0,'BEDROOM 2',"8′-6″ × 15′-0½″")+room(13.3,17.0,'BEDROOM 3',"12′-4″ × 15′-0½″");
-ff+=room(6.9,21.9,'TOILET',"4′-6″ × 5′-5″")+room(19.65,22.4,'TOILET',"5′-0½″ × 4′-11″");
-ff+=room(5.6,27.8,'LOBBY',"21′-4″ × 6′-1¼″");
+ff+=roomS(6.1,19.25,'TOILET',"4′-6″ ×","5′-5″")+roomS(18.6,19.55,'TOILET',"5′-0½″ ×","4′-11″");
+ff+=room(7.7,27.6,'LOBBY',"21′-4″ × 6′-1¼″");
 ff+=room(11.5,38.8,'TERRACE',"21′-4″ × 14′-8¼″")+T(11.5,40.9,'TILED HALF-HIP ROOF OVER (DASHED)','note','text-anchor="middle"');
 ff+=R(-1.48,31.5,24.48,48.48,'hidden');
 [[0.46,46.54],[11.5,46.54],[22.54,46.54],[0.46,38.8],[22.54,38.8]].forEach(([x,y])=>ff+=`<circle cx="${U(x)}" cy="${U(y)}" r="${U(0.33)}" class="col"/>`);
