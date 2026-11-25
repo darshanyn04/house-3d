@@ -157,6 +157,7 @@ html.printmode .cover .cv-meta{font-size:13px;color:#4a5563;margin:0 0 8mm}
     <li>Grid spacing across: A–B 9′-2″, B–C 13′-0″. Along: 1–2 15′-8¾″, 2–3 6′-11″, 3–4 15′-7¾″, 4–5 8′-0½″ (portico 8′-0″ × 8′-0″).</li>
     <li>The rear utility (7′-0″ deep) is single storey with a Mangalore-tile roof on 9″ load-bearing walls, so it has no pillars.</li>
     <li>Portico pillars C13 and C14 are 9″ × 9″ RCC with 4 bars of 12 mm, finished round in plaster. They stand on 3′-0″ square footings (F0) tied back to the front-wall plinth beam on grid 4, and carry the tiled portico roof. The 5 terrace-roof posts are light posts on the parapet.</li>
+    <li>Orientation: north is towards the front, so the portico, main door and terrace face north and the utility is on the south side.</li>
     <li>Foundation depth 5′-0″ below ground level, or to firm strata as the soil test shows. Plinth 1′-6″ above ground. Floor to floor 10′-5″ (3.18 m).</li>
     <li>Typical members: plinth beam 9″ × 12″, floor and roof beams 9″ × 15″, slab 5″ (125 mm). Concrete M20, steel Fe500, clear cover 1½″ (40 mm) for columns and 2″ (50 mm) for footings.</li>
     <li>Side pillars on grids A and C sit on the 10″ outer walls. If the walls stand on the plot boundary, those footings must be eccentric or combined, as your engineer decides.</li>
@@ -365,7 +366,7 @@ function sheet(vb,body,cap,label,wide=false){
   const [x0,y0,x1,y1]=vb;
   return `<figure class="sheet${wide?' wide':''}"><svg viewBox="${U(x0)} ${U(y0)} ${U(x1-x0)} ${U(y1-y0)}" role="img" aria-label="${label}">${bgGrid(x0,y0,x1,y1)}${body}</svg><figcaption>${cap}</figcaption></figure>`;
 }
-function northArrow(x,y){ return `<g><circle cx="${U(x)}" cy="${U(y)}" r="${U(0.9)}" class="bubble"/><path d="M${U(x)} ${U(y-0.8)} L${U(x+0.35)} ${U(y+0.5)} L${U(x)} ${U(y+0.2)} L${U(x-0.35)} ${U(y+0.5)} Z" fill="var(--bp-ink)"/></g>`+T(x,y-1.2,'N','bt'); }
+function northArrow(x,y){ return `<g transform="rotate(180 ${U(x)} ${U(y)})"><circle cx="${U(x)}" cy="${U(y)}" r="${U(0.9)}" class="bubble"/><path d="M${U(x)} ${U(y-0.8)} L${U(x+0.35)} ${U(y+0.5)} L${U(x)} ${U(y+0.2)} L${U(x-0.35)} ${U(y+0.5)} Z" fill="var(--bp-ink)"/></g>`+T(x,y+1.9,'N','bt')+T(x,y+3.0,'TO PORTICO','note','text-anchor="middle"'); }
 
 // ---------- A-101 ground floor ----------
 let gf=walls(GF)+doors(GF_DOORS)+stair(0);
@@ -387,7 +388,7 @@ gf+=dimH(0,23,-1.6,"23′-0″",0)+dimV(0,47,-1.8,"47′-0″",0);
 gf+=dimV(0.833,7.833,24.4,"7′-0″",23)+dimV(8.667,18.333,24.4,"9′-8″",23)+dimV(8.667,23.7,26.2,"15′-0″",23)+dimV(24.27,30.2,24.4,"6′-0″",23)+dimV(31.04,46.167,24.4,"15′-3″",23);
 gf+=dimH(0.833,9.333,-0.55,"8′-6″")+dimH(9.833,22.167,-0.55,"12′-4″");
 gf+=dimH(0,8,57.8,"8′-0″",55)+dimV(47,55,-0.9,"8′-0″",0);
-gf+=northArrow(27.6,2.5);
+gf+=northArrow(27.6,50.0);
 gf+=titleBlock(60.8,'A-101','GROUND FLOOR PLAN','1/8″ = 1′-0″ (A3)');
 
 // ---------- A-102 first floor ----------
@@ -405,7 +406,7 @@ ff+=R(-1.48,31.5,24.48,48.48,'hidden');
 ff+=dimH(0,23,-1.6,"23′-0″",7.833)+dimV(7.833,47,-1.8,"39′-2″",0);
 ff+=dimV(8.667,23.7,24.4,"15′-0½″",23)+dimV(24.55,30.76,24.4,"6′-1¼″",23)+dimV(31.5,46.167,24.4,"14′-8¼″",23);
 ff+=dimH(0.833,9.333,-0.55,"8′-6″")+dimH(9.833,22.167,-0.55,"12′-4″");
-ff+=northArrow(27.6,2.5);
+ff+=northArrow(27.6,44.0);
 ff+=titleBlock(51.2,'A-102','FIRST FLOOR PLAN','1/8″ = 1′-0″ (A3)');
 
 // ---------- S-101 pillar layout ----------
@@ -428,6 +429,7 @@ sc+=dimV(8.25,23.98,26.0,fi(23.98-8.25),24.6)+dimV(23.98,30.9,26.0,fi(30.9-23.98
 sc+=dimV(46.583,54.625,26.0,fi(54.625-46.583),24.6)+dimH(0.417,7.625,58.6,fi(7.625-0.417));
 sc+=T(11.5,4.0,'UTILITY — 9″ LOAD-BEARING WALLS','note','text-anchor="middle"')+T(11.5,5.1,'NO PILLARS (SINGLE STOREY, TILE ROOF)','note','text-anchor="middle"');
 sc+=T(17.6,51.2,'C1–C12  9″ × 12″  HOUSE','rn')+T(17.6,52.6,'C13–C14  9″ × 9″  PORTICO','rn')+T(4,50.4,'PORTICO 8′ × 8′','note','text-anchor="middle"');
+sc+=northArrow(27.6,50.0);
 sc+=titleBlock(60.2,'S-101','PILLAR LAYOUT PLAN','1/8″ = 1′-0″ (A3)');
 
 // ---------- S-102 foundation ----------
@@ -443,6 +445,7 @@ COLS.forEach(c=>{
   fo+=T(c.x+(c.x>20?-s-0.2:s+0.2),c.y-s+0.6,c.ft,'colmark',c.x>20?'text-anchor="end"':'');
 });
 fo+=T(17.4,50.4,'F0 3′-0″ SQ (PORTICO)','rd')+T(17.4,51.5,'F1 4′-0″ · F2 4′-6″ · F3 5′-0″ SQ','rd')+T(17.4,52.6,'PB 9″ × 12″ · DEPTH 5′-0″ BELOW GL','rd');
+fo+=northArrow(27.6,50.0);
 fo+=titleBlock(60.2,'S-102','FOUNDATION PLAN','1/8″ = 1′-0″ (A3)');
 
 // ---------- S-103 details (drawn in inches) ----------
