@@ -55,6 +55,8 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .rooms small{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted)}
 .tag.hi{border-color:var(--accent);color:var(--accent)}
 .dim{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);pointer-events:none}
+.bplink{color:var(--accent);font-weight:600;text-decoration:none}
+.bplink:hover{text-decoration:underline}
 .hint{position:absolute;left:12px;bottom:10px;font-size:12px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);pointer-events:none}
 .app{height:100vh;height:100dvh}
 .drawings{background:var(--bg);padding-block:32px 48px;padding-inline:max(16px,4vw);border-top:1px solid var(--line)}
@@ -79,6 +81,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     <div>
       <h1>G+1 house with tiled roofs</h1>
       <p class="sub">Ground and first floors from your plans. The house is RCC, while the portico, rear utility and first-floor front terrace have clay-tile roofs.</p>
+      <p class="sub"><a class="bplink" href="blueprint.html">Blueprints &amp; 12-pillar layout →</a></p>
     </div>
     <div class="seg" role="group" aria-label="Mode">
       <button id="m-ext" aria-pressed="true">Exterior</button>

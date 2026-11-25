@@ -12,4 +12,6 @@ An interactive 3D model of a two-storey RCC house, built from the ground-floor a
 - **Section cut height:** lowers the cut plane anywhere from 0.15 m to 6.18 m
 - **Rooms:** click a room to highlight it and fly to it
 
-It is a single `index.html` file. three.js (r160) loads from the jsDelivr CDN.
+The site has two pages: `index.html` is the 3D model, and `blueprint.html` has the blueprint sheets (floor plans, 12-pillar layout, foundation plan, typical details).
+
+It is plain HTML. three.js (r160) loads from the jsDelivr CDN.

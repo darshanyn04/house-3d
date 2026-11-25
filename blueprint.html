@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>G+1 House Blueprints</title>
+<meta name="description" content="Blueprint sheets for a 23 by 47 ft G+1 house: ground and first floor plans, 12-pillar column layout, foundation plan and typical details.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+:root{
+  --bg:#eef0f3; --panel:#ffffff; --ink:#1c222b; --muted:#5d6673; --line:#d5dae1; --accent:#1f5f9e;
+  --warn-bg:#fff6e5; --warn-line:#e8c27a; --warn-ink:#5b4210;
+  /* blueprint sheet: one deliberate look in both themes */
+  --bp:#0f3e6e; --bp-deep:#0b3058; --bp-ink:#eaf3fc; --bp-soft:#a9cbeb; --bp-faint:rgba(234,243,252,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#1b2029; --panel:#232a35; --ink:#e3e7ed; --muted:#97a1ae; --line:#343d4a; --accent:#7fb3e6;
+    --warn-bg:#2f2717; --warn-line:#6b5426; --warn-ink:#f1d9a4;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#1b2029; --panel:#232a35; --ink:#e3e7ed; --muted:#97a1ae; --line:#343d4a; --accent:#7fb3e6;
+  --warn-bg:#2f2717; --warn-line:#6b5426; --warn-ink:#f1d9a4;
+}
+body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Condensed",system-ui,sans-serif;font-size:15px;line-height:1.45}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,3vw);padding-block:28px 56px}
+header.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:18px}
+h1{font-size:28px;margin:0;font-weight:600;text-wrap:balance}
+.sub{margin:4px 0 0;color:var(--muted);max-width:70ch}
+.back{color:var(--accent);text-decoration:none;font-weight:600;white-space:nowrap}
+.back:hover{text-decoration:underline}
+.notice{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink);border-radius:6px;padding:12px 14px;margin:0 0 22px;max-width:100ch}
+.notice b{font-weight:600}
+.sheets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px}
+figure.sheet{margin:0;background:var(--bp);border-radius:4px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+figure.sheet svg{display:block;width:100%;height:auto;max-width:100%}
+figure.sheet figcaption{background:var(--bp-deep);color:var(--bp-soft);font-family:"IBM Plex Mono",monospace;font-size:12px;padding:8px 12px;letter-spacing:.04em}
+figure.sheet.wide{grid-column:1/-1}
+h2{font-size:20px;margin:36px 0 10px;font-weight:600}
+.tablewrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+tr:last-child td{border-bottom:0}
+td.mono{font-family:"IBM Plex Mono",monospace;font-size:13px}
+.pill{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;padding:1px 7px;border-radius:10px;border:1px solid var(--line)}
+.pill.f1{background:rgba(31,95,158,.08)} .pill.f2{background:rgba(31,95,158,.16)} .pill.f3{background:rgba(31,95,158,.28)}
+.notes{columns:2 320px;column-gap:32px;color:var(--ink);padding-left:18px}
+.notes li{break-inside:avoid;margin-bottom:6px}
+/* drawing strokes (inside the blueprint SVGs) */
+svg .grid-bg{fill:none}
+svg .wall{fill:rgba(234,243,252,.16);stroke:var(--bp-ink);stroke-width:1.1}
+svg .wall-faint{fill:rgba(234,243,252,.06);stroke:rgba(234,243,252,.35);stroke-width:.8}
+svg .parapet{fill:rgba(234,243,252,.07);stroke:var(--bp-ink);stroke-width:.9;stroke-dasharray:5 3}
+svg .win{fill:var(--bp);stroke:var(--bp-ink);stroke-width:.7}
+svg .glass{stroke:var(--bp-soft);stroke-width:.6}
+svg .door{fill:none;stroke:var(--bp-ink);stroke-width:.8}
+svg .swing{fill:none;stroke:var(--bp-soft);stroke-width:.6;stroke-dasharray:3 2}
+svg .furn{fill:none;stroke:var(--bp-soft);stroke-width:.6}
+svg .hidden{fill:none;stroke:var(--bp-soft);stroke-width:.7;stroke-dasharray:6 4}
+svg .tread{stroke:var(--bp-ink);stroke-width:.6}
+svg .arrow{fill:none;stroke:var(--bp-ink);stroke-width:.8}
+svg .dim{stroke:var(--bp-soft);stroke-width:.6}
+svg .tick{stroke:var(--bp-ink);stroke-width:1}
+svg text{fill:var(--bp-ink);font-family:"IBM Plex Mono",monospace}
+svg .rn{font-size:9.5px;font-weight:600;letter-spacing:.06em;text-anchor:middle}
+svg .rd{font-size:7.5px;fill:var(--bp-soft);text-anchor:middle}
+svg .dt{font-size:7.5px;text-anchor:middle}
+svg .note{font-size:7px;fill:var(--bp-soft)}
+svg .gridline{stroke:var(--bp-soft);stroke-width:.6;stroke-dasharray:14 4 2 4}
+svg .bubble{fill:var(--bp);stroke:var(--bp-ink);stroke-width:.9}
+svg .bt{font-size:9px;font-weight:600;text-anchor:middle;dominant-baseline:central}
+svg .col{fill:var(--bp-ink);stroke:var(--bp-ink);stroke-width:.5}
+svg .colmark{font-size:7.5px;font-weight:600}
+svg .footing{fill:rgba(169,203,235,.14);stroke:var(--bp-ink);stroke-width:.8}
+svg .beam{fill:none;stroke:var(--bp-ink);stroke-width:.6}
+svg .hatch{stroke:rgba(234,243,252,.35);stroke-width:.5}
+svg .tb{fill:var(--bp-deep);stroke:var(--bp-ink);stroke-width:.8}
+svg .tbl{stroke:var(--bp-ink);stroke-width:.5}
+svg .tbt{font-size:7px;fill:var(--bp-soft);letter-spacing:.08em}
+svg .tbv{font-size:8px;font-weight:600}
+svg .sec{fill:none;stroke:var(--bp-ink);stroke-width:1}
+svg .rebar{fill:var(--bp-ink)}
+svg .soil{stroke:var(--bp-soft);stroke-width:.6}
+@media (max-width:600px){ h1{font-size:23px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Blueprints — G+1 residence, 23′-0″ × 47′-0″</h1>
+      <p class="sub">Drawn from your CAD plan. Sheets A-101 and A-102 are the floor plans, S-101 is the layout for the 12 RCC pillars, S-102 is the foundation plan and S-103 shows typical details. All dimensions are in feet and inches.</p>
+    </div>
+    <a class="back" href="index.html">← Back to 3D model</a>
+  </header>
+
+  <p class="notice"><b>Not for construction as-is.</b> These drawings are for planning and for discussion with your engineer and contractor. The pillar positions follow your plan. The sizes, reinforcement and footings are <b>typical starting values</b> for a G+1 RCC frame, not a structural design. A licensed structural engineer must check them against a soil test and the applicable codes (IS 456, IS 1893, IS 13920) and sign them off before work starts.</p>
+
+  <div class="sheets" id="sheets"></div>
+
+  <h2 id="schedule-title">Pillar &amp; footing schedule</h2>
+  <div class="tablewrap" role="region" aria-labelledby="schedule-title" tabindex="0">
+    <table id="schedule">
+      <thead><tr><th>Pillar</th><th>Grid</th><th>Location</th><th>Size</th><th>Main bars (typ.)</th><th>Ties (typ.)</th><th>Footing</th><th>Footing size</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <h2>General notes</h2>
+  <ul class="notes">
+    <li>The 12 RCC pillars run from footing to first-floor roof. The grid has 3 lines across (A, B, C) and 4 along the length (1–4).</li>
+    <li>Grid spacing across: A–B 9′-2″, B–C 13′-0″. Along: 1–2 15′-8¾″, 2–3 6′-11″, 3–4 15′-7¾″.</li>
+    <li>The rear utility (7′-0″ deep) is single storey with a Mangalore-tile roof on 9″ load-bearing walls, so it has no pillars.</li>
+    <li>The 2 portico columns and the 5 terrace-roof posts are light non-structural columns. They are not among the 12.</li>
+    <li>Foundation depth 5′-0″ below ground level, or to firm strata as the soil test shows. Plinth 1′-6″ above ground. Floor to floor 10′-5″ (3.18 m).</li>
+    <li>Typical members: plinth beam 9″ × 12″, floor and roof beams 9″ × 15″, slab 5″ (125 mm). Concrete M20, steel Fe500, clear cover 1½″ (40 mm) for columns and 2″ (50 mm) for footings.</li>
+    <li>Side pillars on grids A and C sit on the 10″ outer walls. If the walls stand on the plot boundary, those footings must be eccentric or combined, as your engineer decides.</li>
+    <li>All doors except the main door are 2′-8″ (32″). The main door opening is 5′-6″.</li>
+  </ul>
+</div>
+
+<script>
+(()=>{
+const U=v=>+(v*12).toFixed(2);                   // feet -> drawing units (inches)
+const fi=ft=>{ let q=Math.round(ft*48); const neg=q<0; q=Math.abs(q);
+  const f=Math.floor(q/48), r=q-f*48, i=Math.floor(r/4), frac=['','¼','½','¾'][r%4];
+  return (neg?'−':'')+f+'′-'+i+frac+'″'; };
+
+// ---------- plan data (feet; origin = outer top-left; +y towards the front) ----------
+const GF=[
+  [0,0,23,0.833,[]],
+  [0,46.167,23,47,[[1.81,7.34,'d'],[11.41,17.34,'w']]],
+  [0,0.833,0.833,46.167,[[12.19,15.35,'w']]],
+  [22.167,0.833,23,46.167,[[11.57,14.56,'w'],[37.08,40.07,'w']]],
+  [0.833,7.833,22.167,8.667,[[6.203,8.87,'d']]],
+  [0.833,18.333,5.37,18.75,[]],[8.36,18.333,9.333,18.75,[]],
+  [9.333,8.667,9.833,23.7,[[20.233,22.9,'d']]],
+  [9.333,23.7,22.167,24.27,[]],
+  [15.82,19.19,16.38,23.7,[[20.633,23.3,'d']]],
+  [15.82,18.75,22.167,19.19,[]],
+  [10.17,30.2,22.167,31.04,[]],
+  [17.84,24.27,18.167,30.2,[[27.333,30.0,'d']]],     // common bath under the stair landing
+];
+const FF=[
+  [0,7.833,23,8.667,[]],
+  [0,8.667,0.833,31.5,[[12.19,15.35,'w']]],
+  [22.167,8.667,23,31.5,[[11.57,14.56,'w']]],
+  [9.333,8.667,9.833,23.7,[]],
+  [4.5,18.0,9.333,18.333,[]],[4.5,18.333,4.833,23.7,[[20.633,23.3,'d']]],
+  [16.75,18.4,22.167,18.78,[]],[16.75,18.78,17.125,23.7,[[20.633,23.3,'d']]],
+  [0.833,23.7,22.167,24.55,[[1.6,4.267,'d'],[10.53,13.197,'d']]],
+  [0.833,30.76,22.167,31.5,[[2.46,5.127,'d'],[15.0,18.0,'w']]],
+  [0,46.167,23,47,[],'p'],[0,31.5,0.833,46.167,[],'p'],[22.167,31.5,23,46.167,[],'p'],
+];
+const GF_DOORS=[
+  {h:[8.87,8.25],j:[6.203,8.25],o:[0,1]},
+  {h:[9.583,22.9],j:[9.583,20.233],o:[1,0]},
+  {h:[16.1,23.3],j:[16.1,20.633],o:[1,0]},
+  {h:[7.34,46.58],j:[1.81,46.58],o:[0,-1]},
+  {h:[18.0,30.0],j:[18.0,27.333],o:[1,0]},
+];
+const FF_DOORS=[
+  {h:[1.6,24.12],j:[4.267,24.12],o:[0,-1]},
+  {h:[10.53,24.12],j:[13.197,24.12],o:[0,-1]},
+  {h:[2.46,31.13],j:[5.127,31.13],o:[0,-1]},
+  {h:[4.667,23.3],j:[4.667,20.633],o:[1,0]},
+  {h:[16.94,23.3],j:[16.94,20.633],o:[1,0]},
+];
+// stair: U-shaped, 9 treads × 10″ per flight, landing from x 18.64
+const ST={x0:10.73,x1:22.167,y0:24.27,y1:30.2,land:18.64,start:18.64-7.5,mid:27.235,well:0.41};
+
+// 12 pillars on a 3 × 4 grid
+const GX=[['A',0.417],['B',9.583],['C',22.583]];
+const GY=[['1',8.25],['2',23.98],['3',30.9],['4',46.583]];
+const COLS=[]; let n=1;
+GY.forEach(([ry,y],ri)=>GX.forEach(([cx,x],ci)=>{
+  const corner=(ci!==1)&&(ri===0||ri===3), interior=(ci===1)&&(ri===1||ri===2);
+  const ft=corner?'F1':interior?'F3':'F2';
+  const alongX = ci===1 && (ri===0||ri===3);          // B1, B4 sit in horizontal walls
+  COLS.push({mark:'C'+(n++),grid:cx+ry,x,y,w:alongX?1.0:0.75,h:alongX?0.75:1.0,ft});
+}));
+const FOOT={F1:{s:4.0,t:'12″',bars:'10φ @ 6″ c/c both ways'},F2:{s:4.5,t:'15″',bars:'12φ @ 6″ c/c both ways'},F3:{s:5.0,t:'18″',bars:'12φ @ 5″ c/c both ways'}};
+
+// ---------- svg helpers ----------
+const L=(x1,y1,x2,y2,c)=>`<line x1="${U(x1)}" y1="${U(y1)}" x2="${U(x2)}" y2="${U(y2)}" class="${c}"/>`;
+const R=(x1,y1,x2,y2,c)=>`<rect x="${U(Math.min(x1,x2))}" y="${U(Math.min(y1,y2))}" width="${U(Math.abs(x2-x1))}" height="${U(Math.abs(y2-y1))}" class="${c}"/>`;
+const T=(x,y,s,c,ex='')=>`<text x="${U(x)}" y="${U(y)}" class="${c}" ${ex}>${s}</text>`;
+const room=(x,y,name,dim)=>T(x,y,name,'rn')+(dim?T(x,y+0.95,dim,'rd'):'');
+
+function walls(list,cls='wall'){
+  let s='';
+  for(const [x1,y1,x2,y2,ops,kind] of list){
+    const c = kind==='p' ? 'parapet' : cls;
+    const horiz=(x2-x1)>(y2-y1); const [a0,a1]=horiz?[x1,x2]:[y1,y2];
+    const seg=(a,b,k)=>horiz?R(a,y1,b,y2,k):R(x1,a,x2,b,k);
+    let p=a0;
+    for(const [a,b,t] of [...ops].sort((m,q)=>m[0]-q[0])){
+      s+=seg(p,a,c);
+      if(t==='w' && cls==='wall'){
+        s+=seg(a,b,'win');
+        const m=horiz?(y1+y2)/2:(x1+x2)/2, d=0.08;
+        s+= horiz ? L(a,m-d,b,m-d,'glass')+L(a,m+d,b,m+d,'glass') : L(m-d,a,m-d,b,'glass')+L(m+d,a,m+d,b,'glass');
+      }
+      p=b;
+    }
+    s+=seg(p,a1,c);
+  }
+  return s;
+}
+function doors(list){
+  let s='';
+  for(const d of list){
+    const w=Math.hypot(d.j[0]-d.h[0],d.j[1]-d.h[1]);
+    const ex=d.h[0]+d.o[0]*w, ey=d.h[1]+d.o[1]*w;
+    const jx=d.j[0]-d.h[0], jy=d.j[1]-d.h[1];
+    const sweep=(d.o[0]*jy-d.o[1]*jx)>0?1:0;
+    s+=L(d.h[0],d.h[1],ex,ey,'door');
+    s+=`<path class="swing" d="M${U(ex)} ${U(ey)} A${U(w)} ${U(w)} 0 0 ${sweep} ${U(d.j[0])} ${U(d.j[1])}"/>`;
+  }
+  return s;
+}
+function tickAt(x,y){ return `<line x1="${U(x)-3}" y1="${U(y)+3}" x2="${U(x)+3}" y2="${U(y)-3}" class="tick"/>`; }
+function dimH(x1,x2,y,label,ref){            // ref: y of the object the extension lines come from
+  let s=L(x1,y,x2,y,'dim')+tickAt(x1,y)+tickAt(x2,y);
+  if(ref!==undefined){ const dir=Math.sign(ref-y); s+=L(x1,y-dir*0.25,x1,ref-dir*0.15,'dim')+L(x2,y-dir*0.25,x2,ref-dir*0.15,'dim'); }
+  return s+T((x1+x2)/2,y-0.3,label||fi(x2-x1),'dt');
+}
+function dimV(y1,y2,x,label,ref){
+  let s=L(x,y1,x,y2,'dim')+tickAt(x,y1)+tickAt(x,y2);
+  if(ref!==undefined){ const dir=Math.sign(ref-x); s+=L(x-dir*0.25,y1,ref-dir*0.15,y1,'dim')+L(x-dir*0.25,y2,ref-dir*0.15,y2,'dim'); }
+  const cx=U(x-0.3), cy=U((y1+y2)/2);
+  return s+`<text x="${cx}" y="${cy}" class="dt" transform="rotate(-90 ${cx} ${cy})">${label||fi(y2-y1)}</text>`;
+}
+function arrowPath(pts){
+  const d='M'+pts.map(([x,y])=>U(x)+' '+U(y)).join(' L');
+  const [ax,ay]=pts[pts.length-2], [bx,by]=pts[pts.length-1];
+  const a=Math.atan2(by-ay,bx-ax), h=0.45;
+  const p1=[bx-h*Math.cos(a-0.45),by-h*Math.sin(a-0.45)], p2=[bx-h*Math.cos(a+0.45),by-h*Math.sin(a+0.45)];
+  return `<path class="arrow" d="${d}"/><path class="arrow" d="M${U(p1[0])} ${U(p1[1])} L${U(bx)} ${U(by)} L${U(p2[0])} ${U(p2[1])}"/>`;
+}
+function stair(level){
+  const T10=10/12; let s='';
+  const fl1y=[ST.y0,ST.mid-ST.well], fl2y=[ST.mid+ST.well,ST.y1];
+  const tr=(x,y0,y1,c)=>L(x,y0,x,y1,c);
+  if(level===0){
+    for(let i=0;i<=9;i++) s+=tr(ST.start+i*T10,fl1y[0],fl1y[1],'tread');
+    for(let i=0;i<=9;i++) s+=tr(ST.start+i*T10,fl2y[0],fl2y[1],i>=5?'hidden':'tread');
+    s+=R(ST.start,ST.mid-ST.well,ST.land,ST.mid+ST.well,'furn');
+    s+=R(ST.land,ST.y0,ST.x1,ST.y1,'hidden');                           // landing above
+    s+=arrowPath([[ST.start+0.3,(fl1y[0]+fl1y[1])/2],[ST.land+1.2,(fl1y[0]+fl1y[1])/2],[ST.land+1.2,(fl2y[0]+fl2y[1])/2],[ST.start+4.2,(fl2y[0]+fl2y[1])/2]]);
+    s+=T(ST.start+0.9,(fl1y[0]+fl1y[1])/2-0.35,'UP','note');
+    // passage under flight 2: two steps down to the bath
+    s+=L(15.0,fl2y[0],15.0,ST.y1,'tread')+L(15.9,fl2y[0],15.9,ST.y1,'tread');
+    s+=L(15.45,ST.y1-0.5,13.6,33.0,'dim')+T(13.4,33.6,'2 STEPS DN TO C.BATH','note','text-anchor="middle"');
+  } else {
+    for(let i=0;i<=9;i++) s+=tr(ST.start+i*T10,fl2y[0],fl2y[1],'tread');
+    s+=R(ST.start,ST.mid-ST.well,ST.land,ST.mid+ST.well,'furn');
+    s+=L(ST.start-0.08,ST.y0,ST.start-0.08,ST.mid+ST.well,'door');       // guard rail at the void
+    s+=L(ST.land,ST.y0,ST.land,ST.y1,'hidden')+L(ST.start,ST.y0,ST.land,ST.mid-ST.well,'hidden')+L(ST.start,ST.mid-ST.well,ST.land,ST.y0,'hidden');
+    s+=arrowPath([[ST.land-0.5,(fl2y[0]+fl2y[1])/2],[ST.start+0.4,(fl2y[0]+fl2y[1])/2]]);
+    s+=T((ST.start+ST.land)/2,ST.y0+1.1,'OPEN TO BELOW','note','text-anchor="middle"');
+  }
+  return s;
+}
+function bed(x0,y0,x1,y1){ return R(x0,y0,x1,y1,'furn')+R(x0+0.3,y0+0.35,(x0+x1)/2-0.1,y0+1.2,'furn')+R((x0+x1)/2+0.1,y0+0.35,x1-0.3,y0+1.2,'furn'); }
+function wc(x0,y0,x1,y1){ const cx=(x0+x1)/2; return R(x0,y0,x1,y0+0.65,'furn')+`<ellipse cx="${U(cx)}" cy="${U(y0+1.55)}" rx="${U((x1-x0)/2-0.15)}" ry="${U(0.85)}" class="furn"/>`; }
+function titleBlock(y,sheet,title,scale){
+  const x0=0, w=23, h=4.2; const c=[0,6.6,16.4,23];
+  let s=R(x0,y,x0+w,y+h,'tb');
+  s+=L(c[1],y,c[1],y+h,'tbl')+L(c[2],y,c[2],y+h,'tbl')+L(x0,y+2.1,x0+w,y+2.1,'tbl');
+  s+=T(0.35,y+0.75,'PROJECT','tbt')+T(0.35,y+1.65,'G+1 RESIDENCE','tbv');
+  s+=T(0.35,y+2.85,'PLOT / BUILT','tbt')+T(0.35,y+3.75,"23′-0″ × 47′-0″",'tbv');
+  s+=T(c[1]+0.35,y+0.75,'DRAWING','tbt')+T(c[1]+0.35,y+1.65,title,'tbv');
+  s+=T(c[1]+0.35,y+2.85,'SCALE','tbt')+T(c[1]+0.35,y+3.75,scale,'tbv');
+  s+=T(c[2]+0.35,y+0.75,'SHEET','tbt')+T(c[2]+0.35,y+1.65,sheet,'tbv');
+  s+=T(c[2]+0.35,y+2.85,'STATUS','tbt')+T(c[2]+0.35,y+3.75,'FOR DISCUSSION','tbv');
+  return s;
+}
+function bgGrid(x0,y0,x1,y1){
+  let s='';
+  for(let x=Math.ceil(x0);x<=x1;x++) s+=`<line x1="${U(x)}" y1="${U(y0)}" x2="${U(x)}" y2="${U(y1)}" stroke="var(--bp-faint)" stroke-width="${x%5?0.4:0.8}"/>`;
+  for(let y=Math.ceil(y0);y<=y1;y++) s+=`<line x1="${U(x0)}" y1="${U(y)}" x2="${U(x1)}" y2="${U(y)}" stroke="var(--bp-faint)" stroke-width="${y%5?0.4:0.8}"/>`;
+  return s;
+}
+function sheet(vb,body,cap,label,wide=false){
+  const [x0,y0,x1,y1]=vb;
+  return `<figure class="sheet${wide?' wide':''}"><svg viewBox="${U(x0)} ${U(y0)} ${U(x1-x0)} ${U(y1-y0)}" role="img" aria-label="${label}">${bgGrid(x0,y0,x1,y1)}${body}</svg><figcaption>${cap}</figcaption></figure>`;
+}
+function northArrow(x,y){ return `<g><circle cx="${U(x)}" cy="${U(y)}" r="${U(0.9)}" class="bubble"/><path d="M${U(x)} ${U(y-0.8)} L${U(x+0.35)} ${U(y+0.5)} L${U(x)} ${U(y+0.2)} L${U(x-0.35)} ${U(y+0.5)} Z" fill="var(--bp-ink)"/></g>`+T(x,y-1.2,'N','bt'); }
+
+// ---------- A-101 ground floor ----------
+let gf=walls(GF)+doors(GF_DOORS)+stair(0);
+gf+=R(0.833,8.667,5.37,10.72,'furn')+R(0.833,10.72,2.82,15.63,'furn')+T(1.1,10.2,'PLATFORM','note');
+gf+=bed(15.5,8.667,20.6,15.6)+R(9.833,8.667,11.75,18.6,'furn')+T(10.79,13.7,'WARD.','note','text-anchor="middle" transform="rotate(-90 '+U(10.79)+' '+U(13.7)+')"');
+gf+=wc(20.2,19.19,21.9,22.2)+wc(20.7,27.5,21.95,30.1);
+gf+=R(13.73,31.04,18.64,32.6,'furn')+T(16.18,32.0,'TV UNIT','note','text-anchor="middle"');
+gf+=R(2.5,22.6,6.5,27.4,'furn')+T(4.5,25.2,'DINING','note','text-anchor="middle"');
+gf+=room(11.5,4.0,'UTILITY',"21′-4″ × 7′-0″")+T(11.5,6.2,'TILE ROOF OVER','note','text-anchor="middle"');
+gf+=room(5.1,13.6,'KITCHEN',"8′-6″ × 9′-8″")+room(15.9,17.2,'BEDROOM 1',"12′-4″ × 15′-0″");
+gf+=room(19.0,21.4,'TOILET',"6′-0″ × 4′-6″")+room(4.8,29.2,'DINING',"8′-6″ × 12′-3½″");
+gf+=room(20.1,25.5,'C.BATH',"4′ × 6′");
+gf+=room(11.5,39.5,'LIVING HALL',"21′-4″ × 15′-3″");
+// portico
+gf+=R(0,47,10,57,'parapet')+R(0.2,56.2,1.0,57,'col')+R(9.0,56.2,9.8,57,'col')+L(0,57.8,10,57.8,'tread')+L(0,58.6,10,58.6,'tread');
+gf+=R(-0.9,46.1,10.9,58.0,'hidden')+room(5,51.6,'PORTICO',"10′-0″ × 10′-0″")+T(5,53.6,'TILE ROOF OVER','note','text-anchor="middle"');
+// dimensions
+gf+=dimH(0,23,-1.6,"23′-0″",0)+dimV(0,47,-1.8,"47′-0″",0);
+gf+=dimV(0.833,7.833,24.4,"7′-0″",23)+dimV(8.667,18.333,24.4,"9′-8″",23)+dimV(8.667,23.7,26.2,"15′-0″",23)+dimV(24.27,30.2,24.4,"6′-0″",23)+dimV(31.04,46.167,24.4,"15′-3″",23);
+gf+=dimH(0.833,9.333,-0.55,"8′-6″")+dimH(9.833,22.167,-0.55,"12′-4″");
+gf+=dimH(0,10,59.6,"10′-0″",57)+dimV(47,57,-0.9,"10′-0″",0);
+gf+=northArrow(27.6,2.5);
+gf+=titleBlock(60.8,'A-101','GROUND FLOOR PLAN','1/8″ = 1′-0″ (A3)');
+
+// ---------- A-102 first floor ----------
+let ff=walls(FF)+doors(FF_DOORS)+stair(1);
+ff+=R(0,0,23,7.833,'hidden');
+for(let x=1.5;x<23;x+=1.5) ff+=L(x,0.3,x,7.5,'hatch');
+ff+=T(11.5,4.2,'UTILITY TILE ROOF BELOW','note','text-anchor="middle"');
+ff+=bed(1.7,8.667,6.8,15.6)+bed(16.7,8.667,21.8,15.6)+wc(7.4,18.333,9.1,21.0)+wc(20.1,18.78,21.8,21.45);
+ff+=room(5.1,17.0,'BEDROOM 2',"8′-6″ × 15′-0½″")+room(13.3,17.0,'BEDROOM 3',"12′-4″ × 15′-0½″");
+ff+=room(6.9,21.9,'TOILET',"4′-6″ × 5′-5″")+room(19.65,22.4,'TOILET',"5′-0½″ × 4′-11″");
+ff+=room(5.6,27.8,'LOBBY',"21′-4″ × 6′-1¼″");
+ff+=room(11.5,38.8,'TERRACE',"21′-4″ × 14′-8¼″")+T(11.5,40.9,'TILED HALF-HIP ROOF OVER (DASHED)','note','text-anchor="middle"');
+ff+=R(-1.48,31.5,24.48,48.48,'hidden');
+[[0.46,46.54],[11.5,46.54],[22.54,46.54],[0.46,38.8],[22.54,38.8]].forEach(([x,y])=>ff+=`<circle cx="${U(x)}" cy="${U(y)}" r="${U(0.33)}" class="col"/>`);
+ff+=dimH(0,23,-1.6,"23′-0″",7.833)+dimV(7.833,47,-1.8,"39′-2″",0);
+ff+=dimV(8.667,23.7,24.4,"15′-0½″",23)+dimV(24.55,30.76,24.4,"6′-1¼″",23)+dimV(31.5,46.167,24.4,"14′-8¼″",23);
+ff+=dimH(0.833,9.333,-0.55,"8′-6″")+dimH(9.833,22.167,-0.55,"12′-4″");
+ff+=northArrow(27.6,2.5);
+ff+=titleBlock(51.2,'A-102','FIRST FLOOR PLAN','1/8″ = 1′-0″ (A3)');
+
+// ---------- S-101 pillar layout ----------
+function gridLines(y0,y1,x0,x1){
+  let s='';
+  GX.forEach(([k,x])=>{ s+=L(x,y0,x,y1,'gridline')+`<circle cx="${U(x)}" cy="${U(y0-0.85)}" r="${U(0.75)}" class="bubble"/>`+T(x,y0-0.85,k,'bt'); });
+  GY.forEach(([k,y])=>{ s+=L(x0,y,x1,y,'gridline')+`<circle cx="${U(x0-0.85)}" cy="${U(y)}" r="${U(0.75)}" class="bubble"/>`+T(x0-0.85,y,k,'bt'); });
+  return s;
+}
+let sc=walls(GF,'wall-faint')+gridLines(-1.4,48.6,-1.6,24.6);
+COLS.forEach(c=>{
+  sc+=R(c.x-c.w/2,c.y-c.h/2,c.x+c.w/2,c.y+c.h/2,'col');
+  const lx=c.x+(c.x>20?-0.75:0.75), ly=c.y+(c.y>40?-0.95:-0.75);
+  sc+=T(lx,ly,c.mark,'colmark',c.x>20?'text-anchor="end"':'');
+});
+sc+=dimH(0.417,9.583,-3.3,fi(9.583-0.417),-1.4)+dimH(9.583,22.583,-3.3,fi(22.583-9.583),-1.4)+dimH(0.417,22.583,-4.6,fi(22.583-0.417));
+sc+=dimV(8.25,23.98,26.0,fi(23.98-8.25),24.6)+dimV(23.98,30.9,26.0,fi(30.9-23.98),24.6)+dimV(30.9,46.583,26.0,fi(46.583-30.9),24.6)+dimV(0.417,8.25,26.0,fi(8.25-0.417),24.6);
+sc+=T(11.5,4.0,'UTILITY — 9″ LOAD-BEARING WALLS','note','text-anchor="middle"')+T(11.5,5.1,'NO PILLARS (SINGLE STOREY, TILE ROOF)','note','text-anchor="middle"');
+sc+=T(11.5,52.6,'12 RCC PILLARS  9″ × 12″  (C1–C12)','rn');
+sc+=titleBlock(54.6,'S-101','PILLAR LAYOUT PLAN','1/8″ = 1′-0″ (A3)');
+
+// ---------- S-102 foundation ----------
+let fo=walls(GF,'wall-faint')+gridLines(-1.4,48.6,-1.6,24.6);
+// plinth beams along every grid segment between pillars
+const beam=(x1,y1,x2,y2)=>{ const h=0.375; return y1===y2 ? L(x1,y1-h,x2,y1-h,'beam')+L(x1,y1+h,x2,y1+h,'beam') : L(x1-h,y1,x1-h,y2,'beam')+L(x1+h,y1,x1+h,y2,'beam'); };
+GY.forEach(([,y])=>{ for(let i=0;i<2;i++) fo+=beam(GX[i][1],y,GX[i+1][1],y); });
+GX.forEach(([,x])=>{ for(let j=0;j<3;j++) fo+=beam(x,GY[j][1],x,GY[j+1][1]); });
+COLS.forEach(c=>{
+  const s=FOOT[c.ft].s/2;
+  fo+=R(c.x-s,c.y-s,c.x+s,c.y+s,'footing')+R(c.x-c.w/2,c.y-c.h/2,c.x+c.w/2,c.y+c.h/2,'col');
+  fo+=T(c.x+(c.x>20?-s-0.2:s+0.2),c.y-s+0.6,c.ft,'colmark',c.x>20?'text-anchor="end"':'');
+});
+fo+=T(11.5,51.8,'F1 4′-0″ SQ  ·  F2 4′-6″ SQ  ·  F3 5′-0″ SQ  ·  PB 9″ × 12″','rd')+T(11.5,52.9,'FOUNDING DEPTH 5′-0″ BELOW GL (VERIFY BY SOIL TEST)','rd');
+fo+=titleBlock(54.6,'S-102','FOUNDATION PLAN','1/8″ = 1′-0″ (A3)');
+
+// ---------- S-103 details (drawn in inches) ----------
+const I=v=>+v.toFixed(2);
+let dt='';
+// column section 9″ × 12″ at 4×
+{ const k=4, ox=30, oy=40, w=9*k, h=12*k, cv=1.5*k;
+  dt+=`<rect x="${ox}" y="${oy}" width="${w}" height="${h}" class="sec"/>`;
+  dt+=`<rect x="${ox+cv}" y="${oy+cv}" width="${w-2*cv}" height="${h-2*cv}" class="sec" stroke-dasharray="4 2"/>`;
+  [[ox+cv+3,oy+cv+3],[ox+w-cv-3,oy+cv+3],[ox+cv+3,oy+h/2],[ox+w-cv-3,oy+h/2],[ox+cv+3,oy+h-cv-3],[ox+w-cv-3,oy+h-cv-3]].forEach(([x,y])=>dt+=`<circle cx="${x}" cy="${y}" r="2.6" class="rebar"/>`);
+  dt+=`<text x="${ox+w/2}" y="${oy-12}" class="rn">COLUMN C1–C12</text><text x="${ox+w/2}" y="${oy+h+14}" class="dt">9″ × 12″</text>`;
+  dt+=`<text x="${ox+w+8}" y="${oy+10}" class="note">6 nos 12φ (Fe500)</text><text x="${ox+w+8}" y="${oy+20}" class="note">8φ ties @ 6″ c/c</text><text x="${ox+w+8}" y="${oy+30}" class="note">(4″ c/c near joints)</text><text x="${ox+w+8}" y="${oy+40}" class="note">cover 1½″</text>`;
+}
+// footing section (scale 1 unit = 1.4″)
+{ const k=1/1.1, ox=250, gl=95;
+  const fw=54*k, ft=15*k, pcc=3*k, depth=60*k, colw=9*k*1.2, plinth=18*k, pbh=12*k;
+  const fb=gl+depth, ftop=fb-ft;
+  dt+=`<line x1="${ox-58}" y1="${gl}" x2="${ox+80}" y2="${gl}" class="sec"/>`;
+  for(let x=ox-50;x<ox+80;x+=8) dt+=`<line x1="${x}" y1="${gl}" x2="${x-6}" y2="${gl+6}" class="soil"/>`;
+  dt+=`<rect x="${I(ox-fw/2-pcc)}" y="${I(fb)}" width="${I(fw+2*pcc)}" height="${I(pcc)}" class="sec"/>`;
+  dt+=`<rect x="${I(ox-fw/2)}" y="${I(ftop)}" width="${I(fw)}" height="${I(ft)}" class="footing"/>`;
+  dt+=`<rect x="${I(ox-colw/2)}" y="${I(gl-plinth-pbh-30)}" width="${I(colw)}" height="${I(ftop-(gl-plinth-pbh-30))}" class="sec"/>`;
+  dt+=`<rect x="${I(ox-colw/2-34)}" y="${I(gl-plinth-pbh)}" width="${I(colw+68)}" height="${I(pbh)}" class="sec" stroke-dasharray="4 2"/>`;
+  dt+=`<line x1="${I(ox-fw/2+3)}" y1="${I(fb-3)}" x2="${I(ox+fw/2-3)}" y2="${I(fb-3)}" class="sec"/>`;
+  dt+=`<text x="${ox}" y="${gl-plinth-pbh-40}" class="rn">TYPICAL FOOTING (F2)</text>`;
+  dt+=`<text x="${ox+fw/2+10}" y="${I(ftop+ft/2)}" class="note">4′-6″ sq × 15″, 12φ @ 6″ both ways</text>`;
+  dt+=`<text x="${ox+fw/2+10}" y="${I(fb+pcc+6)}" class="note">PCC 1:4:8, 3″ thick</text>`;
+  dt+=`<text x="${I(ox+colw/2+38)}" y="${I(gl-plinth-pbh/2+3)}" class="note">plinth beam 9″ × 12″</text>`;
+  dt+=`<text x="${ox-56}" y="${gl-4}" class="note">G.L.</text>`;
+  dt+=`<text x="${I(ox+colw/2+38)}" y="${I(gl-plinth-pbh-6)}" class="note">plinth +1′-6″</text>`;
+  const dx=ox-72; dt+=`<line x1="${dx}" y1="${gl}" x2="${dx}" y2="${I(fb)}" class="dim"/><line x1="${dx-3}" y1="${gl+3}" x2="${dx+3}" y2="${gl-3}" class="tick"/><line x1="${dx-3}" y1="${I(fb)+3}" x2="${dx+3}" y2="${I(fb)-3}" class="tick"/>`;
+  dt+=`<text x="${dx-4}" y="${I((gl+fb)/2)}" class="dt" transform="rotate(-90 ${dx-4} ${I((gl+fb)/2)})">5′-0″ to bottom</text>`;
+}
+// beam schedule strip
+dt+=`<text x="30" y="170" class="rn" style="text-anchor:start">TYPICAL MEMBERS</text>`;
+[['Plinth beam PB','9″ × 12″','4-12φ, 8φ stirrups @ 6″'],['Floor / roof beam','9″ × 15″','2-12φ top + 3-12φ bottom, 8φ @ 6″'],['Slab','5″ (125 mm)','8φ @ 6″ main, 8φ @ 8″ dist.'],['Concrete / steel','M20 / Fe500','cover: slab ¾″, beam 1″, col 1½″, footing 2″']]
+  .forEach((r,i)=>{ const y=186+i*13; dt+=`<text x="30" y="${y}" class="note" style="fill:var(--bp-ink)">${r[0]}</text><text x="150" y="${y}" class="note">${r[1]}</text><text x="220" y="${y}" class="note">${r[2]}</text>`; });
+dt+=`<g transform="translate(0,0)">${(()=>{ // title block in inch units
+  const x=20,y=250,w=420,h=50; return `<rect x="${x}" y="${y}" width="${w}" height="${h}" class="tb"/><line x1="${x+140}" y1="${y}" x2="${x+140}" y2="${y+h}" class="tbl"/><line x1="${x+300}" y1="${y}" x2="${x+300}" y2="${y+h}" class="tbl"/>
+  <text x="${x+6}" y="${y+12}" class="tbt">PROJECT</text><text x="${x+6}" y="${y+28}" class="tbv">G+1 RESIDENCE</text><text x="${x+6}" y="${y+44}" class="tbt">23′-0″ × 47′-0″</text>
+  <text x="${x+146}" y="${y+12}" class="tbt">DRAWING</text><text x="${x+146}" y="${y+28}" class="tbv">TYPICAL DETAILS</text><text x="${x+146}" y="${y+44}" class="tbt">NOT TO SCALE</text>
+  <text x="${x+306}" y="${y+12}" class="tbt">SHEET</text><text x="${x+306}" y="${y+28}" class="tbv">S-103</text><text x="${x+306}" y="${y+44}" class="tbt">FOR DISCUSSION</text>`; })()}</g>`;
+const detailSheet=`<figure class="sheet wide"><svg viewBox="0 0 460 310" role="img" aria-label="Typical column section and footing section details">${(()=>{let s='';for(let x=0;x<=460;x+=10)s+=`<line x1="${x}" y1="0" x2="${x}" y2="310" stroke="var(--bp-faint)" stroke-width="${x%50?0.3:0.6}"/>`;for(let y=0;y<=310;y+=10)s+=`<line x1="0" y1="${y}" x2="460" y2="${y}" stroke="var(--bp-faint)" stroke-width="${y%50?0.3:0.6}"/>`;return s;})()}${dt}</svg><figcaption>S-103 · TYPICAL COLUMN &amp; FOOTING DETAILS · INDICATIVE — ENGINEER TO DESIGN</figcaption></figure>`;
+
+document.getElementById('sheets').innerHTML =
+  sheet([-5.2,-5.0,29.6,66.0],gf,'A-101 · GROUND FLOOR PLAN','Ground floor plan with utility, kitchen, bedroom, toilet, dining, U-shaped stair, common bath under the landing, living hall and portico, with dimensions') +
+  sheet([-5.2,-5.0,29.6,56.4],ff,'A-102 · FIRST FLOOR PLAN','First floor plan with two bedrooms each with an attached toilet, lobby, stair void and front terrace, with dimensions') +
+  sheet([-5.2,-6.4,29.6,59.8],sc,'S-101 · PILLAR LAYOUT · 12 RCC PILLARS ON GRID A–C / 1–4','Pillar layout plan showing 12 RCC pillars C1 to C12 on grid lines A to C and 1 to 4 with centre-line dimensions') +
+  sheet([-5.2,-6.4,29.6,59.8],fo,'S-102 · FOUNDATION PLAN · FOOTINGS F1–F3 &amp; PLINTH BEAMS','Foundation plan showing footing types F1, F2 and F3 under the 12 pillars and the plinth beam grid') +
+  detailSheet;
+
+// schedule table
+const where={A:'left wall',B:'centre line',C:'right wall'}, row={'1':'utility / kitchen wall','2':'bedroom / stair wall','3':'stair / living wall','4':'front wall'};
+document.querySelector('#schedule tbody').innerHTML = COLS.map(c=>{
+  const f=FOOT[c.ft];
+  return `<tr><td class="mono"><b>${c.mark}</b></td><td class="mono">${c.grid}</td><td>${where[c.grid[0]]} · ${row[c.grid[1]]}</td><td class="mono">${c.w===1?'12″ × 9″':'9″ × 12″'}</td><td>6 nos 12φ</td><td>8φ @ 6″ c/c</td><td><span class="pill ${c.ft.toLowerCase()}">${c.ft}</span></td><td class="mono">${fi(f.s)} × ${fi(f.s)} × ${f.t} · ${f.bars}</td></tr>`;
+}).join('');
+})();
+</script>
+</body>
+</html>
