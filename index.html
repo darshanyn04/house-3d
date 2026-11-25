@@ -81,7 +81,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     <div>
       <h1>G+1 house with tiled roofs</h1>
       <p class="sub">Ground and first floors from your plans. The house is RCC, while the portico, rear utility and first-floor front terrace have clay-tile roofs.</p>
-      <p class="sub"><a class="bplink" href="blueprint.html">Blueprints &amp; 12-pillar layout →</a></p>
+      <p class="sub"><a class="bplink" href="blueprint.html">Blueprints &amp; pillar layout →</a></p>
     </div>
     <div class="seg" role="group" aria-label="Mode">
       <button id="m-ext" aria-pressed="true">Exterior</button>
@@ -118,7 +118,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       <p class="lbl">Rooms</p>
       <ul class="rooms" id="rooms"></ul>
     </div>
-    <p class="note"><b>Ground floor:</b> utility, kitchen, dining, bedroom with attached toilet, living hall, staircase and a common bathroom (6′ × 4′) under the stair crossover (the half landing). You reach it along a passage under the upper flight, go two steps down (300 mm), and enter through a 32″ door at the crossover. The utility has a Mangalore-tile lean-to roof at about 23° against the first-floor back wall.<br><br><b>First floor:</b> two bedrooms, each with an attached toilet (4′-6″ × 5′-5″ and 5′-0½″ × 4′-11″), and a lobby with the stair. A door from the lobby opens onto the front terrace, which has a 1.0 m parapet, clay floor tiles and a three-way (half-hip) Mangalore-tile roof at 21° on Tuscan columns. The stair runs from the ground floor to the first floor only. A railing guards the stair opening in the lobby.<br><br><b>Dimensions (from your drawing):</b> 23′ × 47′ overall with 10″ outer walls. Utility 7′ deep, kitchen 8′-6″ × 9′-8″, bedroom 1 12′-4″ × 15′, toilet 6′ × 4′-6″, stair 6′ wide, living 21′-4″ × 15′-3″. First floor: bedrooms 8′-6″ and 12′-4″ wide × 15′-0½″, lobby 6′-1¼″, terrace 21′-4″ × 14′-8¼″.<br><br><b>Construction:</b> 3.18 m floor to floor. All doors are 32″ (2′-8″) wide except the main door. The U-shaped stair has 9 treads of 254 mm per flight and 20 risers of 159 mm. The portico is 10′-0″ × 10′-0″, and it and the terrace both have three-way (half-hip) tiled roofs. Finishes are lime plaster, vitrified tiles, granite, teak and a red-oxide portico.<br><br><b>Assumed, not drawn:</b> first-floor window positions, the fridge, dining table, sofa set and compound wall.</p>
+    <p class="note"><b>Ground floor:</b> utility, kitchen, dining, bedroom with attached toilet, living hall, staircase and a common bathroom (6′ × 4′) under the stair crossover (the half landing). You reach it along a passage under the upper flight, go two steps down (300 mm), and enter through a 32″ door at the crossover. The utility has a Mangalore-tile lean-to roof at about 23° against the first-floor back wall.<br><br><b>First floor:</b> two bedrooms, each with an attached toilet (4′-6″ × 5′-5″ and 5′-0½″ × 4′-11″), and a lobby with the stair. A door from the lobby opens onto the front terrace, which has a 1.0 m parapet, clay floor tiles and a three-way (half-hip) Mangalore-tile roof at 21° on Tuscan columns. The stair runs from the ground floor to the first floor only. A railing guards the stair opening in the lobby.<br><br><b>Dimensions (from your drawing):</b> 23′ × 47′ overall with 10″ outer walls. Utility 7′ deep, kitchen 8′-6″ × 9′-8″, bedroom 1 12′-4″ × 15′, toilet 6′ × 4′-6″, stair 6′ wide, living 21′-4″ × 15′-3″. First floor: bedrooms 8′-6″ and 12′-4″ wide × 15′-0½″, lobby 6′-1¼″, terrace 21′-4″ × 14′-8¼″.<br><br><b>Construction:</b> 3.18 m floor to floor. All doors are 32″ (2′-8″) wide except the main door. The U-shaped stair has 9 treads of 254 mm per flight and 20 risers of 159 mm. The portico is 8′-0″ × 8′-0″, and it and the terrace both have three-way (half-hip) tiled roofs. Finishes are lime plaster, vitrified tiles, granite, teak and a red-oxide portico.<br><br><b>Assumed, not drawn:</b> first-floor window positions, the fridge, dining table, sofa set and compound wall.</p>
   </aside>
 </div>
 <section class="drawings" id="drawings" aria-labelledby="drawings-title">
@@ -202,7 +202,7 @@ const ROOMS = [
   {name:'Staircase', d:'11′-5″ × 6′-0″', rects:[[10.73,24.27,17.84,26.825],[10.73,26.825,15.0,30.2]], c:'#cfc6b8', floor:'granite'},
   {name:'Common bath', d:'6′-0″ × 4′-0″', dz:-0.30, rects:[[18.167,24.27,22.167,30.2]], c:'#9fc7d6', floor:'skid'},
   {name:'Living hall', d:'21′-4″ × 15′-3″', rects:[[0.833,31.04,22.167,46.167]], c:'#d6c6d8', floor:'vit'},
-  {name:'Portico', d:'10′-0″ × 10′-0″', rects:[[0,47,10,57]], c:'#b4482a', floor:'oxide'},
+  {name:'Portico', d:'8′-0″ × 8′-0″', rects:[[0,47,8,55]], c:'#b4482a', floor:'oxide'},
   {name:'Bedroom 2', d:'8′-6″ × 15′-0½″', rects:[[0.833,8.667,9.333,18.0],[0.833,18.0,4.5,23.7]], c:'#bfd0c4', floor:'vit', l:1},
   {name:'Bedroom 3', d:'12′-4″ × 15′-0½″', rects:[[9.833,8.667,22.167,18.4],[9.833,18.4,16.75,23.7]], c:'#c9d6b6', floor:'vit', l:1},
   {name:'Toilet 2', d:'4′-6″ × 5′-5″', rects:[[4.833,18.333,9.333,23.7]], c:'#a9d2d8', floor:'skid', l:1},
@@ -702,14 +702,14 @@ const ce=0.08/S;
   [xa+0.14,xb-0.14].forEach(x=>ext.add(boxW(x,bY,(zW+zc)/2,0.24,0.28,zc-zW,M.trim)));
 }
 
-// portico 10 × 10 ft
-const FT=0.3048, pW=10*FT, pD=10*FT;
+// portico 8 × 8 ft
+const FT=0.3048, pW=8*FT, pD=8*FT;
 const pxL=xa, pxR=xa+pW, pzW=zb, pzF=zb+pD, pE=2.7;
 const pMid=(pxL+pxR)/2;
-scene.add(boxW(pMid,-PLINTH/2-0.015,(pzW+pzF)/2,pW,PLINTH-0.03,pD,M.plinth));          // exactly 10′-0″ × 10′-0″
+scene.add(boxW(pMid,-PLINTH/2-0.015,(pzW+pzF)/2,pW,PLINTH-0.03,pD,M.plinth));          // exactly 8′-0″ × 8′-0″
 scene.add(boxW(pMid,-0.015,(pzW+pzF)/2,pW,0.03,pD,M.oxideFloor));
 for(let s=1;s<=2;s++) scene.add(boxW(pMid,-PLINTH+(PLINTH/3)*(3-s)/2,pzF+0.3*s-0.15+0.02,pW,(PLINTH/3)*(3-s),0.3,M.step));
-const colX=[pxL+0.22,pxR-0.22], colZ=pzF-0.22;
+const colX=[wx(0.417),wx(7.625)], colZ=wz(54.625);     // portico pillars C13 (A5), C14 (P5)
 const capTop=pE-0.3, shaftH=capTop-0.2-0.16;
 colX.forEach(x=>{
   ext.add(boxW(x,0.1,colZ,0.42,0.2,0.42,M.trim));
