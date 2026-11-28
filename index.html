@@ -119,6 +119,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
         <button id="t-labels" aria-pressed="true">Labels</button>
         <button id="t-ramp" aria-pressed="false">Bike ramp</button>
         <button id="t-frame" aria-pressed="false">Pillar frame</button>
+        <button id="t-people" aria-pressed="true">People</button>
       </div>
     </div>
     <div>
@@ -1029,6 +1030,41 @@ const RAMP = (()=>{
   rampGroup.add(boxW(cx,g0+0.02,zbot+0.45,w+0.4,0.04,1.1,M.rcc));
 }
 
+// two people outside the front compound wall, facing the house and shouting
+const peopleGroup=new THREE.Group(); ext.add(peopleGroup);
+{
+  const g0=-PLINTH, wallZ=pzF+45*0.3048;
+  const skinT=[0x8d5a3b,0xa86f4c,0x6e4430,0xc08a64,0x7a4b33];
+  const shirts=[0xc0392b,0x2e86c1,0xf1c40f,0x27ae60,0xffffff,0x8e44ad,0xe67e22,0x34495e];
+  const pantsC=[0x2c3e50,0x1b2631,0x5d4037,0x3e4a59,0x212121];
+  const mouthM=std(0x2a0d0d,.9), hairM=std(0x15110e,.9);
+  const cap=(r,l,m)=>{ const o=new THREE.Mesh(new THREE.CapsuleGeometry(r,l,4,10),m); o.castShadow=true; return o; };
+  function person(x,z,h,k,pose){
+    const s=h/1.72, p=new THREE.Group();
+    const skin=std(skinT[k%skinT.length],.8), shirt=std(shirts[k%shirts.length],.85), pants=std(pantsC[k%pantsC.length],.9);
+    [-0.09,0.09].forEach(dx=>{ const l=cap(0.07,0.72,pants); l.position.set(dx,0.43,0); p.add(l); });
+    const t=cap(0.17,0.42,shirt); t.position.set(0,1.1,0); p.add(t);
+    const head=new THREE.Mesh(new THREE.SphereGeometry(0.115,16,12),skin); head.position.set(0,1.56,0); head.castShadow=true; p.add(head);
+    const hair=new THREE.Mesh(new THREE.SphereGeometry(0.118,16,12,0,Math.PI*2,0,Math.PI*0.45),hairM); hair.position.copy(head.position); p.add(hair);
+    const mouth=new THREE.Mesh(new THREE.SphereGeometry(0.035,10,8),mouthM); mouth.scale.set(1,1.4,0.5); mouth.position.set(0,1.51,0.1); p.add(mouth);
+    // arms: both up (shouting/waving), or hands cupped at the mouth
+    [-1,1].forEach(side=>{
+      const sh=new THREE.Group(); sh.position.set(side*0.22,1.34,0); p.add(sh);
+      const up=cap(0.05,0.28,shirt), fore=cap(0.045,0.26,skin);
+      if(pose===0){ sh.rotation.z=side*2.6; sh.rotation.x=-0.25; up.position.y=-0.18; fore.position.y=-0.46; }
+      else { sh.rotation.x=-1.25; sh.rotation.z=side*0.35; up.position.y=-0.17;
+        const el=new THREE.Group(); el.position.y=-0.34; el.rotation.x=-1.6; el.rotation.z=-side*0.9; sh.add(el); fore.position.y=-0.15; el.add(fore); }
+      sh.add(up); if(pose===0) sh.add(fore);
+    });
+    p.scale.setScalar(s); p.position.set(x,g0,z);
+    p.lookAt(V(0,g0,0));                                                 // face the house
+    peopleGroup.add(p);
+  }
+  let r=7; const rnd2=()=>(r=(r*16807)%2147483647)/2147483647;
+  const xs=[0.1,1.4];                                                   // two people
+  xs.forEach((x,i)=>person(x, wallZ+1.6+i*0.4, i?1.62:1.74, i, i));    // one with arms raised, one with hands cupped at the mouth
+}
+
 // compound wall, gate, path, trees
 {
   const g0=-PLINTH, ch=1.2, t=0.2;
@@ -1172,6 +1208,7 @@ function setSkel(on){
   setMode(mode, mode==='cut'?cut:undefined);
 }
 toggle($('t-frame'),on=>setSkel(on));
+toggle($('t-people'),on=>{ peopleGroup.visible=on; });
 toggle($('v-spin'),on=>{controls.autoRotate=on; controls.autoRotateSpeed=1.2;});
 
 let tween=null;
