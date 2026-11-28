@@ -1030,7 +1030,7 @@ const RAMP = (()=>{
   rampGroup.add(boxW(cx,g0+0.02,zbot+0.45,w+0.4,0.04,1.1,M.rcc));
 }
 
-// two people outside the front compound wall, facing the house and shouting
+// two people outside the right compound wall, facing the house and shouting
 const peopleGroup=new THREE.Group(); ext.add(peopleGroup);
 {
   const g0=-PLINTH, wallZ=pzF+45*0.3048;
@@ -1061,8 +1061,8 @@ const peopleGroup=new THREE.Group(); ext.add(peopleGroup);
     peopleGroup.add(p);
   }
   let r=7; const rnd2=()=>(r=(r*16807)%2147483647)/2147483647;
-  const xs=[0.1,1.4];                                                   // two people
-  xs.forEach((x,i)=>person(x, wallZ+1.6+i*0.4, i?1.62:1.74, i, i));    // one with arms raised, one with hands cupped at the mouth
+  const xs=[0.4,1.6];                                                   // two people (z positions beside the house)
+  xs.forEach((z,i)=>person(xb+1.6+1.5+i*0.5, z, i?1.62:1.74, i, i));   // outside the right compound wall: one arms raised, one hands cupped at the mouth
 }
 
 // compound wall, gate, path, trees
