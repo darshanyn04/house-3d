@@ -1088,8 +1088,12 @@ function setRamp(on){ rampGroup.visible=on; rampGateG.visible=on; rampClosedG.vi
 toggle($('t-ramp'),on=>setRamp(on)); setRamp(false);                // ramp off by default
 // paint swatches: repaint the walls and the trim/frames (choice remembered in this browser)
 const PAINT={
-  wall:[['Ivory cream','#eadcbc'],['Lime white','#f3efe6'],['Peach','#efc6a6'],['Terracotta','#c98a6b'],['Mustard','#dfb965'],['Sage green','#afbd9c'],['Sky blue','#aec6d6'],['Warm grey','#c9c4bb']],
-  trim:[['Lime white','#f6efe0'],['Ivory cream','#eadcbc'],['Red oxide','#a2452f'],['Teak brown','#7b4a28'],['Bottle green','#3f6b52'],['Charcoal','#4a4d52']],
+  wall:[['Ivory cream','#eadcbc'],['Lime white','#f3efe6'],['Peach','#efc6a6'],['Terracotta','#c98a6b'],['Mustard','#dfb965'],['Sage green','#afbd9c'],['Sky blue','#aec6d6'],['Warm grey','#c9c4bb'],
+    ['Beige','#e3d3b6'],['Sandstone','#d8c09a'],['Lemon yellow','#f2e3a0'],['Saffron','#efb36b'],['Blush pink','#efcfcf'],['Lavender','#cfc6dd'],
+    ['Powder blue','#c7d9e8'],['Mint','#bfe0cf'],['Pista green','#c9d6a3'],['Light olive','#c8c39a'],['Teal','#7fb0ab'],['Brick red','#b0624c'],['Slate grey','#9aa4ad'],['Coffee','#8a6650']],
+  trim:[['Lime white','#f6efe0'],['Ivory cream','#eadcbc'],['Red oxide','#a2452f'],['Teak brown','#7b4a28'],['Bottle green','#3f6b52'],['Charcoal','#4a4d52'],
+    ['Pure white','#ffffff'],['Cream yellow','#f0dfa8'],['Sandstone','#d8c09a'],['Ochre','#c99a3c'],['Maroon','#7a2e2e'],['Navy blue','#2f3e5c'],
+    ['Peacock blue','#1f6f78'],['Olive','#6b6b3a'],['Grey','#9a9ea3'],['Black','#222326']],
 };
 function makeSwatches(key,mat){
   const box=$('sw-'+key), label=$('sw-'+key+'-name');
