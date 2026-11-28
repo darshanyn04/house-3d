@@ -112,7 +112,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       <div class="row">
         <button id="t-doors" aria-pressed="true">Doors open</button>
         <button id="t-labels" aria-pressed="true">Labels</button>
-        <button id="t-ramp" aria-pressed="true">Bike ramp</button>
+        <button id="t-ramp" aria-pressed="false">Bike ramp</button>
       </div>
     </div>
     <div>
@@ -1071,7 +1071,7 @@ const toggle=(btn,fn)=>btn.addEventListener('click',()=>{const on=btn.getAttribu
 toggle($('t-doors'),on=>{doorsOpen=on; $('t-doors').textContent=on?'Doors open':'Doors closed';});
 toggle($('t-labels'),on=>{labelsOn=on; applyLabels();});
 function setRamp(on){ rampGroup.visible=on; rampGateG.visible=on; rampClosedG.visible=!on; }
-toggle($('t-ramp'),on=>setRamp(on)); setRamp(true);
+toggle($('t-ramp'),on=>setRamp(on)); setRamp(false);                // ramp off by default
 toggle($('v-spin'),on=>{controls.autoRotate=on; controls.autoRotateSpeed=1.2;});
 
 let tween=null;
