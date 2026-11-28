@@ -118,7 +118,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       <p class="lbl">Rooms</p>
       <ul class="rooms" id="rooms"></ul>
     </div>
-    <p class="note"><b>Ground floor:</b> utility, kitchen, dining, bedroom with attached toilet, living hall, staircase and a common bathroom (6′ × 4′) under the stair crossover (the half landing). You reach it along a passage under the upper flight, go two steps down (300 mm), and enter through a 32″ door at the crossover. The utility has a Mangalore-tile lean-to roof at about 23° against the first-floor back wall.<br><br><b>First floor:</b> two bedrooms, each with an attached toilet (4′-6″ × 5′-5″ and 5′-0½″ × 4′-11″), and a lobby with the stair. A door from the lobby opens onto the front terrace, which has a 1.0 m parapet, clay floor tiles and a three-way (half-hip) Mangalore-tile roof at 21° on Tuscan columns. The stair runs from the ground floor to the first floor only. A railing guards the stair opening in the lobby.<br><br><b>Dimensions (from your drawing):</b> 23′ × 47′ overall with 10″ outer walls. Utility 7′ deep, kitchen 8′-6″ × 9′-8″, bedroom 1 12′-4″ × 15′, toilet 6′ × 4′-6″, stair 6′ wide, living 21′-4″ × 15′-3″. First floor: bedrooms 8′-6″ and 12′-4″ wide × 15′-0½″, lobby 6′-1¼″, terrace 21′-4″ × 14′-8¼″.<br><br><b>Construction:</b> 3.18 m floor to floor. All doors are 32″ (2′-8″) wide except the main door. The U-shaped stair has 9 treads of 254 mm per flight and 20 risers of 159 mm. The portico is 8′-0″ × 8′-0″, and it and the terrace both have three-way (half-hip) tiled roofs. Finishes are lime plaster, vitrified tiles, granite, teak and a red-oxide portico.<br><br><b>Assumed, not drawn:</b> first-floor window positions, the fridge, dining table, sofa set and compound wall.</p>
+    <p class="note"><b>Ground floor:</b> utility, kitchen, dining, bedroom with attached toilet, living hall, staircase and a common bathroom (6′ × 4′) under the stair crossover (the half landing). You reach it along a passage under the upper flight, go two steps down (300 mm), and enter through a 32″ door at the crossover. The utility has a Mangalore-tile lean-to roof at about 23° against the first-floor back wall.<br><br><b>First floor:</b> two bedrooms, each with an attached toilet (4′-6″ × 5′-5″ and 5′-0½″ × 4′-11″), and a lobby with the stair. A door from the lobby opens onto the front terrace, which has a 1.0 m parapet, clay floor tiles and a three-way (half-hip) Mangalore-tile roof at 21° on Tuscan columns. The stair runs from the ground floor to the first floor only. A railing guards the stair opening in the lobby.<br><br><b>Dimensions (from your drawing):</b> 23′ × 47′ overall with 10″ outer walls. Utility 7′ deep, kitchen 8′-6″ × 9′-8″, bedroom 1 12′-4″ × 15′, toilet 6′ × 4′-6″, stair 6′ wide, living 21′-4″ × 15′-3″. First floor: bedrooms 8′-6″ and 12′-4″ wide × 15′-0½″, lobby 6′-1¼″, terrace 21′-4″ × 14′-8¼″.<br><br><b>Stair window:</b> a tall 4′-0″ wide window on the right wall at the internal stair. It runs from 6′-3″ above the ground floor (above the half landing) up to 7′-10″ above the first floor, lighting the stair and the lobby.<br><br><b>Roof terrace:</b> a 1000 L water tank on a 1.5 m MS stand in the back-right corner, and a 200 L evacuated-tube solar water heater facing south (towards the back) beside it. Windows have no RCC sunshades.<br><br><b>External stair:</b> from the first-floor terrace up to the roof terrace, outside the left wall. It starts beside the first-floor front wall and climbs towards the back: a straight flight of 17 risers × 187 mm and 16 treads × 250 mm, 2′-11½″ wide, in mild steel: channel stringers, chequered-plate treads and MS railings. It is bolted to the slab edges and carried on wall brackets, with no pillars.<br><br><b>Construction:</b> 3.18 m floor to floor. All doors are 32″ (2′-8″) wide except the main door. The U-shaped stair has 9 treads of 254 mm per flight and 20 risers of 159 mm. The portico is 8′-0″ × 8′-0″, and it and the terrace both have three-way (half-hip) tiled roofs. Finishes are lime plaster, vitrified tiles, granite, teak and a red-oxide portico.<br><br><b>Assumed, not drawn:</b> first-floor window positions, the fridge, dining table, sofa set and compound wall.</p>
   </aside>
 </div>
 <section class="drawings" id="drawings" aria-labelledby="drawings-title">
@@ -159,7 +159,7 @@ const LEVELS = [
     [0,0,23,0.833,[]],
     [0,46.167,23,47,[[1.81,7.34,'d'],[11.41,17.34,'w']]],
     [0,0.833,0.833,46.167,[[12.19,15.35,'w']]],
-    [22.167,0.833,23,46.167,[[11.57,14.56,'w'],[37.08,40.07,'w']]],
+    [22.167,0.833,23,46.167,[[11.57,14.56,'w'],[25.2,29.2,'w',1.9,3.0],[37.08,40.07,'w']]],   // tall stair window (lower part)
     [0.833,7.833,22.167,8.667,[[6.203,8.87,'d']]],             // utility / kitchen wall (utility depth 7'-0")
     [0.833,18.333,5.37,18.75,[]], [8.36,18.333,9.333,18.75,[]], // kitchen 8'-6" × 9'-8"
     [9.333,8.667,9.833,23.7,[[20.233,22.9,'d']]],               // bedroom partition
@@ -171,14 +171,14 @@ const LEVELS = [
   {b:F2, walls:[
     [0,7.833,23,8.667,[]],
     [0,8.667,0.833,31.5,[[12.19,15.35,'w']]],
-    [22.167,8.667,23,31.5,[[11.57,14.56,'w']]],
+    [22.167,8.667,23,31.5,[[11.57,14.56,'w'],[25.2,29.2,'w',0,2.4]]],   // tall stair window (upper part)
     [9.333,8.667,9.833,23.7,[]],                              // bedrooms 8'-6" and 12'-4" × 15'-0½"
     [4.5,18.0,9.333,18.333,[]], [4.5,18.333,4.833,23.7,[[20.633,23.3,'d']]],        // bedroom 2 toilet 4'-6" × 5'-5"
     [16.75,18.4,22.167,18.78,[]], [16.75,18.78,17.125,23.7,[[20.633,23.3,'d']]],    // bedroom 3 toilet 5'-0½" × 4'-11"
     [0.833,23.7,22.167,24.55,[[1.6,4.267,'d'],[10.53,13.197,'d']]],
     [0.833,30.76,22.167,31.5,[[2.46,5.127,'d'],[15.0,18.0,'w']]], // lobby 6'-1¼"
     // terrace 21'-4" × 14'-8¼" — parapet
-    [0,46.167,23,47,[],1.0], [0,31.5,0.833,46.167,[],1.0], [22.167,31.5,23,46.167,[],1.0],
+    [0,46.167,23,47,[],1.0], [0,34.5,0.833,46.167,[],1.0],   // opening 31.5–34.5 to the external stair [22.167,31.5,23,46.167,[],1.0],
   ]},
 ];
 const EXT_WIN = [
@@ -580,15 +580,17 @@ function buildWalls(cut){
     const seg=(a,c,yb,yt,m)=>horiz?piece(a,y1,c,y2,yb,yt,cut,m):piece(x1,a,x2,c,yb,yt,cut,m);
     const segIn=(a,c,yb,yt,m)=>horiz?piece(a,y1+0.03,c,y2-0.03,yb,yt,cut,m):piece(x1+0.03,a,x2-0.03,c,yb,yt,cut,m);
     let p=a0;
-    for(const [a,c,t] of [...ops].sort((m,n)=>m[0]-n[0])){
-      seg(p,a,b,WH); seg(a,c,b+DH,WH);
+    for(const [a,c,t,sl,hd] of [...ops].sort((m,n)=>m[0]-n[0])){
+      const SL=sl??SILL, HD=hd??DH;                     // per-opening sill/head (tall stair window)
+      seg(p,a,b,WH); if(b+HD<WH) seg(a,c,b+HD,WH);
       if(t==='d'){
         segIn(a,a+fw,b,b+DH,M.frame); segIn(c-fw,c,b,b+DH,M.frame); segIn(a,c,b+DH-0.07,b+DH,M.frame);
       } else {
-        seg(a,c,b,b+SILL);
-        segIn(a,a+fw,b+SILL,b+DH,M.frame); segIn(c-fw,c,b+SILL,b+DH,M.frame);
-        segIn(a,c,b+DH-0.07,b+DH,M.frame); segIn(a,c,b+SILL,b+SILL+0.07,M.frame);
-        const gt=clampTop(b+DH-0.07,cut), gb=b+SILL+0.07;
+        if(SL>0) seg(a,c,b,b+SL);
+        segIn(a,a+fw,b+SL,b+HD,M.frame); segIn(c-fw,c,b+SL,b+HD,M.frame);
+        if(HD<WH-b) segIn(a,c,b+HD-0.07,b+HD,M.frame);
+        if(SL>0) segIn(a,c,b+SL,b+SL+0.07,M.frame);
+        const gt=clampTop(b+HD-(HD<WH-b?0.07:0),cut), gb=b+SL+(SL>0?0.07:0);
         if(gt>gb){
           const mid=horiz?(y1+y2)/2:(x1+x2)/2, cc=(a+c)/2;
           const g=horiz?box(a+fw,mid-0.02,c-fw,mid+0.02,gb,gt,M.glass):box(mid-0.02,a+fw,mid+0.02,c-fw,gb,gt,M.glass);
@@ -636,16 +638,16 @@ const ce=0.08/S;
 [[0-ce,46.167,23+ce,47+ce],[0-ce,7.833,0.833,46.167],[22.167,7.833,23+ce,46.167]].forEach(r=>ext.add(box(...r,H-0.15,E,M.trim)));
 [[0-ce,7.833-ce,23+ce,8.667],[0-ce,30.76,23+ce,31.5+ce],[0-ce,8.667,0.833,30.76],[22.167,8.667,23+ce,30.76]].forEach(r=>ext.add(box(...r,F2+H-0.15,F2+E,M.trim)));
 // terrace parapet coping
-[[-0.1,46.067,23.1,47.1],[-0.1,31.5,0.933,46.067],[22.067,31.5,23.1,46.067]].forEach(r=>ext.add(box(...r,F2+1.0,F2+1.06,M.trim)));
+[[-0.1,46.067,23.1,47.1],[-0.1,34.5,0.933,46.067],[22.067,31.5,23.1,46.067]].forEach(r=>ext.add(box(...r,F2+1.0,F2+1.06,M.trim)));
 
 // roof parapet + spouts
 {
   const PAR=0.75, PT=0.115, d=zFF-zBack, zc=(zBack+zFF)/2;
-  [[0,zFF-PT/2,PW,PT],[0,zBack+PT/2,PW,PT],[xa+PT/2,zc,PT,d],[xb-PT/2,zc,PT,d]].forEach(([x,z,sx,sz])=>{
+  [[0,zFF-PT/2,PW,PT],[0,zBack+PT/2,PW,PT],[xa+PT/2,(zBack+wz(15.4))/2,PT,wz(15.4)-zBack],[xa+PT/2,(wz(18.4)+zFF)/2,PT,zFF-wz(18.4)],[xb-PT/2,zc,PT,d]].forEach(([x,z,sx,sz])=>{
     ext.add(boxW(x,ROOF+PAR/2,z,sx,PAR,sz,M.wall));
     ext.add(boxW(x,ROOF+PAR+0.03,z,sx+0.08,0.06,sz+0.08,M.trim));
   });
-  [[xa-0.15,zBack+1],[xb+0.15,zBack+1],[xa-0.15,zFF-1],[xb+0.15,zFF-1]].forEach(([x,z])=>ext.add(boxW(x,ROOF+0.05,z,0.3,0.08,0.1,M.rcc)));
+  [[xa-0.15,zBack+1],[xb+0.15,zBack+1],[xb+0.15,zFF-1]].forEach(([x,z])=>ext.add(boxW(x,ROOF+0.05,z,0.3,0.08,0.1,M.rcc)));
   [[xa-0.15,zb-1],[xb+0.15,zb-1]].forEach(([x,z])=>ext.add(boxW(x,F2+0.05,z,0.3,0.08,0.1,M.rcc)));
 }
 
@@ -702,6 +704,112 @@ const ce=0.08/S;
   [xa+0.14,xb-0.14].forEach(x=>ext.add(boxW(x,bY,(zW+zc)/2,0.24,0.28,zc-zW,M.trim)));
 }
 
+// tall stair window on the right wall: stone sill at the bottom
+{ const zc=wz(27.2), len=4*S;
+  ext.add(boxW(xb+0.06,1.9-0.04,zc,0.14,0.08,len+0.2,M.trim)); }
+// roof terrace: 1000 L water tank on an MS stand, and a 200 L ETC solar water heater facing south (towards the back)
+{
+  const steel=std(0x8d939a,.4,{metalness:.7}), black=std(0x1b1d20,.55), white=std(0xe9ecef,.35,{metalness:.2});
+  const tubeM=new THREE.MeshPhysicalMaterial({color:0x2a3d4c,roughness:.08,metalness:.1,transparent:true,opacity:.85});
+  const pipe=std(0xdedede,.5);
+  const leg=(a,b,r=0.025,m=steel)=>ext.add(cyl(a,b,r,m,8));
+  // --- water tank (Ø1.1 m × 1.3 m, black ribbed polyethylene) on a 1.5 m MS stand, back-right corner
+  const tx=xb-1.1, tz=zBack+1.05, sh=1.5, base=ROOF+sh;
+  const sq=0.6;
+  [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([i,k])=>leg(V(tx+i*sq,ROOF,tz+k*sq),V(tx+i*sq,base,tz+k*sq),0.03));
+  [0.5,base-ROOF-0.05].forEach(h=>{
+    leg(V(tx-sq,ROOF+h,tz-sq),V(tx+sq,ROOF+h,tz-sq)); leg(V(tx+sq,ROOF+h,tz-sq),V(tx+sq,ROOF+h,tz+sq));
+    leg(V(tx+sq,ROOF+h,tz+sq),V(tx-sq,ROOF+h,tz+sq)); leg(V(tx-sq,ROOF+h,tz+sq),V(tx-sq,ROOF+h,tz-sq));
+  });
+  ext.add(boxW(tx,base+0.02,tz,1.3,0.04,1.3,steel));                              // platform plate
+  const tank=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.57,1.3,40),black);
+  tank.position.set(tx,base+0.04+0.65,tz); tank.castShadow=tank.receiveShadow=true; ext.add(tank);
+  for(let h=0.25;h<1.3;h+=0.3){ const r=new THREE.Mesh(new THREE.TorusGeometry(0.565,0.018,8,40),black); r.rotation.x=Math.PI/2; r.position.set(tx,base+0.04+h,tz); ext.add(r); }
+  const lid=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.22,0.1,24),black); lid.position.set(tx,base+0.04+1.35,tz); ext.add(lid);
+  // --- solar water heater: horizontal storage tank with 15 evacuated tubes sloping down to the south
+  const hx=xb-3.4, hz=zBack+2.9, hy=ROOF+1.35, L=1.9, tl=1.8, tilt=30*Math.PI/180;
+  const st=new THREE.Mesh(new THREE.CylinderGeometry(0.24,0.24,L,28),white);
+  st.rotation.z=Math.PI/2; st.position.set(hx,hy,hz); st.castShadow=true; ext.add(st);
+  [-1,1].forEach(s=>{ const cap=new THREE.Mesh(new THREE.CylinderGeometry(0.25,0.25,0.04,28),steel); cap.rotation.z=Math.PI/2; cap.position.set(hx+s*L/2,hy,hz); ext.add(cap); });
+  const dz=-Math.cos(tilt)*tl, dy=-Math.sin(tilt)*tl;
+  for(let i=0;i<15;i++){
+    const x=hx-L/2+0.12+i*(L-0.24)/14;
+    const a=V(x,hy-0.12,hz-0.18), b=V(x,hy-0.12+dy,hz-0.18+dz);
+    ext.add(cyl(a,b,0.029,tubeM,12));
+    const cap=new THREE.Mesh(new THREE.SphereGeometry(0.03,10,8),steel); cap.position.copy(b); ext.add(cap);
+  }
+  // frame: front legs under the tank, short rear legs under the tube ends, tube rest
+  const ez=hz-0.18+dz, ey=hy-0.12+dy;
+  [hx-L/2+0.05,hx+L/2-0.05].forEach(x=>{
+    leg(V(x,ROOF,hz),V(x,hy-0.2,hz)); leg(V(x,ROOF,ez),V(x,ey-0.05,ez));
+    leg(V(x,hy-0.2,hz),V(x,ey-0.05,ez)); leg(V(x,ROOF+0.15,hz),V(x,ROOF+0.15,ez));
+  });
+  leg(V(hx-L/2,ey-0.04,ez),V(hx+L/2,ey-0.04,ez),0.03);
+  // pipes: cold feed from the tank to the heater, hot line down into the house
+  ext.add(cyl(V(tx,base+0.04,tz),V(tx,ROOF+0.12,tz),0.02,pipe,8));
+  ext.add(cyl(V(tx,ROOF+0.12,tz),V(hx+L/2+0.1,ROOF+0.12,tz),0.02,pipe,8));
+  ext.add(cyl(V(hx+L/2+0.1,ROOF+0.12,tz),V(hx+L/2+0.1,ROOF+0.12,hz),0.02,pipe,8));
+  ext.add(cyl(V(hx+L/2+0.1,ROOF+0.12,hz),V(hx+L/2+0.1,hy-0.1,hz),0.02,pipe,8));
+  ext.add(cyl(V(hx-L/2-0.1,hy,hz),V(hx-L/2-0.1,ROOF+0.12,hz),0.02,pipe,8));
+}
+
+// external MS (steel) stair outside the LEFT wall: first-floor terrace -> roof terrace
+// starts beside the first-floor front wall, climbs towards the back along the left wall
+// straight flight, 17 risers × 187 mm, 16 treads × 250 mm, 2′-11½″ wide; steel channel stringers,
+// chequered-plate treads, landings bolted to the slab edges and carried on wall brackets — no pillars
+const EXT_STAIR = (()=>{
+  const x0=xa-1.1, x1=xa-0.2;                         // x0 = outer edge, x1 = edge near the wall
+  const zT0=wz(15.4), zT1=wz(18.4), zB0=wz(31.5), zB1=wz(34.5);
+  const N=17, R=(ROOF-F2)/N, T=(zB0-zT1)/(N-1);
+  return {x0,x1,xm:(x0+x1)/2,W:x1-x0,zT0,zT1,zB0,zB1,N,R,T};
+})();
+{
+  const {x0,x1,xm,W,zT0,zT1,zB0,zB1,N,R,T}=EXT_STAIR, RH=0.9;
+  const steel=std(0x2d3135,.45,{metalness:.65}), plate=std(0x6b7077,.4,{metalness:.75});
+  const beamBetween=(a,b,w,h,mat)=>{            // rectangular steel member from a to b
+    const d=b.clone().sub(a), m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d.length()),mat);
+    m.position.copy(a).addScaledVector(d,.5); m.lookAt(b); m.castShadow=m.receiveShadow=true; ext.add(m);
+  };
+  // landings: chequered plate on an angle frame, flush with the slab edges
+  [[F2,zB0,zB1],[ROOF,zT0,zT1]].forEach(([y,za_,zb_])=>{
+    ext.add(boxW(xm,y-0.005,(za_+zb_)/2,W,0.01,zb_-za_,plate));
+    ext.add(boxW(xm,y-0.06,za_+0.0375,W,0.1,0.075,steel)); ext.add(boxW(xm,y-0.06,zb_-0.0375,W,0.1,0.075,steel));
+    ext.add(boxW(x0+0.0375,y-0.06,(za_+zb_)/2,0.075,0.1,zb_-za_,steel)); ext.add(boxW(x1-0.0375,y-0.06,(za_+zb_)/2,0.075,0.1,zb_-za_,steel));
+    // two wall brackets (diagonal struts) under each landing
+    [za_+0.5,zb_-0.15].forEach(z=>{        
+      beamBetween(V(xa,y-0.95,z),V(x0+0.06,y-0.1,z),0.05,0.05,steel);
+      ext.add(boxW(xa-0.01,y-0.5,z,0.02,1.0,0.12,steel));          // wall plate
+    });
+  });
+  // stringers (ISMC channels) on both sides
+  [x0+0.04,x1-0.04].forEach(x=>beamBetween(V(x,F2-0.08,zB0),V(x,ROOF-0.08,zT1),0.075,0.15,steel));
+  // treads: chequered plates on angle cleats, open risers
+  for(let i=1;i<N;i++){
+    const zc=zB0-(i-0.5)*T, top=F2+i*R;
+    ext.add(boxW(xm,top-0.004,zc,W-0.1,0.008,T+0.02,plate));
+    ext.add(boxW(xm,top-0.025,zc+T/2-0.01,W-0.1,0.04,0.02,steel));   // nosing angle
+  }
+  // mid-flight wall bracket under the outer stringer
+  { const zc=(zB0+zT1)/2, yc=(F2+ROOF)/2-0.08;
+    beamBetween(V(xa,yc-0.95,zc),V(x0+0.04,yc-0.08,zc),0.05,0.05,steel);
+    beamBetween(V(xa,yc-0.1,zc),V(x0+0.04,yc-0.08,zc),0.05,0.05,steel);
+    ext.add(boxW(xa-0.01,yc-0.5,zc,0.02,1.0,0.12,steel)); }
+  // MS railings on both sides of the flight and on the open edges of the landings
+  const rail=(a,b)=>ext.add(cyl(a,b,0.022,M.grill,8));
+  const bal=(x,y,z)=>ext.add(cyl(V(x,y,z),V(x,y+RH,z),0.01,M.grill,6));
+  const xo=x0+0.03, xi=x1-0.03;
+  [xo,xi].forEach(x=>{
+    rail(V(x,F2+R+RH,zB0-T/2),V(x,F2+(N-1)*R+RH,zT1+T/2));
+    for(let i=1;i<N;i++) bal(x,F2+i*R,zB0-(i-0.5)*T);
+  });
+  rail(V(xo,F2+RH,zB1-0.03),V(xo,F2+RH,zB0)); rail(V(xo,F2+RH,zB1-0.03),V(xi,F2+RH,zB1-0.03));
+  for(let z=zB0+0.12;z<zB1;z+=0.12) bal(xo,F2,z);
+  for(let x=xo+0.12;x<xi;x+=0.12) bal(x,F2,zB1-0.03);
+  rail(V(xo,ROOF+RH,zT1),V(xo,ROOF+RH,zT0+0.03)); rail(V(xo,ROOF+RH,zT0+0.03),V(x1,ROOF+RH,zT0+0.03));
+  for(let z=zT0+0.12;z<zT1;z+=0.12) bal(xo,ROOF,z);
+  for(let x=xo+0.12;x<x1;x+=0.12) bal(x,ROOF,zT0+0.03);
+}
+
 // portico 8 × 8 ft
 const FT=0.3048, pW=8*FT, pD=8*FT;
 const pxL=xa, pxR=xa+pW, pzW=zb, pzF=zb+pD, pE=2.7;
@@ -747,7 +855,7 @@ function plant(x,y,z,s=1){
 // terrace plants
 [[xa+0.5,zb-0.5],[xb-0.5,zb-0.5],[xb-0.5,zFF+0.6]].forEach(([x,z])=>plant(x,F2,z,1.1));
 
-// windows: shutters, sills, RCC sunshades
+// windows: shutters and sills (no sunshades)
 EXT_WIN.forEach(w=>{
   const base=LVB(w.l);
   const n=V(w.n[0],0,w.n[1]);
@@ -761,11 +869,7 @@ EXT_WIN.forEach(w=>{
   });
   const sc=P((w.a+w.b)/2,SILL-0.04).addScaledVector(n,0.06);
   ext.add(boxW(sc.x,sc.y,sc.z,w.ax==='x'?len+0.2:0.14,0.08,w.ax==='x'?0.14:len+0.2,M.trim));
-  const ch=P((w.a+w.b)/2,DH+0.25).addScaledVector(n,0.3);
-  ext.add(boxW(ch.x,ch.y,ch.z,w.ax==='x'?len+0.4:0.6,0.08,w.ax==='x'?0.6:len+0.4,M.rcc));
 });
-// sunshade over the terrace door
-ext.add(boxW(wx(3.79),F2+DH+0.25,zFF+0.3,(5.127-2.46)*S+0.4,0.08,0.6,M.rcc));
 
 // compound wall, gate, path, trees
 {

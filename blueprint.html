@@ -157,6 +157,10 @@ html.printmode .cover .cv-meta{font-size:13px;color:#4a5563;margin:0 0 8mm}
     <li>Grid spacing across: A–B 9′-2″, B–C 13′-0″. Along: 1–2 15′-8¾″, 2–3 6′-11″, 3–4 15′-7¾″, 4–5 8′-0½″ (portico 8′-0″ × 8′-0″).</li>
     <li>The rear utility (7′-0″ deep) is single storey with a Mangalore-tile roof on 9″ load-bearing walls, so it has no pillars.</li>
     <li>Portico pillars C13 and C14 are 9″ × 9″ RCC with 4 bars of 12 mm, finished round in plaster. They stand on 3′-0″ square footings (F0) tied back to the front-wall plinth beam on grid 4, and carry the tiled portico roof. The 5 terrace-roof posts are light posts on the parapet.</li>
+    <li>External stair to the roof terrace on the left (west) side, outside the wall. It starts at the first-floor terrace beside the first-floor front wall (the terrace parapet has a 3′-0″ opening there) and climbs towards the back to a landing at roof level, entering through a 3′-0″ opening in the roof parapet. It is a straight flight of 17 risers × 7⅜″ (187 mm) and 16 treads × 9⅞″ (250 mm), 2′-11½″ wide, with MS railings, in mild steel with no pillars: ISMC 150 channel stringers, 6 mm chequered-plate treads with open risers and MS railings 3′-0″ high. The landings are steel frames bolted to the first-floor and roof slab edges, and the flight and landings are carried on MS wall brackets anchored into the RCC beams. Paint with zinc primer and 2 coats of enamel.</li>
+    <li>Roof terrace: 1000 L water tank (Ø3′-7″ × 4′-3″) on a 5′-0″ MS stand in the back-right (south-east) corner, and a 200 L evacuated-tube (ETC) solar water heater beside it, tubes sloping down towards the south. The tank feeds the heater by gravity. Place the tank stand legs over the beams on grids C1 and C2.</li>
+    <li>Windows have louvred shutters and stone sills, with no RCC sunshades.</li>
+    <li>SW = tall stair window, 4′-0″ wide, on the right wall at the internal stair. Sill 6′-3″ above ground-floor level (above the half landing), head 7′-10″ above first-floor level, so it runs past the floor band and lights both the stair and the lobby. MS grill full height, no sunshade.</li>
     <li>Orientation: north is towards the front, so the portico, main door and terrace face north and the utility is on the south side.</li>
     <li>Foundation depth 5′-0″ below ground level, or to firm strata as the soil test shows. Plinth 1′-6″ above ground. Floor to floor 10′-5″ (3.18 m).</li>
     <li>Typical members: plinth beam 9″ × 12″, floor and roof beams 9″ × 15″, slab 5″ (125 mm). Concrete M20, steel Fe500, clear cover 1½″ (40 mm) for columns and 2″ (50 mm) for footings.</li>
@@ -177,8 +181,8 @@ html.printmode .cover .cv-meta{font-size:13px;color:#4a5563;margin:0 0 8mm}
     if(only!=='all' && only!=='schedule') hide(document.querySelector('.notice'));
     if(only==='all'){
       const c=document.createElement('section'); c.className='cover';
-      const rows=[['A-101','Ground floor plan','Rooms, doors, windows, stair, common bath, portico 8′ × 8′, dimensions'],
-        ['A-102','First floor plan','Bedrooms 2 & 3 with attached toilets, lobby, stair opening, terrace'],
+      const rows=[['A-101','Ground floor plan','Rooms, doors, windows, stair, tall stair window, common bath, portico 8′ × 8′, dimensions'],
+        ['A-102','First floor plan','Bedrooms 2 & 3 with attached toilets, lobby, stair opening, terrace, MS external stair to roof, tall stair window'],,
         ['S-101','Pillar layout plan','14 RCC pillars: C1–C12 house (9″ × 12″), C13–C14 portico (9″ × 9″), grid A–C / 1–5'],
         ['S-102','Foundation plan','Footings F0–F3, plinth beams, founding depth'],
         ['S-103','Typical details','Column section, footing section, typical members'],
@@ -207,7 +211,7 @@ const GF=[
   [0,0,23,0.833,[]],
   [0,46.167,23,47,[[1.81,7.34,'d'],[11.41,17.34,'w']]],
   [0,0.833,0.833,46.167,[[12.19,15.35,'w']]],
-  [22.167,0.833,23,46.167,[[11.57,14.56,'w'],[37.08,40.07,'w']]],
+  [22.167,0.833,23,46.167,[[11.57,14.56,'w'],[25.2,29.2,'w'],[37.08,40.07,'w']]],
   [0.833,7.833,22.167,8.667,[[6.203,8.87,'d']]],
   [0.833,18.333,5.37,18.75,[]],[8.36,18.333,9.333,18.75,[]],
   [9.333,8.667,9.833,23.7,[[20.233,22.9,'d']]],
@@ -220,13 +224,13 @@ const GF=[
 const FF=[
   [0,7.833,23,8.667,[]],
   [0,8.667,0.833,31.5,[[12.19,15.35,'w']]],
-  [22.167,8.667,23,31.5,[[11.57,14.56,'w']]],
+  [22.167,8.667,23,31.5,[[11.57,14.56,'w'],[25.2,29.2,'w']]],
   [9.333,8.667,9.833,23.7,[]],
   [4.5,18.0,9.333,18.333,[]],[4.5,18.333,4.833,23.7,[[20.633,23.3,'d']]],
   [16.75,18.4,22.167,18.78,[]],[16.75,18.78,17.125,23.7,[[20.633,23.3,'d']]],
   [0.833,23.7,22.167,24.55,[[1.6,4.267,'d'],[10.53,13.197,'d']]],
   [0.833,30.76,22.167,31.5,[[2.46,5.127,'d'],[15.0,18.0,'w']]],
-  [0,46.167,23,47,[],'p'],[0,31.5,0.833,46.167,[],'p'],[22.167,31.5,23,46.167,[],'p'],
+  [0,46.167,23,47,[],'p'],[0,34.5,0.833,46.167,[],'p'],[22.167,31.5,23,46.167,[],'p'],
 ];
 const GF_DOORS=[
   {h:[8.87,8.25],j:[6.203,8.25],o:[0,1]},
@@ -344,6 +348,29 @@ function stair(level){
 }
 function bed(x0,y0,x1,y1){ return R(x0,y0,x1,y1,'furn')+R(x0+0.3,y0+0.35,(x0+x1)/2-0.1,y0+1.2,'furn')+R((x0+x1)/2+0.1,y0+0.35,x1-0.3,y0+1.2,'furn'); }
 function wc(x0,y0,x1,y1){ const cx=(x0+x1)/2; return R(x0,y0,x1,y0+0.65,'furn')+`<ellipse cx="${U(cx)}" cy="${U(y0+1.55)}" rx="${U((x1-x0)/2-0.15)}" ry="${U(0.85)}" class="furn"/>`; }
+// external stair (left side, outside the wall): first-floor terrace -> roof terrace
+const XS={x0:-3.609,x1:-0.656,yT0:15.4,yT1:18.4,yB0:31.5,yB1:34.5,tread:(31.5-18.4)/16};
+function extStair(level){
+  const {x0,x1,yT0,yT1,yB0,yB1,tread}=XS, xm=(x0+x1)/2;
+  let s='';
+  const col=(y)=>R(x0,y-0.375,x0+0.75,y+0.375,'col');
+  if(level===0){
+    s+=R(x0,yT0,x1,yB1,'hidden');
+    const cx=U(xm), cy=U((yT0+yB1)/2);
+    s+=`<text x="${cx}" y="${cy}" class="note" text-anchor="middle" transform="rotate(-90 ${cx} ${cy})">MS STAIR ABOVE (TO ROOF) · WALL BRACKETS, NO PILLARS</text>`;
+
+    return s;
+  }
+  s+=R(x0,yB0,x1,yB1,'furn')+T(xm,yB0+1.9,'LDG','note','text-anchor="middle"');
+  for(let i=0;i<=16;i++){ const y=yB0-i*tread; s+=L(x0,y,x1,y,i<=7?'tread':'hidden'); }
+  s+=L(x0,yB0,x0,yT1,'furn')+L(x1,yB0,x1,yT1,'furn');
+  s+=R(x0,yT0,x1,yT1,'hidden')+T(xm,yT0+1.7,'LDG','note','text-anchor="middle"');
+  s+=arrowPath([[xm,yB0-0.4],[xm,yT1+1.0]]);
+  const cx=U(xm-0.55), cy=U((yB0+yT1)/2+1.5);
+  s+=`<text x="${cx}" y="${cy}" class="note" text-anchor="middle" transform="rotate(-90 ${cx} ${cy})">MS STAIR UP TO ROOF · 17R × 7⅜″</text>`;
+
+  return s;
+}
 function titleBlock(y,sheet,title,scale){
   const x0=0, w=23, h=4.2; const c=[0,6.6,16.4,23];
   let s=R(x0,y,x0+w,y+h,'tb');
@@ -380,11 +407,13 @@ gf+=room(6.0,14.0,'KITCHEN',"8′-6″ × 9′-8″")+room(15.9,17.2,'BEDROOM 1'
 gf+=roomS(20.2,22.35,'TOILET',"6′-0″ × 4′-6″")+room(4.8,29.2,'DINING',"8′-6″ × 12′-3½″");
 gf+=room(20.1,25.5,'C.BATH',"4′ × 6′");
 gf+=room(11.5,39.5,'LIVING HALL',"21′-4″ × 15′-3″");
+gf+=extStair(0);
+gf+=T(23.25,24.9,'SW','note');
 // portico
 gf+=R(0,47,8,55,'parapet')+R(0.042,54.25,0.792,55.0,'col')+R(7.25,54.25,8.0,55.0,'col')+L(0,55.8,8,55.8,'tread')+L(0,56.6,8,56.6,'tread');
 gf+=R(-0.9,46.1,8.9,55.9,'hidden')+room(4,50.4,'PORTICO',"8′-0″ × 8′-0″")+T(4,52.4,'TILE ROOF OVER','note','text-anchor="middle"');
 // dimensions
-gf+=dimH(0,23,-1.6,"23′-0″",0)+dimV(0,47,-1.8,"47′-0″",0);
+gf+=dimH(0,23,-1.6,"23′-0″",0)+dimV(0,47,-5.0,"47′-0″",0);
 gf+=dimV(0.833,7.833,24.4,"7′-0″",23)+dimV(8.667,18.333,24.4,"9′-8″",23)+dimV(8.667,23.7,26.2,"15′-0″",23)+dimV(24.27,30.2,24.4,"6′-0″",23)+dimV(31.04,46.167,24.4,"15′-3″",23);
 gf+=dimH(0.833,9.333,-0.55,"8′-6″")+dimH(9.833,22.167,-0.55,"12′-4″");
 gf+=dimH(0,8,57.8,"8′-0″",55)+dimV(47,55,-0.9,"8′-0″",0);
@@ -400,10 +429,12 @@ ff+=bed(1.7,8.667,6.8,15.6)+bed(16.7,8.667,21.8,15.6)+wc(7.4,18.333,9.1,21.0)+wc
 ff+=room(5.1,17.0,'BEDROOM 2',"8′-6″ × 15′-0½″")+room(13.3,17.0,'BEDROOM 3',"12′-4″ × 15′-0½″");
 ff+=roomS(6.1,19.25,'TOILET',"4′-6″ ×","5′-5″")+roomS(18.6,19.55,'TOILET',"5′-0½″ ×","4′-11″");
 ff+=room(7.7,27.6,'LOBBY',"21′-4″ × 6′-1¼″");
+ff+=extStair(1);
+ff+=T(23.25,24.9,'SW','note');
 ff+=room(11.5,38.8,'TERRACE',"21′-4″ × 14′-8¼″")+T(11.5,40.9,'TILED HALF-HIP ROOF OVER (DASHED)','note','text-anchor="middle"');
 ff+=R(-1.48,31.5,24.48,48.48,'hidden');
 [[0.46,46.54],[11.5,46.54],[22.54,46.54],[0.46,38.8],[22.54,38.8]].forEach(([x,y])=>ff+=`<circle cx="${U(x)}" cy="${U(y)}" r="${U(0.33)}" class="col"/>`);
-ff+=dimH(0,23,-1.6,"23′-0″",7.833)+dimV(7.833,47,-1.8,"39′-2″",0);
+ff+=dimH(0,23,-1.6,"23′-0″",7.833)+dimV(7.833,47,-5.0,"39′-2″",0);
 ff+=dimV(8.667,23.7,24.4,"15′-0½″",23)+dimV(24.55,30.76,24.4,"6′-1¼″",23)+dimV(31.5,46.167,24.4,"14′-8¼″",23);
 ff+=dimH(0.833,9.333,-0.55,"8′-6″")+dimH(9.833,22.167,-0.55,"12′-4″");
 ff+=northArrow(27.6,44.0);
@@ -421,7 +452,7 @@ function gridLines(y0,y1,x0,x1){
 let sc=walls(GF,'wall-faint')+R(0,47,8,55,'wall-faint')+gridLines(-1.4,58.4,-1.6,24.6);
 COLS.forEach(c=>{
   sc+=R(c.x-c.w/2,c.y-c.h/2,c.x+c.w/2,c.y+c.h/2,'col');
-  const lx=c.x+(c.x>20?-0.75:0.75), ly=c.y+(c.portico?1.35:c.y>40?-0.95:-0.75);
+  const lx=c.x+(c.x>20?-0.75:0.75), ly=c.y+(c.portico?1.35:c.stair?1.4:c.y>40?-0.95:-0.75);
   sc+=T(lx,ly,c.mark,'colmark',c.x>20?'text-anchor="end"':'');
 });
 sc+=dimH(0.417,9.583,-3.3,fi(9.583-0.417),-1.4)+dimH(9.583,22.583,-3.3,fi(22.583-9.583),-1.4)+dimH(0.417,22.583,-4.6,fi(22.583-0.417));
@@ -438,6 +469,7 @@ let fo=walls(GF,'wall-faint')+R(0,47,8,55,'wall-faint')+gridLines(-1.4,58.4,-1.6
 const beam=(x1,y1,x2,y2)=>{ const h=0.375; return y1===y2 ? L(x1,y1-h,x2,y1-h,'beam')+L(x1,y1+h,x2,y1+h,'beam') : L(x1-h,y1,x1-h,y2,'beam')+L(x1+h,y1,x1+h,y2,'beam'); };
 GY.forEach(([,y])=>{ for(let i=0;i<2;i++) fo+=beam(GX[i][1],y,GX[i+1][1],y); });
 GX.forEach(([,x])=>{ for(let j=0;j<3;j++) fo+=beam(x,GY[j][1],x,GY[j+1][1]); });
+
 fo+=beam(0.417,46.583,0.417,54.625)+beam(7.625,46.583,7.625,54.625)+beam(0.417,54.625,7.625,54.625);
 COLS.forEach(c=>{
   const s=FOOT[c.ft].s/2;
@@ -491,8 +523,8 @@ dt+=`<g transform="translate(0,0)">${(()=>{ // title block in inch units
 const detailSheet=`<figure class="sheet wide"><svg viewBox="0 0 460 310" role="img" aria-label="Typical column section and footing section details">${(()=>{let s='';for(let x=0;x<=460;x+=10)s+=`<line x1="${x}" y1="0" x2="${x}" y2="310" stroke="var(--bp-faint)" stroke-width="${x%50?0.3:0.6}"/>`;for(let y=0;y<=310;y+=10)s+=`<line x1="0" y1="${y}" x2="460" y2="${y}" stroke="var(--bp-faint)" stroke-width="${y%50?0.3:0.6}"/>`;return s;})()}${dt}</svg><figcaption>S-103 · TYPICAL COLUMN &amp; FOOTING DETAILS · INDICATIVE — ENGINEER TO DESIGN</figcaption></figure>`;
 
 document.getElementById('sheets').innerHTML =
-  sheet([-5.2,-5.0,29.6,66.0],gf,'A-101 · GROUND FLOOR PLAN','Ground floor plan with utility, kitchen, bedroom, toilet, dining, U-shaped stair, common bath under the landing, living hall and portico, with dimensions') +
-  sheet([-5.2,-5.0,29.6,56.4],ff,'A-102 · FIRST FLOOR PLAN','First floor plan with two bedrooms each with an attached toilet, lobby, stair void and front terrace, with dimensions') +
+  sheet([-7.0,-5.0,29.6,66.0],gf,'A-101 · GROUND FLOOR PLAN','Ground floor plan with utility, kitchen, bedroom, toilet, dining, U-shaped stair, common bath under the landing, living hall and portico, with dimensions') +
+  sheet([-7.0,-5.0,29.6,56.4],ff,'A-102 · FIRST FLOOR PLAN','First floor plan with two bedrooms each with an attached toilet, lobby, stair void and front terrace, with dimensions') +
   sheet([-5.2,-6.4,29.6,65.4],sc,'S-101 · PILLAR LAYOUT · 14 RCC PILLARS (12 HOUSE + 2 PORTICO) ON GRID A–C / 1–5','Pillar layout plan showing 12 RCC pillars C1 to C12 on grid lines A to C and 1 to 4 with centre-line dimensions') +
   sheet([-5.2,-6.4,29.6,65.4],fo,'S-102 · FOUNDATION PLAN · FOOTINGS F0–F3 &amp; PLINTH BEAMS','Foundation plan showing footing types F1, F2 and F3 under the 12 pillars and the plinth beam grid') +
   detailSheet;
@@ -501,7 +533,7 @@ document.getElementById('sheets').innerHTML =
 const where={A:'left wall',B:'centre line',C:'right wall'}, row={'1':'utility / kitchen wall','2':'bedroom / stair wall','3':'stair / living wall','4':'front wall','5':'portico front'};
 document.querySelector('#schedule tbody').innerHTML = COLS.map(c=>{
   const f=FOOT[c.ft];
-  return `<tr><td class="mono"><b>${c.mark}</b></td><td class="mono">${c.grid}</td><td>${c.portico?(c.grid[0]==='A'?'portico left corner':'portico right corner'):where[c.grid[0]]+' · '+row[c.grid[1]]}</td><td class="mono">${c.portico?'9″ × 9″':c.w===1?'12″ × 9″':'9″ × 12″'}</td><td>${c.portico?'4 nos 12φ':'6 nos 12φ'}</td><td>8φ @ 6″ c/c</td><td><span class="pill ${c.ft.toLowerCase()}">${c.ft}</span></td><td class="mono">${fi(f.s)} × ${fi(f.s)} × ${f.t} · ${f.bars}</td></tr>`;
+  return `<tr><td class="mono"><b>${c.mark}</b></td><td class="mono">${c.grid}</td><td>${c.stair?'external stair · '+c.stair:c.portico?(c.grid[0]==='A'?'portico left corner':'portico right corner'):where[c.grid[0]]+' · '+row[c.grid[1]]}</td><td class="mono">${(c.portico||c.stair)?'9″ × 9″':c.w===1?'12″ × 9″':'9″ × 12″'}</td><td>${(c.portico||c.stair)?'4 nos 12φ':'6 nos 12φ'}</td><td>8φ @ 6″ c/c</td><td><span class="pill ${c.ft.toLowerCase()}">${c.ft}</span></td><td class="mono">${fi(f.s)} × ${fi(f.s)} × ${f.t} · ${f.bars}</td></tr>`;
 }).join('');
 })();
 </script>
