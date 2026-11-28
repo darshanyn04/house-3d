@@ -112,6 +112,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       <div class="row">
         <button id="t-doors" aria-pressed="true">Doors open</button>
         <button id="t-labels" aria-pressed="true">Labels</button>
+        <button id="t-ramp" aria-pressed="true">Bike ramp</button>
       </div>
     </div>
     <div>
@@ -901,22 +902,27 @@ EXT_WIN.forEach(w=>{
 boxFrame((t,y)=>V(wx(23),y,wz(t)),V(1,0,0),'y',25.2,29.2,1.9,F2+2.4);
 
 // front terrace balustrade (replaces the front parapet): toughened glass panels between SS posts, SS handrail.
-// The right-most bay is an opening with a steel gate (shown open) where the bike ramp lands.
+// The right-most bay is a gate (shown open) when the bike ramp is on, and a glass panel when it is off.
 const glassRail=new THREE.Group(); scene.add(glassRail);
+const rampGateG=new THREE.Group(), rampClosedG=new THREE.Group(); glassRail.add(rampGateG,rampClosedG);
 {
   const ss=std(0xc9ced3,.22,{metalness:.9});
   const gl=new THREE.MeshPhysicalMaterial({color:0xcfe6ea,roughness:.03,transparent:true,opacity:.28,metalness:0});
   const z=wz(46.0), x0=wx(0.833), x1=wx(22.167), Hh=1.0, nP=6, step=(x1-x0)/nP, b=F2+0.1, xg=x0+(nP-1)*step;
   const add=m=>glassRail.add(m);
-  add(boxW((x0+xg)/2,F2+0.05,z,xg-x0,0.1,0.22,M.trim));                     // low plinth curb (stops at the gate)
+  add(boxW((x0+xg)/2,F2+0.05,z,xg-x0,0.1,0.22,M.trim));                     // low plinth curb
   for(let i=0;i<=nP;i++) add(boxW(x0+i*step+(i===0?0.03:i===nP?-0.03:0),b+Hh/2,z,0.05,Hh,0.05,ss));
-  for(let i=0;i<nP-1;i++){ const g=boxW(x0+(i+.5)*step,b+0.06+(Hh-0.14)/2,z,step-0.1,Hh-0.14,0.012,gl); g.castShadow=false; add(g); }
+  const panel=(i,grp)=>{ const g=boxW(x0+(i+.5)*step,b+0.06+(Hh-0.14)/2,z,step-0.1,Hh-0.14,0.012,gl); g.castShadow=false; grp.add(g); };
+  for(let i=0;i<nP-1;i++) panel(i,glassRail);
   add(cyl(V(x0,b+Hh,z),V(xg,b+Hh,z),0.025,ss,12));
-  // gate leaf hinged on the post at xg, swung open into the terrace
-  const gw=step-0.08, gz0=z-0.04, gz1=gz0-gw, gx=xg+0.04;
-  [[F2+0.08,F2+0.08],[F2+1.05,F2+1.05]].forEach(([ya,yb2])=>add(cyl(V(gx,ya,gz0),V(gx,yb2,gz1),0.018,ss,8)));
-  add(cyl(V(gx,F2+0.08,gz1),V(gx,F2+1.05,gz1),0.018,ss,8));
-  for(let k=1;k<9;k++){ const zz=gz0-k*gw/9; add(cyl(V(gx,F2+0.08,zz),V(gx,F2+1.05,zz),0.008,ss,6)); }
+  // ramp off: last bay closed like the rest
+  rampClosedG.add(boxW((xg+x1)/2,F2+0.05,z,x1-xg,0.1,0.22,M.trim)); panel(nP-1,rampClosedG);
+  rampClosedG.add(cyl(V(xg,b+Hh,z),V(x1,b+Hh,z),0.025,ss,12));
+  // ramp on: gate leaf hinged on the post at xg, swung open into the terrace
+  const gw=step-0.08, gz0=z-0.04, gz1=gz0-gw, gx=xg+0.04, ga=m=>rampGateG.add(m);
+  [F2+0.08,F2+1.05].forEach(y=>ga(cyl(V(gx,y,gz0),V(gx,y,gz1),0.018,ss,8)));
+  ga(cyl(V(gx,F2+0.08,gz1),V(gx,F2+1.05,gz1),0.018,ss,8));
+  for(let k=1;k<9;k++){ const zz=gz0-k*gw/9; ga(cyl(V(gx,F2+0.08,zz),V(gx,F2+1.05,zz),0.008,ss,6)); }
 }
 // traditional Tulasi katte (Tulasi Vrindavan) in the front yard, lamp niche facing the main door
 {
@@ -970,6 +976,7 @@ const glassRail=new THREE.Group(); scene.add(glassRail);
 // steel bike ramp: front yard -> first-floor terrace, right side of the front (clear of the front window)
 // 1.0 m wide chequered-plate deck with anti-skid cleats and a wheel channel, side stringers, handrails,
 // on RHS steel posts; top end bolted to the terrace slab edge, bottom on a concrete pad
+const rampGroup=new THREE.Group(); ext.add(rampGroup);
 const RAMP = (()=>{
   const cx=wx(20.35), w=1.0, g0=-PLINTH;
   const zt=zb+0.2, yt=F2, zbot=zt+6.2, yb=g0;
@@ -981,7 +988,7 @@ const RAMP = (()=>{
   const A=V(cx,yt,zt), B=V(cx,yb,zbot), d=B.clone().sub(A), len=d.length(), dir=d.clone().normalize();
   const up=V(0,1,0).addScaledVector(dir,-dir.y).normalize();          // deck normal
   const along=(s,lift=0,x=0)=>A.clone().addScaledVector(dir,s).addScaledVector(up,lift).add(V(x,0,0));
-  const slab=(c,sx,sy,sz,m)=>{ const g=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),m); g.position.copy(c); g.lookAt(c.clone().add(dir)); g.castShadow=g.receiveShadow=true; ext.add(g); return g; };
+  const slab=(c,sx,sy,sz,m)=>{ const g=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),m); g.position.copy(c); g.lookAt(c.clone().add(dir)); g.castShadow=g.receiveShadow=true; rampGroup.add(g); return g; };
   // deck, stringers, cleats, wheel channel
   slab(along(len/2,0),w,0.008,len,plate);
   [-1,1].forEach(s=>slab(along(len/2,-0.08,s*(w/2-0.035)),0.07,0.2,len,steel));
@@ -991,21 +998,21 @@ const RAMP = (()=>{
   const RH=0.9;
   [-1,1].forEach(s=>{
     const x=s*(w/2-0.03);
-    ext.add(cyl(along(0,0,x).add(V(0,RH,0)),along(len,0,x).add(V(0,RH,0)),0.022,M.grill,8));
-    ext.add(cyl(along(0,0,x).add(V(0,RH/2,0)),along(len,0,x).add(V(0,RH/2,0)),0.012,M.grill,6));
-    for(let t=0.15;t<len;t+=1.0){ const p=along(t,0,x); ext.add(cyl(p,p.clone().add(V(0,RH,0)),0.015,M.grill,6)); }
+    rampGroup.add(cyl(along(0,0,x).add(V(0,RH,0)),along(len,0,x).add(V(0,RH,0)),0.022,M.grill,8));
+    rampGroup.add(cyl(along(0,0,x).add(V(0,RH/2,0)),along(len,0,x).add(V(0,RH/2,0)),0.012,M.grill,6));
+    for(let t=0.15;t<len;t+=1.0){ const p=along(t,0,x); rampGroup.add(cyl(p,p.clone().add(V(0,RH,0)),0.015,M.grill,6)); }
   });
   // support frames: two RHS posts and a cross beam at three points along the ramp
   [0.22,0.5,0.78].forEach(f=>{
     const p=along(len*f,-0.18);
-    [-1,1].forEach(s=>ext.add(boxW(p.x+s*(w/2-0.05),(g0+p.y)/2,p.z,0.1,p.y-g0,0.1,steel)));
-    ext.add(boxW(p.x,p.y-0.04,p.z,w,0.1,0.1,steel));
-    ext.add(boxW(p.x,g0+0.08,p.z,w,0.08,0.08,steel));
-    ext.add(boxW(p.x,g0+0.02,p.z,w+0.3,0.04,0.35,M.rcc));
+    [-1,1].forEach(s=>rampGroup.add(boxW(p.x+s*(w/2-0.05),(g0+p.y)/2,p.z,0.1,p.y-g0,0.1,steel)));
+    rampGroup.add(boxW(p.x,p.y-0.04,p.z,w,0.1,0.1,steel));
+    rampGroup.add(boxW(p.x,g0+0.08,p.z,w,0.08,0.08,steel));
+    rampGroup.add(boxW(p.x,g0+0.02,p.z,w+0.3,0.04,0.35,M.rcc));
   });
   // top: transition plate over the slab edge onto the terrace; bottom: concrete pad
-  ext.add(boxW(cx,F2+0.004,zt-0.32,w,0.008,0.64,plate));
-  ext.add(boxW(cx,g0+0.02,zbot+0.45,w+0.4,0.04,1.1,M.rcc));
+  rampGroup.add(boxW(cx,F2+0.004,zt-0.32,w,0.008,0.64,plate));
+  rampGroup.add(boxW(cx,g0+0.02,zbot+0.45,w+0.4,0.04,1.1,M.rcc));
 }
 
 // compound wall, gate, path, trees
@@ -1063,6 +1070,8 @@ $('f-ff').addEventListener('click',()=>setMode('cut',F2+1.5));
 const toggle=(btn,fn)=>btn.addEventListener('click',()=>{const on=btn.getAttribute('aria-pressed')!=='true';btn.setAttribute('aria-pressed',on);fn(on);});
 toggle($('t-doors'),on=>{doorsOpen=on; $('t-doors').textContent=on?'Doors open':'Doors closed';});
 toggle($('t-labels'),on=>{labelsOn=on; applyLabels();});
+function setRamp(on){ rampGroup.visible=on; rampGateG.visible=on; rampClosedG.visible=!on; }
+toggle($('t-ramp'),on=>setRamp(on)); setRamp(true);
 toggle($('v-spin'),on=>{controls.autoRotate=on; controls.autoRotateSpeed=1.2;});
 
 let tween=null;
