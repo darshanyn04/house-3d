@@ -118,7 +118,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       <p class="lbl">Rooms</p>
       <ul class="rooms" id="rooms"></ul>
     </div>
-    <p class="note"><b>Ground floor:</b> utility, kitchen, dining, bedroom with attached toilet, living hall, staircase and a common bathroom (6′ × 4′) under the stair crossover (the half landing). You reach it along a passage under the upper flight, go two steps down (300 mm), and enter through a 32″ door at the crossover. The utility has a Mangalore-tile lean-to roof at about 23° against the first-floor back wall.<br><br><b>First floor:</b> two bedrooms, each with an attached toilet (4′-6″ × 5′-5″ and 5′-0½″ × 4′-11″), and a lobby with the stair. A door from the lobby opens onto the front terrace, which has a 1.0 m parapet, clay floor tiles and a three-way (half-hip) Mangalore-tile roof at 21° on Tuscan columns. The stair runs from the ground floor to the first floor only. A railing guards the stair opening in the lobby.<br><br><b>Dimensions (from your drawing):</b> 23′ × 47′ overall with 10″ outer walls. Utility 7′ deep, kitchen 8′-6″ × 9′-8″, bedroom 1 12′-4″ × 15′, toilet 6′ × 4′-6″, stair 6′ wide, living 21′-4″ × 15′-3″. First floor: bedrooms 8′-6″ and 12′-4″ wide × 15′-0½″, lobby 6′-1¼″, terrace 21′-4″ × 14′-8¼″.<br><br><b>Stair window:</b> a tall 4′-0″ wide window on the right wall at the internal stair. It runs from 6′-3″ above the ground floor (above the half landing) up to 7′-10″ above the first floor, lighting the stair and the lobby.<br><br><b>Roof terrace:</b> a 1000 L water tank on a 1.5 m MS stand in the back-right corner, and a 200 L evacuated-tube solar water heater facing south (towards the back) beside it. Windows have no RCC sunshades.<br><br><b>External stair:</b> from the first-floor terrace up to the roof terrace, outside the left wall. It starts beside the first-floor front wall and climbs towards the back: a straight flight of 17 risers × 187 mm and 16 treads × 250 mm, 2′-11½″ wide, in mild steel: channel stringers, chequered-plate treads and MS railings. It is bolted to the slab edges and carried on wall brackets, with no pillars.<br><br><b>Construction:</b> 3.18 m floor to floor. All doors are 32″ (2′-8″) wide except the main door. The U-shaped stair has 9 treads of 254 mm per flight and 20 risers of 159 mm. The portico is 8′-0″ × 8′-0″, and it and the terrace both have three-way (half-hip) tiled roofs. Finishes are lime plaster, vitrified tiles, granite, teak and a red-oxide portico.<br><br><b>Assumed, not drawn:</b> first-floor window positions, the fridge, dining table, sofa set and compound wall.</p>
+    <p class="note"><b>Ground floor:</b> utility, kitchen, dining, bedroom with attached toilet, living hall, staircase and a common bathroom (6′ × 4′) under the stair crossover (the half landing). You reach it along a passage under the upper flight, go two steps down (300 mm), and enter through a 32″ door at the crossover. The utility has a Mangalore-tile lean-to roof at about 23° against the first-floor back wall.<br><br><b>First floor:</b> two bedrooms, each with an attached toilet (4′-6″ × 5′-5″ and 5′-0½″ × 4′-11″), and a lobby with the stair. A door from the lobby opens onto the front terrace, which has a 1.0 m parapet, clay floor tiles and a three-way (half-hip) Mangalore-tile roof at 21° on Tuscan columns. The stair runs from the ground floor to the first floor only. A railing guards the stair opening in the lobby.<br><br><b>Dimensions (from your drawing):</b> 23′ × 47′ overall with 10″ outer walls. Utility 7′ deep, kitchen 8′-6″ × 9′-8″, bedroom 1 12′-4″ × 15′, toilet 6′ × 4′-6″, stair 6′ wide, living 21′-4″ × 15′-3″. First floor: bedrooms 8′-6″ and 12′-4″ wide × 15′-0½″, lobby 6′-1¼″, terrace 21′-4″ × 14′-8¼″.<br><br><b>Stair window:</b> a tall 4′-0″ wide window on the right wall at the internal stair. It runs from 6′-3″ above the ground floor (above the half landing) up to 7′-10″ above the first floor, lighting the stair and the lobby.<br><br><b>Roof terrace:</b> a 1000 L water tank on a 1.5 m MS stand in the back-right corner, and a 200 L evacuated-tube solar water heater facing south (towards the back) beside it. Windows have small Mangalore-tile hoods on timber brackets instead of RCC sunshades.<br><br><b>External stair:</b> from the first-floor terrace up to the roof terrace, outside the left wall. It starts beside the first-floor front wall and climbs towards the back: a straight flight of 17 risers × 187 mm and 16 treads × 250 mm, 2′-11½″ wide, in mild steel: channel stringers, chequered-plate treads and MS railings. It is bolted to the slab edges and carried on wall brackets, with no pillars.<br><br><b>Construction:</b> 3.18 m floor to floor. All doors are 32″ (2′-8″) wide except the main door. The U-shaped stair has 9 treads of 254 mm per flight and 20 risers of 159 mm. The portico is 8′-0″ × 8′-0″, and it and the terrace both have three-way (half-hip) tiled roofs. Finishes are lime plaster, vitrified tiles, granite, teak and a red-oxide portico.<br><br><b>Assumed, not drawn:</b> first-floor window positions, the fridge, dining table, sofa set and compound wall.</p>
   </aside>
 </div>
 <section class="drawings" id="drawings" aria-labelledby="drawings-title">
@@ -707,6 +707,7 @@ const ce=0.08/S;
 // tall stair window on the right wall: stone sill at the bottom
 { const zc=wz(27.2), len=4*S;
   ext.add(boxW(xb+0.06,1.9-0.04,zc,0.14,0.08,len+0.2,M.trim)); }
+tileHood((t,y)=>V(wx(23),F2+y,wz(t)),V(1,0,0),25.2,29.2,2.4);   // tile hood over the tall stair window
 // roof terrace: 1000 L water tank on an MS stand, and a 200 L ETC solar water heater facing south (towards the back)
 {
   const steel=std(0x8d939a,.4,{metalness:.7}), black=std(0x1b1d20,.55), white=std(0xe9ecef,.35,{metalness:.2});
@@ -776,7 +777,7 @@ const EXT_STAIR = (()=>{
     ext.add(boxW(xm,y-0.06,za_+0.0375,W,0.1,0.075,steel)); ext.add(boxW(xm,y-0.06,zb_-0.0375,W,0.1,0.075,steel));
     ext.add(boxW(x0+0.0375,y-0.06,(za_+zb_)/2,0.075,0.1,zb_-za_,steel)); ext.add(boxW(x1-0.0375,y-0.06,(za_+zb_)/2,0.075,0.1,zb_-za_,steel));
     // two wall brackets (diagonal struts) under each landing
-    [za_+0.5,zb_-0.15].forEach(z=>{        
+    [za_+0.75,zb_-0.15].forEach(z=>{          // clear of the first-floor window hood        
       beamBetween(V(xa,y-0.95,z),V(x0+0.06,y-0.1,z),0.05,0.05,steel);
       ext.add(boxW(xa-0.01,y-0.5,z,0.02,1.0,0.12,steel));          // wall plate
     });
@@ -855,7 +856,17 @@ function plant(x,y,z,s=1){
 // terrace plants
 [[xa+0.5,zb-0.5],[xb-0.5,zb-0.5],[xb-0.5,zFF+0.6]].forEach(([x,z])=>plant(x,F2,z,1.1));
 
-// windows: shutters and sills (no sunshades)
+// small Mangalore-tile hood over a window: tiled slope from the wall, timber fascia and two brackets
+function tileHood(P,n,a,b,head){
+  const e=0.15/S, hi=head+0.36, lo=head+0.12, out=0.55;
+  const wl=P(a-e,hi), wr=P(b+e,hi);
+  const ol=P(a-e,lo).addScaledVector(n,out), or=P(b+e,lo).addScaledVector(n,out);
+  ext.add(roofFace([ol,or,wr,wl]));
+  ext.add(cyl(ol,or,0.035,M.wood));
+  ext.add(cyl(wl.clone().addScaledVector(n,0.02),wr.clone().addScaledVector(n,0.02),0.045,M.ridge,8));
+  [a-e*0.5,b+e*0.5].forEach(t=>ext.add(cyl(P(t,head-0.05),P(t,lo+0.02).addScaledVector(n,out-0.08),0.025,M.wood,6)));
+}
+// windows: shutters, sills and small tile hoods (no RCC sunshades)
 EXT_WIN.forEach(w=>{
   const base=LVB(w.l);
   const n=V(w.n[0],0,w.n[1]);
@@ -869,6 +880,7 @@ EXT_WIN.forEach(w=>{
   });
   const sc=P((w.a+w.b)/2,SILL-0.04).addScaledVector(n,0.06);
   ext.add(boxW(sc.x,sc.y,sc.z,w.ax==='x'?len+0.2:0.14,0.08,w.ax==='x'?0.14:len+0.2,M.trim));
+  if(!(w.l && w.f===31.5)) tileHood(P,n,w.a,w.b,DH);           // the lobby window is already under the terrace roof
 });
 
 // compound wall, gate, path, trees
