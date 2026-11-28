@@ -1049,13 +1049,25 @@ const peopleGroup=new THREE.Group(); ext.add(peopleGroup);
   const pantsC=[0x2c3e50,0x1b2631,0x5d4037,0x3e4a59,0x212121];
   const mouthM=std(0x2a0d0d,.9), hairM=std(0x15110e,.9);
   const cap=(r,l,m)=>{ const o=new THREE.Mesh(new THREE.CapsuleGeometry(r,l,4,10),m); o.castShadow=true; return o; };
-  function person(x,z,h,k,pose){
+  function person(x,z,h,k,pose,lady=false){
     const s=h/1.72, p=new THREE.Group();
     const skin=std(skinT[k%skinT.length],.8), shirt=std(shirts[k%shirts.length],.85), pants=std(pantsC[k%pantsC.length],.9);
-    [-0.09,0.09].forEach(dx=>{ const l=cap(0.07,0.72,pants); l.position.set(dx,0.43,0); p.add(l); });
+    if(lady){                                                            // saree: crimson with gold zari border, green blouse, pleats and pallu
+      const saree=std(0xb3123c,.6), zari=std(0xd4a017,.35,{metalness:.6}); shirt.color.set(0x1f7a3d);
+      const sk=new THREE.Mesh(new THREE.CylinderGeometry(0.15,0.34,0.95,24),saree); sk.position.y=0.475; sk.castShadow=true; p.add(sk);
+      const hem=new THREE.Mesh(new THREE.CylinderGeometry(0.335,0.345,0.07,24),zari); hem.position.y=0.035; p.add(hem);
+      for(let i=-2;i<=2;i++){ const pl=new THREE.Mesh(new THREE.BoxGeometry(0.022,0.8,0.02),i%2?zari:saree); pl.position.set(i*0.03,0.45,0.25); pl.rotation.x=-0.2; p.add(pl); }
+      const pallu=new THREE.Mesh(new THREE.BoxGeometry(0.11,0.6,0.014),saree); pallu.position.set(0.01,1.12,0.178); pallu.rotation.z=-0.5; pallu.castShadow=true; p.add(pallu);
+      const pb=new THREE.Mesh(new THREE.BoxGeometry(0.02,0.6,0.016),zari); pb.position.set(0.045,1.12,0.18); pb.rotation.z=-0.5; p.add(pb);
+      const back=new THREE.Mesh(new THREE.BoxGeometry(0.17,0.78,0.016),saree); back.position.set(0.12,0.98,-0.17); back.rotation.x=0.08; back.castShadow=true; p.add(back);
+      const bb=new THREE.Mesh(new THREE.BoxGeometry(0.17,0.05,0.018),zari); bb.position.set(0.12,0.6,-0.14); p.add(bb);
+    }
+    else [-0.09,0.09].forEach(dx=>{ const l=cap(0.07,0.72,pants); l.position.set(dx,0.43,0); p.add(l); });
     const t=cap(0.17,0.42,shirt); t.position.set(0,1.1,0); p.add(t);
     const head=new THREE.Mesh(new THREE.SphereGeometry(0.115,16,12),skin); head.position.set(0,1.56,0); head.castShadow=true; p.add(head);
     const hair=new THREE.Mesh(new THREE.SphereGeometry(0.118,16,12,0,Math.PI*2,0,Math.PI*0.45),hairM); hair.position.copy(head.position); p.add(hair);
+    if(lady){ const lh=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.46,0.07),hairM); lh.position.set(0,1.36,-0.1); lh.castShadow=true; p.add(lh);   // long hair
+      const bindi=new THREE.Mesh(new THREE.CircleGeometry(0.012,10),std(0xb0101a,.5)); bindi.position.set(0,1.6,0.114); p.add(bindi); }
     const mouth=new THREE.Mesh(new THREE.SphereGeometry(0.035,10,8),mouthM); mouth.scale.set(1,1.4,0.5); mouth.position.set(0,1.51,0.1); p.add(mouth);
     // arms: both up (shouting/waving), or hands cupped at the mouth
     [-1,1].forEach(side=>{
@@ -1073,6 +1085,7 @@ const peopleGroup=new THREE.Group(); ext.add(peopleGroup);
   let r=7; const rnd2=()=>(r=(r*16807)%2147483647)/2147483647;
   const xs=[0.4,1.6];                                                   // two people (z positions beside the house)
   xs.forEach((z,i)=>person(xb+1.6+20*0.3048+i*0.5, z, i?1.62:1.74, i, i));   // 20′-0″ out from the right compound wall   // outside the right compound wall: one arms raised, one hands cupped at the mouth
+  person(xa-1.6-20*0.3048, 1.0, 1.58, 5, 0, true);                       // a woman in a saree, 20′-0″ out from the left compound wall, shouting towards the house
 }
 
 // ADV (adventure) motorbike parked on the first-floor terrace — shown only with the bike ramp
